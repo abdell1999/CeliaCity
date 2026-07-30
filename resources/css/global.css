@@ -1,0 +1,9 @@
+.category-point {
+    display: block;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
