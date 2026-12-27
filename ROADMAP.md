@@ -32,7 +32,7 @@ Hoja de ruta priorizada tras el lanzamiento de **CeliaCity v2.0** (monolito modu
 
 ### 3. Presentación pública y verificación E2E
 - [ ] Fotografías reales con licencia libre (atribución incluida) para Purullena y Macael, optimizadas a WebP con `srcset` y `loading="lazy"`.
-- [ ] Suite E2E con **Playwright** (flujo público, guía/mapa, cambio de idioma/tema, login, creación de lugar con Awesome Editor y moderación).
+- [x] Suite E2E con **Playwright** (`playwright.config.ts`, `tests/e2e/`, 6/6 en Chromium): plataforma, consentimiento de cookies y bloqueo real de OpenStreetMap, páginas legales, cambio ES/EN/AR RTL, tema `theme-flow`, login admin, creación/traducción de lugar con Awesome Editor y limpieza automática.
 - [ ] Auditoría en vivo con **Vado** (WCAG 2.2 AA, seguridad, SEO) y publicación de métricas reales en `README.md` y `abdell.dev`.
 
 ---
