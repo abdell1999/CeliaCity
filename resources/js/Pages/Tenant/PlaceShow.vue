@@ -11,8 +11,15 @@ import TenantLayout from '@/Layouts/TenantLayout.vue';
 import type { CommentView, MediaAsset, PlaceDetail, SharedPageProps } from '@/types';
 import { Head, Link, router, useForm, usePage } from '@inertiajs/vue3';
 import {
+    Accessibility,
+    Car,
     ChevronLeft,
     ChevronRight,
+    Clock,
+    Download,
+    Headphones,
+    Navigation,
+    Ticket,
     ExternalLink,
     Globe,
     ImageIcon,
@@ -132,6 +139,21 @@ const openStreetMapUrl = computed(() => {
     const lng = encodeURIComponent(String(props.place.longitude));
     return `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`;
 });
+
+const directionsUrl = computed(() => {
+    const lat = encodeURIComponent(String(props.place.latitude));
+    const lng = encodeURIComponent(String(props.place.longitude));
+    return `https://www.openstreetmap.org/directions?to=${lat},${lng}`;
+});
+
+const hasPracticalDetails = computed(
+    () =>
+        Boolean(props.place.openingHours) ||
+        Boolean(props.place.admissionInfo) ||
+        Boolean(props.place.wheelchairAccessible) ||
+        Boolean(props.place.hasParking) ||
+        Boolean(props.place.hasAudioGuide),
+);
 
 const safeWebsiteUrl = computed<string | null>(() => {
     const raw = props.place.website?.trim();
@@ -734,6 +756,70 @@ function confirmDeleteComment(): void {
 
                 <!-- RIGHT SIDEBAR -->
                 <aside aria-label="Ubicación e información práctica" class="space-y-5 lg:sticky lg:top-20">
+                    <AppCard class="space-y-4">
+                        <h2 class="font-display text-lg font-semibold text-[var(--cc-ink)]">
+                            {{ t('practical.title') }}
+                        </h2>
+
+                        <dl v-if="props.place.openingHours || props.place.admissionInfo" class="space-y-2.5 text-sm">
+                            <div v-if="props.place.openingHours" class="flex items-start gap-2.5">
+                                <dt class="sr-only">{{ t('practical.openingHours') }}</dt>
+                                <Clock class="mt-0.5 h-4 w-4 shrink-0 text-[var(--cc-accent)]" aria-hidden="true" />
+                                <dd class="text-[var(--cc-ink)]">{{ props.place.openingHours }}</dd>
+                            </div>
+                            <div v-if="props.place.admissionInfo" class="flex items-start gap-2.5">
+                                <dt class="sr-only">{{ t('practical.admission') }}</dt>
+                                <Ticket class="mt-0.5 h-4 w-4 shrink-0 text-[var(--cc-accent)]" aria-hidden="true" />
+                                <dd class="text-[var(--cc-ink)]">{{ props.place.admissionInfo }}</dd>
+                            </div>
+                        </dl>
+
+                        <div
+                            v-if="hasPracticalDetails && (props.place.wheelchairAccessible || props.place.hasParking || props.place.hasAudioGuide)"
+                            class="flex flex-wrap gap-2"
+                        >
+                            <AppBadge v-if="props.place.wheelchairAccessible" tone="success" class="inline-flex items-center gap-1">
+                                <Accessibility class="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>{{ t('practical.wheelchair') }}</span>
+                            </AppBadge>
+                            <AppBadge v-if="props.place.hasParking" tone="neutral" class="inline-flex items-center gap-1">
+                                <Car class="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>{{ t('practical.parking') }}</span>
+                            </AppBadge>
+                            <AppBadge v-if="props.place.hasAudioGuide" tone="neutral" class="inline-flex items-center gap-1">
+                                <Headphones class="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>{{ t('practical.audioGuide') }}</span>
+                            </AppBadge>
+                        </div>
+
+                        <div class="flex flex-col gap-2 pt-1">
+                            <a
+                                :href="directionsUrl"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-[var(--cc-radius)] bg-[var(--cc-accent)] px-3 py-2 text-sm font-medium text-[var(--cc-accent-ink)] transition-colors hover:bg-[var(--cc-accent-hover)]"
+                            >
+                                <Navigation class="h-4 w-4" aria-hidden="true" />
+                                <span>{{ t('practical.directions') }}</span>
+                            </a>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a
+                                    :href="tenantUrl(`/lugares/${props.place.slug}/gpx`)"
+                                    class="inline-flex items-center justify-center gap-1.5 rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface-muted)] px-3 py-2 text-xs font-medium text-[var(--cc-ink)] transition-colors hover:border-[var(--cc-accent)]"
+                                >
+                                    <Download class="h-3.5 w-3.5" aria-hidden="true" />
+                                    <span>{{ t('practical.downloadGpx') }}</span>
+                                </a>
+                                <a
+                                    :href="tenantUrl(`/lugares/${props.place.slug}/qr?download=1`)"
+                                    class="inline-flex items-center justify-center gap-1.5 rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface-muted)] px-3 py-2 text-xs font-medium text-[var(--cc-ink)] transition-colors hover:border-[var(--cc-accent)]"
+                                >
+                                    <Download class="h-3.5 w-3.5" aria-hidden="true" />
+                                    <span>QR (SVG)</span>
+                                </a>
+                            </div>
+                        </div>
+                    </AppCard>
                     <AppCard :padded="false" class="overflow-hidden">
                         <LeafletMap
                             :center="mapCenter"

@@ -199,6 +199,11 @@ final class AdminPlaceController extends Controller
             'phone' => ['nullable', 'string', 'max:32'],
             'address' => ['nullable', 'string', 'max:255'],
             'website' => ['nullable', 'string', 'url:http,https', 'max:512'],
+            'openingHours' => ['nullable', 'string', 'max:255'],
+            'admissionInfo' => ['nullable', 'string', 'max:160'],
+            'wheelchairAccessible' => ['nullable', 'boolean'],
+            'hasParking' => ['nullable', 'boolean'],
+            'hasAudioGuide' => ['nullable', 'boolean'],
             'isFeatured' => ['nullable', 'boolean'],
             'sortOrder' => ['nullable', 'integer', 'min:0'],
             'categoryIds' => ['nullable', 'array'],
@@ -235,6 +240,11 @@ final class AdminPlaceController extends Controller
             sortOrder: $this->intValue($validated['sortOrder'] ?? 0),
             categoryIds: $categoryIds,
             translations: $this->extractPlaceTranslations($validated['translations'] ?? null),
+            openingHours: $this->nullableStringValue($validated['openingHours'] ?? null),
+            admissionInfo: $this->nullableStringValue($validated['admissionInfo'] ?? null),
+            wheelchairAccessible: $request->boolean('wheelchairAccessible'),
+            hasParking: $request->boolean('hasParking'),
+            hasAudioGuide: $request->boolean('hasAudioGuide'),
         );
     }
 

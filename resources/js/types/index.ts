@@ -111,6 +111,11 @@ export interface PlaceDetail extends PlaceSummary {
     phone: string | null;
     address: string | null;
     website: string | null;
+    openingHours?: string | null;
+    admissionInfo?: string | null;
+    wheelchairAccessible?: boolean;
+    hasParking?: boolean;
+    hasAudioGuide?: boolean;
     media: MediaAsset[];
     categories: Category[];
     translations?: Partial<Record<ContentLocale, PlaceTranslation>>;

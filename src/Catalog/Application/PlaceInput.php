@@ -24,5 +24,10 @@ final readonly class PlaceInput
         public int $sortOrder = 0,
         public array $categoryIds = [],
         public array $translations = [],
+        public ?string $openingHours = null,
+        public ?string $admissionInfo = null,
+        public bool $wheelchairAccessible = false,
+        public bool $hasParking = false,
+        public bool $hasAudioGuide = false,
     ) {}
 }

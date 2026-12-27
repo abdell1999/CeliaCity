@@ -22,6 +22,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $phone
  * @property string|null $address
  * @property string|null $website
+ * @property string|null $opening_hours
+ * @property string|null $admission_info
+ * @property bool $wheelchair_accessible
+ * @property bool $has_parking
+ * @property bool $has_audio_guide
  * @property bool $is_featured
  * @property string $status
  * @property int $sort_order
@@ -51,6 +56,11 @@ final class PlaceModel extends Model
         'phone',
         'address',
         'website',
+        'opening_hours',
+        'admission_info',
+        'wheelchair_accessible',
+        'has_parking',
+        'has_audio_guide',
         'is_featured',
         'status',
         'sort_order',
@@ -63,6 +73,9 @@ final class PlaceModel extends Model
             'latitude' => 'float',
             'longitude' => 'float',
             'is_featured' => 'boolean',
+            'wheelchair_accessible' => 'boolean',
+            'has_parking' => 'boolean',
+            'has_audio_guide' => 'boolean',
             'sort_order' => 'integer',
         ];
     }

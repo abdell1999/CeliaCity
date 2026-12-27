@@ -179,6 +179,7 @@ final class PlaceApiController extends Controller
                 'data' => [
                     ...$this->presenter->placeDetail($place, $mediaAssets, $categories),
                     'qrUrl' => $this->apiContext->placeQrUrl($tenant, $place),
+                    'gpxUrl' => $this->apiContext->placeGpxUrl($tenant, $place),
                 ],
                 'meta' => [
                     'tenant' => $tenant->slug->value(),

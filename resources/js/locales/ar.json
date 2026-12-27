@@ -229,5 +229,18 @@
         "invTheme": "يتذكر المظهر الفاتح أو الداكن أو حسب النظام.",
         "cookiesThirdPartyTitle": "2. خدمات الطرف الثالث",
         "cookiesThirdPartyBody": "تعتمد الخرائط العامة على بلاطات مقدَّمة من OpenStreetMap (tile.openstreetmap.org). لا يُرسل أي طلب إلى هذا المزود حتى تمنح موافقتك الصريحة عبر الشريط أو زر «تحميل الخريطة» أو لوحة الإعدادات."
+    },
+    "practical": {
+        "title": "معلومات عملية وإمكانية الوصول",
+        "openingHours": "ساعات العمل",
+        "openingHoursPlaceholder": "مثال: يومياً 10:00–14:00 / 17:00–20:00",
+        "admission": "الدخول / الرسوم",
+        "admissionPlaceholder": "مثال: مجاني أو 3 يورو",
+        "accessibility": "إمكانية الوصول والخدمات",
+        "wheelchair": "مناسب للكراسي المتحركة",
+        "parking": "موقف سيارات قريب",
+        "audioGuide": "دليل صوتي متاح",
+        "directions": "كيفية الوصول",
+        "downloadGpx": "تحميل GPX"
     }
 }

@@ -83,4 +83,27 @@ final readonly class ApiContext
 
         return url(sprintf('/%s/%s/lugares/%s/qr', $prefixString, $tenant->slug->value(), $place->slug->value()));
     }
+
+    public function placeGpxUrl(Tenant $tenant, Place $place): string
+    {
+        $mode = config('tenancy.mode', 'path');
+
+        if ($mode === 'subdomain') {
+            return route('tenant.places.gpx', [
+                'tenant' => $tenant->slug->value(),
+                'slug' => $place->slug->value(),
+            ]);
+        }
+
+        if ($mode === 'single') {
+            return route('tenant.places.gpx', [
+                'slug' => $place->slug->value(),
+            ]);
+        }
+
+        $prefix = config('tenancy.path_prefix', 't');
+        $prefixString = is_string($prefix) ? trim($prefix, '/') : 't';
+
+        return url(sprintf('/%s/%s/lugares/%s/gpx', $prefixString, $tenant->slug->value(), $place->slug->value()));
+    }
 }

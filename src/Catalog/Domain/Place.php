@@ -22,6 +22,10 @@ final readonly class Place
 
     public ?string $website;
 
+    public ?string $openingHours;
+
+    public ?string $admissionInfo;
+
     /** @var list<CategoryId> */
     public array $categoryIds;
 
@@ -48,6 +52,11 @@ final readonly class Place
         public int $sortOrder = 0,
         array $categoryIds = [],
         array $translations = [],
+        ?string $openingHours = null,
+        ?string $admissionInfo = null,
+        public bool $wheelchairAccessible = false,
+        public bool $hasParking = false,
+        public bool $hasAudioGuide = false,
     ) {
         $trimmedName = trim($name);
 
@@ -72,6 +81,8 @@ final readonly class Place
         $normalizedPhone = $this->normalizeOptionalString($phone, 32, 'Place phone');
         $normalizedAddress = $this->normalizeOptionalString($address, 255, 'Place address');
         $normalizedWebsite = $this->normalizeWebsite($website);
+        $normalizedOpeningHours = $this->normalizeOptionalString($openingHours, 255, 'Place opening hours');
+        $normalizedAdmissionInfo = $this->normalizeOptionalString($admissionInfo, 160, 'Place admission info');
 
         $uniqueCategoryIds = [];
         $seen = [];
@@ -90,6 +101,8 @@ final readonly class Place
         $this->phone = $normalizedPhone;
         $this->address = $normalizedAddress;
         $this->website = $normalizedWebsite;
+        $this->openingHours = $normalizedOpeningHours;
+        $this->admissionInfo = $normalizedAdmissionInfo;
         $normalizedTranslations = [];
         foreach ($translations as $translation) {
             $normalizedTranslations[$translation->locale] = $translation;
@@ -125,6 +138,11 @@ final readonly class Place
             sortOrder: $this->sortOrder,
             categoryIds: $this->categoryIds,
             translations: $this->translations,
+            openingHours: $this->openingHours,
+            admissionInfo: $this->admissionInfo,
+            wheelchairAccessible: $this->wheelchairAccessible,
+            hasParking: $this->hasParking,
+            hasAudioGuide: $this->hasAudioGuide,
         );
     }
 
@@ -203,6 +221,11 @@ final readonly class Place
             sortOrder: $this->sortOrder,
             categoryIds: $this->categoryIds,
             translations: $this->translations,
+            openingHours: $this->openingHours,
+            admissionInfo: $this->admissionInfo,
+            wheelchairAccessible: $this->wheelchairAccessible,
+            hasParking: $this->hasParking,
+            hasAudioGuide: $this->hasAudioGuide,
         );
     }
 }

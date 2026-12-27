@@ -229,5 +229,18 @@
         "invTheme": "Remembers light, dark, or system color scheme.",
         "cookiesThirdPartyTitle": "2. Third-party services",
         "cookiesThirdPartyBody": "Public maps use tiles served by OpenStreetMap (tile.openstreetmap.org). No request is sent to this provider until you give explicit consent via the banner, the «Load map» button, or this settings panel."
+    },
+    "practical": {
+        "title": "Practical info & accessibility",
+        "openingHours": "Opening hours",
+        "openingHoursPlaceholder": "E.g. Mon–Sun 10:00–14:00 / 17:00–20:00",
+        "admission": "Admission / fee",
+        "admissionPlaceholder": "E.g. Free or €3 general admission",
+        "accessibility": "Accessibility & amenities",
+        "wheelchair": "Wheelchair accessible",
+        "parking": "Nearby parking",
+        "audioGuide": "Audio guide available",
+        "directions": "Get directions",
+        "downloadGpx": "Download GPX"
     }
 }

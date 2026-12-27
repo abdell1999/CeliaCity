@@ -131,6 +131,11 @@ final class EloquentPlaceRepository implements PlaceRepository
                         'phone' => $place->phone,
                         'address' => $place->address,
                         'website' => $place->website,
+                        'opening_hours' => $place->openingHours,
+                        'admission_info' => $place->admissionInfo,
+                        'wheelchair_accessible' => $place->wheelchairAccessible,
+                        'has_parking' => $place->hasParking,
+                        'has_audio_guide' => $place->hasAudioGuide,
                         'is_featured' => $place->isFeatured,
                         'status' => $place->status->value,
                         'sort_order' => $place->sortOrder,
@@ -231,6 +236,11 @@ final class EloquentPlaceRepository implements PlaceRepository
             sortOrder: $model->sort_order,
             categoryIds: $categoryIds,
             translations: $translations,
+            openingHours: $model->opening_hours,
+            admissionInfo: $model->admission_info,
+            wheelchairAccessible: $model->wheelchair_accessible,
+            hasParking: $model->has_parking,
+            hasAudioGuide: $model->has_audio_guide,
         );
     }
 }

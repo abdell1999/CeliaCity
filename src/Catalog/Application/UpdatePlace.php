@@ -76,6 +76,11 @@ final readonly class UpdatePlace
             sortOrder: $input->sortOrder,
             categoryIds: $categoryIds,
             translations: $translations,
+            openingHours: $input->openingHours,
+            admissionInfo: $input->admissionInfo,
+            wheelchairAccessible: $input->wheelchairAccessible,
+            hasParking: $input->hasParking,
+            hasAudioGuide: $input->hasAudioGuide,
         );
 
         $this->places->save($updated);

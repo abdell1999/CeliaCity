@@ -84,6 +84,11 @@ final class CatalogPresenter
      *     phone: string|null,
      *     address: string|null,
      *     website: string|null,
+     *     openingHours: string|null,
+     *     admissionInfo: string|null,
+     *     wheelchairAccessible: bool,
+     *     hasParking: bool,
+     *     hasAudioGuide: bool,
      *     media: list<array{
      *         id: string,
      *         placeId: string|null,
@@ -121,6 +126,11 @@ final class CatalogPresenter
             'phone' => $place->phone,
             'address' => $place->address,
             'website' => $place->website,
+            'openingHours' => $place->openingHours,
+            'admissionInfo' => $place->admissionInfo,
+            'wheelchairAccessible' => $place->wheelchairAccessible,
+            'hasParking' => $place->hasParking,
+            'hasAudioGuide' => $place->hasAudioGuide,
             'media' => $media,
             'categories' => $categories,
         ];

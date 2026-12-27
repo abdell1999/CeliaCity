@@ -18,6 +18,7 @@ use App\Http\Controllers\Tenant\CategoryShowController;
 use App\Http\Controllers\Tenant\CommentController;
 use App\Http\Controllers\Tenant\ContactController;
 use App\Http\Controllers\Tenant\GuideController;
+use App\Http\Controllers\Tenant\PlaceGpxController;
 use App\Http\Controllers\Tenant\PlaceQrController;
 use App\Http\Controllers\Tenant\PlaceShowController;
 use App\Http\Controllers\Tenant\SitemapController;
@@ -29,6 +30,7 @@ $registerTenantRoutes = static function (): void {
     Route::get('/guia', GuideController::class)->name('tenant.guide');
     Route::get('/lugares/{slug}', PlaceShowController::class)->name('tenant.places.show');
     Route::get('/lugares/{slug}/qr', PlaceQrController::class)->name('tenant.places.qr');
+    Route::get('/lugares/{slug}/gpx', PlaceGpxController::class)->name('tenant.places.gpx');
     Route::get('/sitemap.xml', SitemapController::class)->name('tenant.sitemap');
     Route::get('/categorias/{slug}', CategoryShowController::class)->name('tenant.categories.show');
     Route::get('/contacto', [ContactController::class, 'show'])->name('tenant.contact.show');

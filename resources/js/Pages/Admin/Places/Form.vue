@@ -87,6 +87,11 @@ const form = useForm({
     phone: props.place?.phone ?? '',
     address: props.place?.address ?? '',
     website: props.place?.website ?? '',
+    openingHours: props.place?.openingHours ?? '',
+    admissionInfo: props.place?.admissionInfo ?? '',
+    wheelchairAccessible: props.place?.wheelchairAccessible ?? false,
+    hasParking: props.place?.hasParking ?? false,
+    hasAudioGuide: props.place?.hasAudioGuide ?? false,
     isFeatured: props.place?.isFeatured ?? false,
     sortOrder: props.place?.sortOrder ?? 0,
     categoryIds: props.place ? [...props.place.categoryIds] : ([] as string[]),
@@ -720,6 +725,58 @@ function submit(): void {
                                     Cancelar
                                 </Link>
                             </div>
+                        </AppCard>
+
+                        <AppCard class="space-y-4">
+                            <h2 class="font-display text-lg font-semibold text-[var(--cc-ink)]">
+                                {{ t('practical.title') }}
+                            </h2>
+
+                            <div class="space-y-1.5">
+                                <label for="place-hours" class="block text-sm font-medium text-[var(--cc-ink)]">
+                                    {{ t('practical.openingHours') }}
+                                </label>
+                                <input
+                                    id="place-hours"
+                                    v-model="form.openingHours"
+                                    type="text"
+                                    maxlength="255"
+                                    :placeholder="t('practical.openingHoursPlaceholder')"
+                                    class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-3 py-2 text-sm text-[var(--cc-ink)] placeholder:text-[var(--cc-muted)] focus:border-[var(--cc-accent)]"
+                                />
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="place-admission" class="block text-sm font-medium text-[var(--cc-ink)]">
+                                    {{ t('practical.admission') }}
+                                </label>
+                                <input
+                                    id="place-admission"
+                                    v-model="form.admissionInfo"
+                                    type="text"
+                                    maxlength="160"
+                                    :placeholder="t('practical.admissionPlaceholder')"
+                                    class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-3 py-2 text-sm text-[var(--cc-ink)] placeholder:text-[var(--cc-muted)] focus:border-[var(--cc-accent)]"
+                                />
+                            </div>
+
+                            <fieldset class="space-y-2 pt-1">
+                                <legend class="text-xs font-semibold uppercase tracking-wider text-[var(--cc-muted)]">
+                                    {{ t('practical.accessibility') }}
+                                </legend>
+                                <label class="flex cursor-pointer items-center gap-2.5 text-sm text-[var(--cc-ink)]">
+                                    <input v-model="form.wheelchairAccessible" type="checkbox" class="h-4 w-4 accent-[var(--cc-accent)]" />
+                                    <span>{{ t('practical.wheelchair') }}</span>
+                                </label>
+                                <label class="flex cursor-pointer items-center gap-2.5 text-sm text-[var(--cc-ink)]">
+                                    <input v-model="form.hasParking" type="checkbox" class="h-4 w-4 accent-[var(--cc-accent)]" />
+                                    <span>{{ t('practical.parking') }}</span>
+                                </label>
+                                <label class="flex cursor-pointer items-center gap-2.5 text-sm text-[var(--cc-ink)]">
+                                    <input v-model="form.hasAudioGuide" type="checkbox" class="h-4 w-4 accent-[var(--cc-accent)]" />
+                                    <span>{{ t('practical.audioGuide') }}</span>
+                                </label>
+                            </fieldset>
                         </AppCard>
 
                         <AppCard class="space-y-4">
