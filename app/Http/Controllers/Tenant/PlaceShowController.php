@@ -1,0 +1,85 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Tenant;
+
+use App\Http\Controllers\Controller;
+use App\Http\Presenters\CatalogPresenter;
+use CeliaCity\Catalog\Application\GetPlaceBySlug;
+use CeliaCity\Catalog\Application\ListCategories;
+use CeliaCity\Catalog\Domain\Category;
+use CeliaCity\Catalog\Domain\CategoryId;
+use CeliaCity\Community\Application\ListApprovedCommentsForPlace;
+use CeliaCity\Community\Domain\CommentView;
+use CeliaCity\Media\Domain\MediaAsset;
+use CeliaCity\Media\Domain\MediaRepository;
+use CeliaCity\Shared\Domain\Exception\InvalidValueObjectException;
+use CeliaCity\Shared\Domain\ValueObject\Slug;
+use CeliaCity\Tenancy\Infrastructure\Context\TenantContext;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
+
+final class PlaceShowController extends Controller
+{
+    public function __construct(
+        private readonly TenantContext $tenantContext,
+        private readonly GetPlaceBySlug $getPlaceBySlug,
+        private readonly ListCategories $listCategories,
+        private readonly MediaRepository $media,
+        private readonly ListApprovedCommentsForPlace $listApprovedComments,
+        private readonly CatalogPresenter $presenter,
+    ) {}
+
+    public function __invoke(Request $request): Response
+    {
+        $tenant = $this->tenantContext->require();
+        $slug = $this->parseSlug($request, 'slug');
+
+        $place = $this->getPlaceBySlug->execute($tenant->id, $slug, publishedOnly: true);
+
+        $mediaAssets = array_map(
+            fn (MediaAsset $asset): array => $this->presenter->mediaAsset($asset),
+            $this->media->listForPlace($tenant->id, $place->id),
+        );
+
+        $categoryLookup = array_fill_keys(
+            array_map(static fn (CategoryId $categoryId): string => $categoryId->value(), $place->categoryIds),
+            true,
+        );
+
+        $categories = array_values(array_map(
+            fn (Category $category): array => $this->presenter->category($category),
+            array_filter(
+                $this->listCategories->execute($tenant->id),
+                static fn (Category $category): bool => isset($categoryLookup[$category->id->value()]),
+            ),
+        ));
+
+        $comments = array_map(
+            fn (CommentView $view): array => $this->presenter->commentView($view),
+            $this->listApprovedComments->execute($tenant->id, $place->id),
+        );
+
+        return Inertia::render('Tenant/PlaceShow', [
+            'place' => $this->presenter->placeDetail($place, $mediaAssets, $categories),
+            'comments' => $comments,
+        ]);
+    }
+
+    private function parseSlug(Request $request, string $name): Slug
+    {
+        $raw = $request->route($name);
+
+        if (! is_string($raw) || $raw === '') {
+            abort(404);
+        }
+
+        try {
+            return Slug::fromString($raw);
+        } catch (InvalidValueObjectException) {
+            abort(404);
+        }
+    }
+}

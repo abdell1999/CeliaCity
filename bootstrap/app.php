@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Middleware\EnsureTenantRole;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SecurityHeadersMiddleware;
 use CeliaCity\Catalog\Domain\Exception\CategoryNotFoundException;
@@ -38,6 +39,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'tenant' => ResolveTenantMiddleware::class,
+            'tenant.role' => EnsureTenantRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
