@@ -132,3 +132,15 @@ Resultados verificados en `feat/v2-modernization`:
 ## Licencia
 
 Distribuido bajo licencia [MIT](LICENSE). El código original de 2021–2022 permanece intacto en el tag `v1-legacy`.
+
+## Public Read-Only REST API (v1)
+
+The same `src/*/Application` use cases that power the Inertia/Vue web app also expose a rate-limited (`60 req/min`), tenant-isolated, locale-aware JSON API:
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/api/v1/openapi.json` | OpenAPI 3.1.0 specification |
+| `GET` | `/api/v1/tenants` | Active municipalities and supported locales (no PII) |
+| `GET` | `/api/v1/tenants/{tenant}/categories?locale=es|en|ar` | Localized categories |
+| `GET` | `/api/v1/tenants/{tenant}/places?locale=&category=&featured=&q=&page=&per_page=` | Paginated published places |
+| `GET` | `/api/v1/tenants/{tenant}/places/{slug}?locale=es|en|ar` | Published place detail, media, categories, and SVG QR URL |

@@ -46,6 +46,10 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinutes(10, 5)->by($request->ip() ?? 'unknown');
         });
 
+        RateLimiter::for('api', function (Request $request): Limit {
+            return Limit::perMinute(60)->by($request->ip() ?? 'unknown');
+        });
+
         RateLimiter::for('uploads', function (Request $request): Limit {
             $userId = $request->user()?->getAuthIdentifier();
             $key = is_string($userId) || is_int($userId) ? (string) $userId : ($request->ip() ?? 'unknown');
