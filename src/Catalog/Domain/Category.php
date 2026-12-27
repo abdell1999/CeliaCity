@@ -14,6 +14,12 @@ final readonly class Category
 
     public ?string $icon;
 
+    /** @var array<string, CategoryTranslation> */
+    public array $translations;
+
+    /**
+     * @param  array<string, CategoryTranslation>  $translations
+     */
     public function __construct(
         public CategoryId $id,
         public TenantId $tenantId,
@@ -21,6 +27,7 @@ final readonly class Category
         string $name,
         ?string $icon = null,
         public int $sortOrder = 0,
+        array $translations = [],
     ) {
         $trimmedName = trim($name);
 
@@ -39,6 +46,35 @@ final readonly class Category
         }
 
         $this->name = $trimmedName;
+        $normalizedTranslations = [];
+        foreach ($translations as $translation) {
+            $normalizedTranslations[$translation->locale] = $translation;
+        }
+
         $this->icon = $trimmedIcon === '' ? null : $trimmedIcon;
+        $this->translations = $normalizedTranslations;
+    }
+
+    public function localized(string $locale, string $defaultLocale = 'es'): self
+    {
+        $normalized = strtolower(trim($locale));
+        $fallback = strtolower(trim($defaultLocale));
+
+        $translation = $this->translations[$normalized]
+            ?? ($normalized !== $fallback ? ($this->translations[$fallback] ?? null) : null);
+
+        if ($translation === null) {
+            return $this;
+        }
+
+        return new self(
+            id: $this->id,
+            tenantId: $this->tenantId,
+            slug: $this->slug,
+            name: $translation->name,
+            icon: $this->icon,
+            sortOrder: $this->sortOrder,
+            translations: $this->translations,
+        );
     }
 }

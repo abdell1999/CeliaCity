@@ -10,6 +10,7 @@ use CeliaCity\Catalog\Domain\Place;
 use CeliaCity\Catalog\Domain\PlaceId;
 use CeliaCity\Catalog\Domain\PlaceRepository;
 use CeliaCity\Catalog\Domain\PlaceStatus;
+use CeliaCity\Catalog\Domain\PlaceTranslation;
 use CeliaCity\Shared\Application\HtmlSanitizer;
 use CeliaCity\Shared\Application\IdGenerator;
 use CeliaCity\Shared\Domain\ValueObject\Coordinates;
@@ -39,6 +40,20 @@ final readonly class CreatePlace
             $input->categoryIds,
         );
 
+        /** @var array<string, PlaceTranslation> $translations */
+        $translations = [];
+        foreach ($input->translations as $locale => $entry) {
+            if (trim($entry['name']) === '' && trim($entry['summary']) === '') {
+                continue;
+            }
+            $translations[$locale] = new PlaceTranslation(
+                locale: $locale,
+                name: $entry['name'],
+                summary: $entry['summary'],
+                descriptionHtml: $this->sanitizer->sanitize($entry['descriptionHtml']),
+            );
+        }
+
         $place = new Place(
             id: PlaceId::fromString($this->ids->next()),
             tenantId: $tenantId,
@@ -54,6 +69,7 @@ final readonly class CreatePlace
             status: PlaceStatus::Draft,
             sortOrder: $input->sortOrder,
             categoryIds: $categoryIds,
+            translations: $translations,
         );
 
         $this->places->save($place);

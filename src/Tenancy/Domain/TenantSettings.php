@@ -10,7 +10,18 @@ use CeliaCity\Shared\Domain\ValueObject\EmailAddress;
 
 final readonly class TenantSettings
 {
-    /** @param list<string> $featuredPlaceIds */
+    /** @var list<string> */
+    public const array SUPPORTED_LOCALES = ['es', 'en', 'ar'];
+
+    public string $defaultLocale;
+
+    /** @var list<string> */
+    public array $enabledLocales;
+
+    /**
+     * @param  list<string>  $featuredPlaceIds
+     * @param  list<string>  $enabledLocales
+     */
     public function __construct(
         public string $shortDescription,
         public string $longDescription,
@@ -28,12 +39,37 @@ final readonly class TenantSettings
         public ?string $coverPath = null,
         public ?string $secondaryCoverPath = null,
         public array $featuredPlaceIds = [],
+        string $defaultLocale = 'es',
+        array $enabledLocales = self::SUPPORTED_LOCALES,
     ) {
         new Coordinates($mapCenterLat, $mapCenterLng);
 
         if ($mapZoom < 1 || $mapZoom > 20) {
             throw InvalidValueObjectException::because('Map zoom must be between 1 and 20.');
         }
+
+        $normalizedDefault = strtolower(trim($defaultLocale));
+        if (! in_array($normalizedDefault, self::SUPPORTED_LOCALES, true)) {
+            throw InvalidValueObjectException::because(sprintf('Unsupported default locale "%s".', $defaultLocale));
+        }
+
+        $normalizedEnabled = [];
+        foreach ($enabledLocales as $locale) {
+            $code = strtolower(trim($locale));
+            if (! in_array($code, self::SUPPORTED_LOCALES, true)) {
+                throw InvalidValueObjectException::because(sprintf('Unsupported enabled locale "%s".', $locale));
+            }
+            if (! in_array($code, $normalizedEnabled, true)) {
+                $normalizedEnabled[] = $code;
+            }
+        }
+
+        if (! in_array($normalizedDefault, $normalizedEnabled, true)) {
+            array_unshift($normalizedEnabled, $normalizedDefault);
+        }
+
+        $this->defaultLocale = $normalizedDefault;
+        $this->enabledLocales = $normalizedEnabled;
     }
 
     /** @return array<string, mixed> */
@@ -56,6 +92,8 @@ final readonly class TenantSettings
             'coverPath' => $this->coverPath,
             'secondaryCoverPath' => $this->secondaryCoverPath,
             'featuredPlaceIds' => $this->featuredPlaceIds,
+            'defaultLocale' => $this->defaultLocale,
+            'enabledLocales' => $this->enabledLocales,
         ];
     }
 
@@ -79,6 +117,8 @@ final readonly class TenantSettings
             coverPath: self::nullableStringValue($data, 'coverPath'),
             secondaryCoverPath: self::nullableStringValue($data, 'secondaryCoverPath'),
             featuredPlaceIds: self::stringListValue($data, 'featuredPlaceIds'),
+            defaultLocale: self::stringValue($data, 'defaultLocale', 'es'),
+            enabledLocales: self::enabledLocalesValue($data),
         );
     }
 
@@ -177,5 +217,20 @@ final readonly class TenantSettings
         }
 
         return $result;
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return list<string>
+     */
+    private static function enabledLocalesValue(array $data): array
+    {
+        if (! array_key_exists('enabledLocales', $data) || $data['enabledLocales'] === null) {
+            return self::SUPPORTED_LOCALES;
+        }
+
+        $locales = self::stringListValue($data, 'enabledLocales');
+
+        return $locales === [] ? self::SUPPORTED_LOCALES : $locales;
     }
 }

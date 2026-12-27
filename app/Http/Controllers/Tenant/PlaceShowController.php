@@ -37,7 +37,9 @@ final class PlaceShowController extends Controller
         $tenant = $this->tenantContext->require();
         $slug = $this->parseSlug($request, 'slug');
 
-        $place = $this->getPlaceBySlug->execute($tenant->id, $slug, publishedOnly: true);
+        $locale = app()->getLocale();
+        $defaultLocale = $tenant->settings->defaultLocale;
+        $place = $this->getPlaceBySlug->execute($tenant->id, $slug, publishedOnly: true)->localized($locale, $defaultLocale);
 
         $mediaAssets = array_map(
             fn (MediaAsset $asset): array => $this->presenter->mediaAsset($asset),
@@ -50,7 +52,7 @@ final class PlaceShowController extends Controller
         );
 
         $categories = array_values(array_map(
-            fn (Category $category): array => $this->presenter->category($category),
+            fn (Category $category): array => $this->presenter->category($category->localized($locale, $defaultLocale)),
             array_filter(
                 $this->listCategories->execute($tenant->id),
                 static fn (Category $category): bool => isset($categoryLookup[$category->id->value()]),

@@ -6,16 +6,37 @@ import AppCard from '@/Components/UI/AppCard.vue';
 import AppModal from '@/Components/UI/AppModal.vue';
 import { useTenantUrl } from '@/composables/useTenantUrl';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
-import type { Category } from '@/types';
-import { Head, router, useForm } from '@inertiajs/vue3';
+import type { Category, ContentLocale, SharedPageProps } from '@/types';
+import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { Pencil, Plus, Trash2 } from 'lucide-vue-next';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 defineProps<{
     categories: Category[];
 }>();
 
+const page = usePage<SharedPageProps>();
 const { tenantUrl } = useTenantUrl();
+
+const defaultLocale = computed<ContentLocale>(() => page.props.tenant?.settings.defaultLocale ?? 'es');
+const secondaryLocales = computed<ContentLocale[]>(() => {
+    const enabled = page.props.tenant?.settings.enabledLocales ?? ['es', 'en', 'ar'];
+    return enabled.filter((code) => code !== defaultLocale.value);
+});
+
+const localeLabels: Record<ContentLocale, string> = {
+    es: 'Español',
+    en: 'English',
+    ar: 'العربية',
+};
+
+function emptyTranslations(): Record<ContentLocale, { name: string }> {
+    return {
+        es: { name: '' },
+        en: { name: '' },
+        ar: { name: '' },
+    };
+}
 
 const formModalOpen = ref(false);
 const editingCategory = ref<Category | null>(null);
@@ -27,11 +48,13 @@ const form = useForm({
     slug: '',
     icon: '',
     sortOrder: 0,
+    translations: emptyTranslations(),
 });
 
 function openCreate(): void {
     editingCategory.value = null;
     form.reset();
+    form.translations = emptyTranslations();
     form.clearErrors();
     formModalOpen.value = true;
 }
@@ -43,6 +66,11 @@ function openEdit(category: Category): void {
     form.slug = category.slug;
     form.icon = category.icon ?? '';
     form.sortOrder = category.sortOrder;
+    form.translations = {
+        es: { name: category.translations?.es?.name ?? '' },
+        en: { name: category.translations?.en?.name ?? '' },
+        ar: { name: category.translations?.ar?.name ?? '' },
+    };
     formModalOpen.value = true;
 }
 
@@ -205,6 +233,25 @@ const { t } = useI18n();
                             type="number"
                             min="0"
                             class="mt-1 w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-3 py-2 text-sm tabular-nums"
+                        >
+                    </div>
+                </div>
+
+                <div v-if="secondaryLocales.length > 0" class="space-y-3 border-t border-[var(--cc-border)] pt-3">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-[var(--cc-muted)]">
+                        {{ t('adminPages.translationsOptional') }}
+                    </p>
+                    <div v-for="loc in secondaryLocales" :key="loc">
+                        <label :for="`cat-name-${loc}`" class="block text-sm font-medium">
+                            {{ t('adminPages.name') }} ({{ localeLabels[loc] }})
+                        </label>
+                        <input
+                            :id="`cat-name-${loc}`"
+                            v-model="form.translations[loc].name"
+                            type="text"
+                            maxlength="120"
+                            :dir="loc === 'ar' ? 'rtl' : 'ltr'"
+                            class="mt-1 w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-3 py-2 text-sm"
                         >
                     </div>
                 </div>

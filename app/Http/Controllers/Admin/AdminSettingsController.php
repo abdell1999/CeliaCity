@@ -77,6 +77,9 @@ final class AdminSettingsController extends Controller
             'ownerName' => ['nullable', 'string', 'max:180'],
             'featuredPlaceIds' => ['nullable', 'array'],
             'featuredPlaceIds.*' => ['required', 'uuid'],
+            'defaultLocale' => ['nullable', Rule::in(TenantSettings::SUPPORTED_LOCALES)],
+            'enabledLocales' => ['nullable', 'array', 'min:1'],
+            'enabledLocales.*' => ['required', Rule::in(TenantSettings::SUPPORTED_LOCALES)],
         ]);
 
         $featuredPlaceIds = $this->validateFeaturedPlaceIds(
@@ -104,6 +107,8 @@ final class AdminSettingsController extends Controller
             coverPath: $tenant->settings->coverPath,
             secondaryCoverPath: $tenant->settings->secondaryCoverPath,
             featuredPlaceIds: $featuredPlaceIds,
+            defaultLocale: $this->nullableStringValue($validated['defaultLocale'] ?? null) ?? $tenant->settings->defaultLocale,
+            enabledLocales: $this->extractStringList($validated['enabledLocales'] ?? null, $tenant->settings->enabledLocales),
         );
 
         $updated = new Tenant(
@@ -191,5 +196,25 @@ final class AdminSettingsController extends Controller
     private function intValue(mixed $value): int
     {
         return is_numeric($value) ? (int) $value : 15;
+    }
+
+    /**
+     * @param  list<string>  $fallback
+     * @return list<string>
+     */
+    private function extractStringList(mixed $value, array $fallback): array
+    {
+        if (! is_array($value) || $value === []) {
+            return $fallback;
+        }
+
+        $result = [];
+        foreach ($value as $item) {
+            if (is_string($item)) {
+                $result[] = $item;
+            }
+        }
+
+        return $result === [] ? $fallback : $result;
     }
 }

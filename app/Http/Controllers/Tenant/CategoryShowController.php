@@ -34,6 +34,8 @@ final class CategoryShowController extends Controller
         $tenant = $this->tenantContext->require();
         $slug = $this->parseSlug($request, 'slug');
 
+        $locale = app()->getLocale();
+        $defaultLocale = $tenant->settings->defaultLocale;
         $category = $this->categories->findBySlug($tenant->id, $slug);
 
         if ($category === null) {
@@ -51,9 +53,9 @@ final class CategoryShowController extends Controller
         );
 
         return Inertia::render('Tenant/CategoryShow', [
-            'category' => $this->presenter->category($category),
+            'category' => $this->presenter->category($category->localized($locale, $defaultLocale)),
             'places' => array_map(
-                fn (Place $place): array => $this->presenter->placeSummary($place, $coverUrls[$place->id->value()] ?? null),
+                fn (Place $place): array => $this->presenter->placeSummary($place->localized($locale, $defaultLocale), $coverUrls[$place->id->value()] ?? null),
                 $places,
             ),
         ]);

@@ -8,6 +8,7 @@ use CeliaCity\Tenancy\Infrastructure\Persistence\Eloquent\BelongsToTenant;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property string $id
@@ -25,6 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property string $status
  * @property int $sort_order
  * @property-read Collection<int, CategoryModel> $categories
+ * @property-read Collection<int, PlaceTranslationModel> $translations
  */
 final class PlaceModel extends Model
 {
@@ -71,5 +73,13 @@ final class PlaceModel extends Model
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(CategoryModel::class, 'category_place', 'place_id', 'category_id');
+    }
+
+    /**
+     * @return HasMany<PlaceTranslationModel, $this>
+     */
+    public function translations(): HasMany
+    {
+        return $this->hasMany(PlaceTranslationModel::class, 'place_id', 'id');
     }
 }

@@ -152,7 +152,15 @@
         "moderationAndSeo": "المراجعة وSEO والأماكن المميزة",
         "featuredPlaces": "الأماكن المميزة في الصفحة الرئيسية",
         "quickActions": "إجراءات سريعة",
-        "newPlace": "مكان جديد"
+        "newPlace": "مكان جديد",
+        "languagesTitle": "لغات المحتوى",
+        "languagesHint": "حدّد اللغة الأساسية للبلدية واللغات الإضافية المتاحة لترجمة الأماكن والفئات.",
+        "defaultLocale": "اللغة الرئيسية (الافتراضية)",
+        "enabledLocales": "اللغات المفعّلة",
+        "contentLanguages": "لغات المحتوى",
+        "translationsOptional": "ترجمات اختيارية",
+        "summary": "ملخص",
+        "translationFallbackHint": "ترجمة اختيارية باللغة {lang}. إذا تُركت فارغة، سيظهر محتوى {base} تلقائياً. يبقى الرابط المختصر مشتركاً للحفاظ على الروابط ورموز QR."
     },
     "legal": {
         "eyebrow": "الشفافية والامتثال · اللائحة الأوروبية GDPR / LSSI-CE",

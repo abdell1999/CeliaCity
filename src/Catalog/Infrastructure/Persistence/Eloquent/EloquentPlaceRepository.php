@@ -10,6 +10,7 @@ use CeliaCity\Catalog\Domain\Place;
 use CeliaCity\Catalog\Domain\PlaceId;
 use CeliaCity\Catalog\Domain\PlaceRepository;
 use CeliaCity\Catalog\Domain\PlaceStatus;
+use CeliaCity\Catalog\Domain\PlaceTranslation;
 use CeliaCity\Shared\Domain\ValueObject\Coordinates;
 use CeliaCity\Shared\Domain\ValueObject\Slug;
 use CeliaCity\Shared\Domain\ValueObject\TenantId;
@@ -137,6 +138,34 @@ final class EloquentPlaceRepository implements PlaceRepository
                 );
 
             $model->categories()->sync($categoryIdStrings);
+
+            $now = now();
+            $keepLocales = array_keys($place->translations);
+
+            $deleteQuery = DB::table('place_translations')
+                ->where('place_id', $place->id->value());
+
+            if ($keepLocales !== []) {
+                $deleteQuery->whereNotIn('locale', $keepLocales);
+            }
+
+            $deleteQuery->delete();
+
+            foreach ($place->translations as $translation) {
+                DB::table('place_translations')->updateOrInsert(
+                    [
+                        'place_id' => $place->id->value(),
+                        'locale' => $translation->locale,
+                    ],
+                    [
+                        'name' => $translation->name,
+                        'summary' => $translation->summary,
+                        'description_html' => $translation->descriptionHtml,
+                        'updated_at' => $now,
+                        'created_at' => $now,
+                    ],
+                );
+            }
         });
     }
 
@@ -156,6 +185,7 @@ final class EloquentPlaceRepository implements PlaceRepository
         return PlaceModel::query()
             ->where('tenant_id', $tenantId->value())
             ->with([
+                'translations',
                 'categories' => static function (Relation $relation) use ($tenantId): void {
                     $relation->getQuery()
                         ->where('categories.tenant_id', $tenantId->value())
@@ -174,6 +204,17 @@ final class EloquentPlaceRepository implements PlaceRepository
             ->values()
             ->all();
 
+        /** @var array<string, PlaceTranslation> $translations */
+        $translations = [];
+        foreach ($model->translations as $row) {
+            $translations[$row->locale] = new PlaceTranslation(
+                locale: $row->locale,
+                name: $row->name,
+                summary: $row->summary,
+                descriptionHtml: $row->description_html,
+            );
+        }
+
         return new Place(
             id: PlaceId::fromString($model->id),
             tenantId: TenantId::fromString($model->tenant_id),
@@ -189,6 +230,7 @@ final class EloquentPlaceRepository implements PlaceRepository
             status: PlaceStatus::from($model->status),
             sortOrder: $model->sort_order,
             categoryIds: $categoryIds,
+            translations: $translations,
         );
     }
 }

@@ -8,6 +8,8 @@ export type ModerationStatus = 'pending' | 'approved' | 'rejected';
 
 export type TenancyMode = 'path' | 'subdomain' | 'single';
 
+export type ContentLocale = 'es' | 'en' | 'ar';
+
 export type MediaKind = 'image' | 'video' | 'document';
 
 export interface AuthUser {
@@ -36,6 +38,8 @@ export interface TenantSettings {
     coverPath: string | null;
     secondaryCoverPath: string | null;
     featuredPlaceIds: string[];
+    defaultLocale: ContentLocale;
+    enabledLocales: ContentLocale[];
 }
 
 export interface Tenant {
@@ -57,12 +61,17 @@ export interface PlatformTenantSummary {
     coverUrl: string | null;
 }
 
+export interface CategoryTranslation {
+    name: string;
+}
+
 export interface Category {
     id: string;
     slug: string;
     name: string;
     icon: string | null;
     sortOrder: number;
+    translations?: Partial<Record<ContentLocale, CategoryTranslation>>;
 }
 
 export interface MediaAsset {
@@ -91,6 +100,12 @@ export interface PlaceSummary {
     coverUrl: string | null;
 }
 
+export interface PlaceTranslation {
+    name: string;
+    summary: string;
+    descriptionHtml: string;
+}
+
 export interface PlaceDetail extends PlaceSummary {
     descriptionHtml: string;
     phone: string | null;
@@ -98,6 +113,7 @@ export interface PlaceDetail extends PlaceSummary {
     website: string | null;
     media: MediaAsset[];
     categories: Category[];
+    translations?: Partial<Record<ContentLocale, PlaceTranslation>>;
 }
 
 export interface CommentAuthor {

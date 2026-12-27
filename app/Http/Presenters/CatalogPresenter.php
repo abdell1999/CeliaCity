@@ -239,4 +239,36 @@ final class CatalogPresenter
 
         return Storage::disk($disk)->url($path);
     }
+
+    /**
+     * @return array<string, array{name: string, summary: string, descriptionHtml: string}>
+     */
+    public function placeTranslations(Place $place): array
+    {
+        $result = [];
+        foreach ($place->translations as $locale => $translation) {
+            $result[$locale] = [
+                'name' => $translation->name,
+                'summary' => $translation->summary,
+                'descriptionHtml' => $translation->descriptionHtml,
+            ];
+        }
+
+        return $result;
+    }
+
+    /**
+     * @return array<string, array{name: string}>
+     */
+    public function categoryTranslations(Category $category): array
+    {
+        $result = [];
+        foreach ($category->translations as $locale => $translation) {
+            $result[$locale] = [
+                'name' => $translation->name,
+            ];
+        }
+
+        return $result;
+    }
 }

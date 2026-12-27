@@ -14,6 +14,7 @@ use CeliaCity\Catalog\Application\UpdateCategory;
 use CeliaCity\Catalog\Domain\Category;
 use CeliaCity\Catalog\Domain\CategoryId;
 use CeliaCity\Shared\Domain\Exception\InvalidValueObjectException;
+use CeliaCity\Tenancy\Domain\TenantSettings;
 use CeliaCity\Tenancy\Infrastructure\Context\TenantContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -36,7 +37,10 @@ final class AdminCategoryController extends Controller
         $tenant = $this->tenantContext->require();
 
         $categories = array_map(
-            fn (Category $category): array => $this->presenter->category($category),
+            fn (Category $category): array => [
+                ...$this->presenter->category($category),
+                'translations' => $this->presenter->categoryTranslations($category),
+            ],
             $this->listCategories->execute($tenant->id),
         );
 
@@ -89,6 +93,8 @@ final class AdminCategoryController extends Controller
             'slug' => ['nullable', 'string', 'max:120'],
             'icon' => ['nullable', 'string', 'max:64'],
             'sortOrder' => ['nullable', 'integer', 'min:0'],
+            'translations' => ['nullable', 'array'],
+            'translations.*.name' => ['nullable', 'string', 'max:120'],
         ]);
 
         return new CategoryInput(
@@ -96,6 +102,7 @@ final class AdminCategoryController extends Controller
             slug: $this->nullableStringValue($validated['slug'] ?? null),
             icon: $this->nullableStringValue($validated['icon'] ?? null),
             sortOrder: is_numeric($validated['sortOrder'] ?? null) ? (int) $validated['sortOrder'] : 0,
+            translations: $this->extractCategoryTranslations($validated['translations'] ?? null),
         );
     }
 
@@ -123,5 +130,31 @@ final class AdminCategoryController extends Controller
         $trimmed = trim($value);
 
         return $trimmed === '' ? null : $trimmed;
+    }
+
+    /**
+     * @return array<string, array{name: string}>
+     */
+    private function extractCategoryTranslations(mixed $raw): array
+    {
+        if (! is_array($raw)) {
+            return [];
+        }
+
+        $result = [];
+        foreach ($raw as $locale => $entry) {
+            if (! is_string($locale) || ! in_array($locale, TenantSettings::SUPPORTED_LOCALES, true) || ! is_array($entry)) {
+                continue;
+            }
+
+            $name = is_string($entry['name'] ?? null) ? trim($entry['name']) : '';
+            if ($name === '') {
+                continue;
+            }
+
+            $result[$locale] = ['name' => $name];
+        }
+
+        return $result;
     }
 }

@@ -6,7 +6,7 @@ import AppCard from '@/Components/UI/AppCard.vue';
 import { applyDocumentTheme } from '@/composables/useTheme';
 import { useTenantUrl } from '@/composables/useTenantUrl';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
-import type { PlaceSummary, Tenant, ThemeKey } from '@/types';
+import type { ContentLocale, PlaceSummary, Tenant, ThemeKey } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { Save } from 'lucide-vue-next';
 
@@ -49,7 +49,32 @@ const form = useForm({
     seoDescription: props.tenant.settings.seoDescription ?? '',
     ownerName: props.tenant.settings.ownerName ?? '',
     featuredPlaceIds: [...props.tenant.settings.featuredPlaceIds],
+    defaultLocale: props.tenant.settings.defaultLocale ?? 'es',
+    enabledLocales: [...(props.tenant.settings.enabledLocales ?? ['es', 'en', 'ar'])] as ContentLocale[],
 });
+
+const localeOptions: Array<{ code: ContentLocale; label: string }> = [
+    { code: 'es', label: 'Español (es)' },
+    { code: 'en', label: 'English (en)' },
+    { code: 'ar', label: 'العربية (ar)' },
+];
+
+function toggleEnabledLocale(code: ContentLocale): void {
+    if (code === form.defaultLocale) {
+        return;
+    }
+    if (form.enabledLocales.includes(code)) {
+        form.enabledLocales = form.enabledLocales.filter((item) => item !== code);
+    } else {
+        form.enabledLocales = [...form.enabledLocales, code];
+    }
+}
+
+function handleDefaultLocaleChange(): void {
+    if (!form.enabledLocales.includes(form.defaultLocale)) {
+        form.enabledLocales = [form.defaultLocale, ...form.enabledLocales];
+    }
+}
 
 function previewTheme(theme: ThemeKey): void {
     form.theme = theme;
@@ -145,6 +170,48 @@ const { t } = useI18n();
                 <div>
                     <label for="s-history" class="block text-sm font-medium">Historia</label>
                     <textarea id="s-history" v-model="form.history" rows="4" class="mt-1 w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-3 py-2 text-sm" />
+                </div>
+            </AppCard>
+
+            <AppCard class="space-y-4">
+                <h2 class="text-base font-semibold">{{ t('adminPages.languagesTitle') }}</h2>
+                <p class="text-sm text-[var(--cc-muted)]">
+                    {{ t('adminPages.languagesHint') }}
+                </p>
+                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <div>
+                        <label for="s-default-locale" class="block text-sm font-medium">{{ t('adminPages.defaultLocale') }}</label>
+                        <select
+                            id="s-default-locale"
+                            v-model="form.defaultLocale"
+                            class="mt-1 w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-3 py-2 text-sm"
+                            @change="handleDefaultLocaleChange"
+                        >
+                            <option v-for="loc in localeOptions" :key="loc.code" :value="loc.code">
+                                {{ loc.label }}
+                            </option>
+                        </select>
+                    </div>
+                    <fieldset>
+                        <legend class="text-sm font-medium">{{ t('adminPages.enabledLocales') }}</legend>
+                        <div class="mt-2 flex flex-wrap gap-3">
+                            <label
+                                v-for="loc in localeOptions"
+                                :key="loc.code"
+                                class="flex items-center gap-2 rounded-[var(--cc-radius)] border border-[var(--cc-border)] px-3 py-1.5 text-sm"
+                                :class="loc.code === form.defaultLocale ? 'bg-[var(--cc-surface-muted)] opacity-80' : 'cursor-pointer'"
+                            >
+                                <input
+                                    type="checkbox"
+                                    :checked="form.enabledLocales.includes(loc.code)"
+                                    :disabled="loc.code === form.defaultLocale"
+                                    class="size-4 accent-[var(--cc-accent)]"
+                                    @change="toggleEnabledLocale(loc.code)"
+                                >
+                                <span>{{ loc.label }}</span>
+                            </label>
+                        </div>
+                    </fieldset>
                 </div>
             </AppCard>
 

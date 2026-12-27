@@ -10,6 +10,7 @@ use CeliaCity\Catalog\Domain\Exception\PlaceNotFoundException;
 use CeliaCity\Catalog\Domain\Place;
 use CeliaCity\Catalog\Domain\PlaceId;
 use CeliaCity\Catalog\Domain\PlaceRepository;
+use CeliaCity\Catalog\Domain\PlaceTranslation;
 use CeliaCity\Shared\Application\HtmlSanitizer;
 use CeliaCity\Shared\Domain\ValueObject\Coordinates;
 use CeliaCity\Shared\Domain\ValueObject\Slug;
@@ -45,6 +46,20 @@ final readonly class UpdatePlace
             $input->categoryIds,
         );
 
+        /** @var array<string, PlaceTranslation> $translations */
+        $translations = [];
+        foreach ($input->translations as $locale => $entry) {
+            if (trim($entry['name']) === '' && trim($entry['summary']) === '') {
+                continue;
+            }
+            $translations[$locale] = new PlaceTranslation(
+                locale: $locale,
+                name: $entry['name'],
+                summary: $entry['summary'],
+                descriptionHtml: $this->sanitizer->sanitize($entry['descriptionHtml']),
+            );
+        }
+
         $updated = new Place(
             id: $existing->id,
             tenantId: $existing->tenantId,
@@ -60,6 +75,7 @@ final readonly class UpdatePlace
             status: $existing->status,
             sortOrder: $input->sortOrder,
             categoryIds: $categoryIds,
+            translations: $translations,
         );
 
         $this->places->save($updated);

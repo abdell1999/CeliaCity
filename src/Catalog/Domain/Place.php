@@ -25,8 +25,12 @@ final readonly class Place
     /** @var list<CategoryId> */
     public array $categoryIds;
 
+    /** @var array<string, PlaceTranslation> */
+    public array $translations;
+
     /**
      * @param  list<CategoryId>  $categoryIds
+     * @param  array<string, PlaceTranslation>  $translations
      */
     public function __construct(
         public PlaceId $id,
@@ -43,6 +47,7 @@ final readonly class Place
         public PlaceStatus $status = PlaceStatus::Draft,
         public int $sortOrder = 0,
         array $categoryIds = [],
+        array $translations = [],
     ) {
         $trimmedName = trim($name);
 
@@ -85,7 +90,13 @@ final readonly class Place
         $this->phone = $normalizedPhone;
         $this->address = $normalizedAddress;
         $this->website = $normalizedWebsite;
+        $normalizedTranslations = [];
+        foreach ($translations as $translation) {
+            $normalizedTranslations[$translation->locale] = $translation;
+        }
+
         $this->categoryIds = $uniqueCategoryIds;
+        $this->translations = $normalizedTranslations;
     }
 
     public function changeStatus(PlaceStatus $target): self
@@ -113,6 +124,7 @@ final readonly class Place
             status: $target,
             sortOrder: $this->sortOrder,
             categoryIds: $this->categoryIds,
+            translations: $this->translations,
         );
     }
 
@@ -161,5 +173,36 @@ final readonly class Place
         }
 
         return $trimmed;
+    }
+
+    public function localized(string $locale, string $defaultLocale = 'es'): self
+    {
+        $normalized = strtolower(trim($locale));
+        $fallback = strtolower(trim($defaultLocale));
+
+        $translation = $this->translations[$normalized]
+            ?? ($normalized !== $fallback ? ($this->translations[$fallback] ?? null) : null);
+
+        if ($translation === null) {
+            return $this;
+        }
+
+        return new self(
+            id: $this->id,
+            tenantId: $this->tenantId,
+            slug: $this->slug,
+            name: $translation->name,
+            summary: $translation->summary,
+            descriptionHtml: $translation->descriptionHtml,
+            coordinates: $this->coordinates,
+            phone: $this->phone,
+            address: $this->address,
+            website: $this->website,
+            isFeatured: $this->isFeatured,
+            status: $this->status,
+            sortOrder: $this->sortOrder,
+            categoryIds: $this->categoryIds,
+            translations: $this->translations,
+        );
     }
 }

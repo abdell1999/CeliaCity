@@ -6,8 +6,9 @@ import AppCard from '@/Components/UI/AppCard.vue';
 import PlaceStatusBadge from '@/Components/UI/PlaceStatusBadge.vue';
 import { useTenantUrl } from '@/composables/useTenantUrl';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
-import type { Category, MediaAsset, PlaceDetail, SharedPageProps } from '@/types';
+import type { Category, ContentLocale, MediaAsset, PlaceDetail, PlaceTranslation, SharedPageProps } from '@/types';
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
+import { useI18n } from 'vue-i18n';
 import {
     AlertCircle,
     ArrowLeft,
@@ -16,7 +17,7 @@ import {
     MapPin,
     Save,
 } from 'lucide-vue-next';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 
 const props = withDefaults(
     defineProps<{
@@ -30,11 +31,47 @@ const props = withDefaults(
 );
 
 const page = usePage<SharedPageProps>();
+const { t } = useI18n();
 const { tenantUrl } = useTenantUrl();
 
 const tenant = computed(() => page.props.tenant);
 const tenantName = computed(() => tenant.value?.name ?? 'CeliaCity');
 const isEditing = computed(() => props.place !== null);
+
+const defaultLocale = computed<ContentLocale>(() => tenant.value?.settings.defaultLocale ?? 'es');
+const enabledLocales = computed<ContentLocale[]>(() => {
+    const list = tenant.value?.settings.enabledLocales ?? ['es', 'en', 'ar'];
+    return list.length > 0 ? list : ['es'];
+});
+const activeLocale = ref<ContentLocale>(tenant.value?.settings.defaultLocale ?? 'es');
+const isDefaultLocaleTab = computed(() => activeLocale.value === defaultLocale.value);
+
+const localeLabels: Record<ContentLocale, string> = {
+    es: 'Español',
+    en: 'English',
+    ar: 'العربية',
+};
+
+function initialPlaceTranslations(): Record<ContentLocale, PlaceTranslation> {
+    const tMap = props.place?.translations ?? {};
+    return {
+        es: {
+            name: tMap.es?.name ?? '',
+            summary: tMap.es?.summary ?? '',
+            descriptionHtml: tMap.es?.descriptionHtml ?? '',
+        },
+        en: {
+            name: tMap.en?.name ?? '',
+            summary: tMap.en?.summary ?? '',
+            descriptionHtml: tMap.en?.descriptionHtml ?? '',
+        },
+        ar: {
+            name: tMap.ar?.name ?? '',
+            summary: tMap.ar?.summary ?? '',
+            descriptionHtml: tMap.ar?.descriptionHtml ?? '',
+        },
+    };
+}
 
 const defaultLat = tenant.value?.settings.mapCenterLat ?? 40.4168;
 const defaultLng = tenant.value?.settings.mapCenterLng ?? -3.7038;
@@ -53,14 +90,23 @@ const form = useForm({
     isFeatured: props.place?.isFeatured ?? false,
     sortOrder: props.place?.sortOrder ?? 0,
     categoryIds: props.place ? [...props.place.categoryIds] : ([] as string[]),
+    translations: initialPlaceTranslations(),
 });
+
+function hasTranslation(locale: ContentLocale): boolean {
+    if (locale === defaultLocale.value) {
+        return form.name.trim() !== '';
+    }
+    const entry = form.translations[locale];
+    return entry.name.trim() !== '' || entry.summary.trim() !== '';
+}
 
 const domainError = computed(() => {
     const errors = form.errors as Record<string, string | undefined>;
     return errors.domain ?? null;
 });
 
-const summaryLength = computed(() => form.summary.length);
+const summaryLength = computed(() => isDefaultLocaleTab.value ? form.summary.length : form.translations[activeLocale.value].summary.length);
 
 const mapCenter = computed<[number, number]>(() => {
     const lat = Number(form.latitude);
@@ -152,11 +198,93 @@ function submit(): void {
                 <div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
                     <div class="space-y-6">
                         <AppCard class="space-y-5">
-                            <h2 class="font-display text-lg font-semibold text-[var(--cc-ink)]">
-                                Información básica
-                            </h2>
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <h2 class="font-display text-lg font-semibold text-[var(--cc-ink)]">
+                                    Información básica
+                                </h2>
 
-                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                                <div
+                                    v-if="enabledLocales.length > 1"
+                                    role="tablist"
+                                    :aria-label="t('adminPages.contentLanguages')"
+                                    class="flex flex-wrap gap-1.5"
+                                >
+                                    <button
+                                        v-for="loc in enabledLocales"
+                                        :key="loc"
+                                        type="button"
+                                        role="tab"
+                                        :aria-selected="activeLocale === loc"
+                                        class="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--cc-radius)] border px-2.5 py-1 text-xs font-medium transition-colors"
+                                        :class="
+                                            activeLocale === loc
+                                                ? 'border-[var(--cc-accent)] bg-[var(--cc-accent)] text-[var(--cc-accent-ink)]'
+                                                : 'border-[var(--cc-border)] bg-[var(--cc-surface)] text-[var(--cc-muted)] hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]'
+                                        "
+                                        @click="activeLocale = loc"
+                                    >
+                                        <span class="uppercase">{{ loc }}</span>
+                                        <span class="hidden sm:inline">· {{ localeLabels[loc] }}</span>
+                                        <span
+                                            v-if="loc !== defaultLocale && hasTranslation(loc)"
+                                            class="inline-block h-1.5 w-1.5 rounded-full bg-current opacity-80"
+                                            aria-hidden="true"
+                                        />
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div v-if="!isDefaultLocaleTab" :dir="activeLocale === 'ar' ? 'rtl' : 'ltr'" class="space-y-5">
+                                <p class="rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface-muted)] px-3.5 py-2.5 text-xs text-[var(--cc-muted)]">
+                                    {{ t('adminPages.translationFallbackHint', { lang: localeLabels[activeLocale], base: localeLabels[defaultLocale] }) }}
+                                </p>
+
+                                <div class="space-y-1.5">
+                                    <label :for="`place-name-${activeLocale}`" class="block text-sm font-medium text-[var(--cc-ink)]">
+                                        {{ t('adminPages.name') }} ({{ localeLabels[activeLocale] }})
+                                    </label>
+                                    <input
+                                        :id="`place-name-${activeLocale}`"
+                                        v-model="form.translations[activeLocale].name"
+                                        type="text"
+                                        maxlength="180"
+                                        class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-3.5 py-2 text-sm text-[var(--cc-ink)] placeholder:text-[var(--cc-muted)] focus:border-[var(--cc-accent)]"
+                                    />
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <label :for="`place-summary-${activeLocale}`" class="block text-sm font-medium text-[var(--cc-ink)]">
+                                            {{ t('adminPages.summary') }} ({{ localeLabels[activeLocale] }})
+                                        </label>
+                                        <span class="font-mono text-xs tabular-nums text-[var(--cc-muted)]">
+                                            {{ summaryLength }}/320
+                                        </span>
+                                    </div>
+                                    <textarea
+                                        :id="`place-summary-${activeLocale}`"
+                                        v-model="form.translations[activeLocale].summary"
+                                        rows="3"
+                                        maxlength="320"
+                                        class="w-full resize-y rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-3.5 py-2 text-sm leading-relaxed text-[var(--cc-ink)] placeholder:text-[var(--cc-muted)] focus:border-[var(--cc-accent)]"
+                                    />
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label :for="`place-description-${activeLocale}`" class="block text-sm font-medium text-[var(--cc-ink)]">
+                                        {{ t('editor.defaultAriaLabel') }} ({{ localeLabels[activeLocale] }})
+                                    </label>
+                                    <RichTextEditor
+                                        :id="`place-description-${activeLocale}`"
+                                        :key="`editor-${activeLocale}`"
+                                        v-model="form.translations[activeLocale].descriptionHtml"
+                                        :dir="activeLocale === 'ar' ? 'rtl' : 'ltr'"
+                                        :aria-label="`${t('editor.defaultAriaLabel')} (${localeLabels[activeLocale]})`"
+                                    />
+                                </div>
+                            </div>
+
+                            <div v-else class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                                 <div class="space-y-1.5 sm:col-span-2">
                                     <label
                                         for="place-name"
@@ -284,6 +412,7 @@ function submit(): void {
                                     </label>
                                     <RichTextEditor
                                         id="place-description"
+                                        :key="`editor-${defaultLocale}`"
                                         v-model="form.descriptionHtml"
                                         aria-label="Descripción detallada del lugar"
                                         :aria-invalid="Boolean(form.errors.descriptionHtml)"

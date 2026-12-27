@@ -26,9 +26,9 @@ Hoja de ruta priorizada tras el lanzamiento de **CeliaCity v2.0** (monolito modu
 - [ ] Actualizar `theme-flow`, `locale-flow` y `@awesomeeditor/ui-vue` cuando se incorporen las mejoras recogidas en la integración real (`colorSchemeMeta`, `revertToSystem`, `clearValue` en cookies/localStorage, `parseHtml` re-exportado).
 
 ### 2. Contenido multidioma real en PostgreSQL (Paso 2 de i18n)
-- [ ] `defaultLocale` y `enabledLocales` en `TenantSettings`.
-- [ ] Tablas `place_translations` y `category_translations` con fallback limpio al idioma por defecto del municipio.
-- [ ] Pestañas por idioma en `Admin/Places/Form.vue` con Awesome Editor.
+- [x] `defaultLocale` y `enabledLocales` en `TenantSettings` (editables en `Admin/Settings/Edit.vue`).
+- [x] Tablas `place_translations` y `category_translations` en PostgreSQL con sanitización HTML en servidor y fallback limpio al idioma por defecto del municipio.
+- [x] Pestañas por idioma en `Admin/Places/Form.vue` con Awesome Editor (incluyendo RTL para árabe) y campos de traducción en `Admin/Categories/Index.vue`.
 
 ### 3. Presentación pública y verificación E2E
 - [ ] Fotografías reales con licencia libre (atribución incluida) para Purullena y Macael, optimizadas a WebP con `srcset` y `loading="lazy"`.

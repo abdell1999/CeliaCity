@@ -152,7 +152,15 @@
         "moderationAndSeo": "Moderación, SEO y lugares destacados",
         "featuredPlaces": "Lugares destacados en portada",
         "quickActions": "Acciones rápidas",
-        "newPlace": "Nuevo lugar"
+        "newPlace": "Nuevo lugar",
+        "languagesTitle": "Idiomas del contenido",
+        "languagesHint": "Define el idioma base del municipio y los idiomas adicionales disponibles para traducir lugares y categorías.",
+        "defaultLocale": "Idioma principal (por defecto)",
+        "enabledLocales": "Idiomas habilitados",
+        "contentLanguages": "Idiomas del contenido",
+        "translationsOptional": "Traducciones opcionales",
+        "summary": "Resumen",
+        "translationFallbackHint": "Traducción opcional en {lang}. Si se deja vacía, se mostrará automáticamente el contenido en {base}. El slug se mantiene común para conservar enlaces y códigos QR."
     },
     "legal": {
         "eyebrow": "Transparencia y cumplimiento · RGPD / LSSI-CE",

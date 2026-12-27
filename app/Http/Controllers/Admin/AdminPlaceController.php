@@ -23,6 +23,7 @@ use CeliaCity\Catalog\Domain\PlaceStatus;
 use CeliaCity\Media\Domain\MediaAsset;
 use CeliaCity\Media\Domain\MediaRepository;
 use CeliaCity\Shared\Domain\Exception\InvalidValueObjectException;
+use CeliaCity\Tenancy\Domain\TenantSettings;
 use CeliaCity\Tenancy\Infrastructure\Context\TenantContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -133,7 +134,10 @@ final class AdminPlaceController extends Controller
         );
 
         return Inertia::render('Admin/Places/Form', [
-            'place' => $this->presenter->placeDetail($place, $mediaAssets, $placeCategories),
+            'place' => [
+                ...$this->presenter->placeDetail($place, $mediaAssets, $placeCategories),
+                'translations' => $this->presenter->placeTranslations($place),
+            ],
             'categories' => $categories,
             'mediaAssets' => $mediaAssets,
         ]);
@@ -199,6 +203,10 @@ final class AdminPlaceController extends Controller
             'sortOrder' => ['nullable', 'integer', 'min:0'],
             'categoryIds' => ['nullable', 'array'],
             'categoryIds.*' => ['required', 'uuid'],
+            'translations' => ['nullable', 'array'],
+            'translations.*.name' => ['nullable', 'string', 'max:180', 'required_with:translations.*.summary'],
+            'translations.*.summary' => ['nullable', 'string', 'max:320', 'required_with:translations.*.name'],
+            'translations.*.descriptionHtml' => ['nullable', 'string', 'max:50000'],
         ]);
 
         /** @var list<string> $categoryIds */
@@ -226,6 +234,7 @@ final class AdminPlaceController extends Controller
             isFeatured: $request->boolean('isFeatured'),
             sortOrder: $this->intValue($validated['sortOrder'] ?? 0),
             categoryIds: $categoryIds,
+            translations: $this->extractPlaceTranslations($validated['translations'] ?? null),
         );
     }
 
@@ -268,5 +277,38 @@ final class AdminPlaceController extends Controller
     private function intValue(mixed $value): int
     {
         return is_numeric($value) ? (int) $value : 0;
+    }
+
+    /**
+     * @return array<string, array{name: string, summary: string, descriptionHtml: string}>
+     */
+    private function extractPlaceTranslations(mixed $raw): array
+    {
+        if (! is_array($raw)) {
+            return [];
+        }
+
+        $result = [];
+        foreach ($raw as $locale => $entry) {
+            if (! is_string($locale) || ! in_array($locale, TenantSettings::SUPPORTED_LOCALES, true) || ! is_array($entry)) {
+                continue;
+            }
+
+            $name = $this->stringValue($entry['name'] ?? null);
+            $summary = $this->stringValue($entry['summary'] ?? null);
+            $descriptionHtml = $this->stringValue($entry['descriptionHtml'] ?? null);
+
+            if (trim($name) === '' && trim($summary) === '') {
+                continue;
+            }
+
+            $result[$locale] = [
+                'name' => $name,
+                'summary' => $summary,
+                'descriptionHtml' => $descriptionHtml,
+            ];
+        }
+
+        return $result;
     }
 }

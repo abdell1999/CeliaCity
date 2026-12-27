@@ -152,7 +152,15 @@
         "moderationAndSeo": "Moderation, SEO and featured places",
         "featuredPlaces": "Featured homepage places",
         "quickActions": "Quick actions",
-        "newPlace": "New place"
+        "newPlace": "New place",
+        "languagesTitle": "Content languages",
+        "languagesHint": "Choose the municipality's base language and the additional languages available for translating places and categories.",
+        "defaultLocale": "Primary (default) language",
+        "enabledLocales": "Enabled languages",
+        "contentLanguages": "Content languages",
+        "translationsOptional": "Optional translations",
+        "summary": "Summary",
+        "translationFallbackHint": "Optional translation in {lang}. If left blank, visitors will automatically see the {base} content. The slug stays shared to preserve links and QR codes."
     },
     "legal": {
         "eyebrow": "Transparency & compliance · GDPR / LSSI-CE",

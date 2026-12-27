@@ -95,6 +95,8 @@ class HandleInertiaRequests extends Middleware
                 'coverPath' => $tenant->settings->coverPath,
                 'secondaryCoverPath' => $tenant->settings->secondaryCoverPath,
                 'featuredPlaceIds' => $tenant->settings->featuredPlaceIds,
+                'defaultLocale' => $tenant->settings->defaultLocale,
+                'enabledLocales' => $tenant->settings->enabledLocales,
             ],
         ];
     }

@@ -7,6 +7,7 @@ namespace CeliaCity\Catalog\Application;
 use CeliaCity\Catalog\Domain\Category;
 use CeliaCity\Catalog\Domain\CategoryId;
 use CeliaCity\Catalog\Domain\CategoryRepository;
+use CeliaCity\Catalog\Domain\CategoryTranslation;
 use CeliaCity\Catalog\Domain\Exception\CategoryNotFoundException;
 use CeliaCity\Catalog\Domain\Exception\DuplicateSlugException;
 use CeliaCity\Shared\Domain\ValueObject\Slug;
@@ -36,6 +37,18 @@ final readonly class UpdateCategory
             throw DuplicateSlugException::forCategory($slug);
         }
 
+        /** @var array<string, CategoryTranslation> $translations */
+        $translations = [];
+        foreach ($input->translations as $locale => $entry) {
+            if (trim($entry['name']) === '') {
+                continue;
+            }
+            $translations[$locale] = new CategoryTranslation(
+                locale: $locale,
+                name: $entry['name'],
+            );
+        }
+
         $updated = new Category(
             id: $existing->id,
             tenantId: $existing->tenantId,
@@ -43,6 +56,7 @@ final readonly class UpdateCategory
             name: $input->name,
             icon: $input->icon,
             sortOrder: $input->sortOrder,
+            translations: $translations,
         );
 
         $this->categories->save($updated);

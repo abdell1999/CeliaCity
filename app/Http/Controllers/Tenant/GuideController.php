@@ -30,6 +30,8 @@ final class GuideController extends Controller
     public function __invoke(): Response
     {
         $tenant = $this->tenantContext->require();
+        $locale = app()->getLocale();
+        $defaultLocale = $tenant->settings->defaultLocale;
         $categories = $this->listCategories->execute($tenant->id);
         $places = $this->listPlaces->execute($tenant->id, status: PlaceStatus::Published);
         $coverUrls = $this->presenter->coverUrlsByPlace(
@@ -38,11 +40,11 @@ final class GuideController extends Controller
 
         return Inertia::render('Tenant/Guide', [
             'categories' => array_map(
-                fn (Category $category): array => $this->presenter->category($category),
+                fn (Category $category): array => $this->presenter->category($category->localized($locale, $defaultLocale)),
                 $categories,
             ),
             'places' => array_map(
-                fn (Place $place): array => $this->presenter->placeSummary($place, $coverUrls[$place->id->value()] ?? null),
+                fn (Place $place): array => $this->presenter->placeSummary($place->localized($locale, $defaultLocale), $coverUrls[$place->id->value()] ?? null),
                 $places,
             ),
         ]);
