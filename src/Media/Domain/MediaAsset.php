@@ -140,6 +140,32 @@ final readonly class MediaAsset
         );
     }
 
+    public function withProcessedImage(
+        string $path,
+        string $thumbnailPath,
+        string $mimeType,
+        int $sizeBytes,
+        int $width,
+        int $height,
+    ): self {
+        return new self(
+            id: $this->id,
+            tenantId: $this->tenantId,
+            placeId: $this->placeId,
+            disk: $this->disk,
+            path: $path,
+            thumbnailPath: $thumbnailPath,
+            originalName: $this->originalName,
+            mimeType: $mimeType,
+            sizeBytes: $sizeBytes,
+            width: $width,
+            height: $height,
+            altText: $this->altText,
+            kind: $this->kind,
+            sortOrder: $this->sortOrder,
+        );
+    }
+
     private function validateDisk(string $disk): string
     {
         $trimmed = trim($disk);
