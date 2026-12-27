@@ -174,3 +174,40 @@ export interface SharedPageProps {
     flash: FlashMessages;
     mapConfig: MapConfig;
 }
+
+export type ItineraryDifficulty = 'easy' | 'moderate' | 'hard';
+
+export interface ItinerarySummary {
+    id: string;
+    slug: string;
+    name: string;
+    summary: string;
+    difficulty: ItineraryDifficulty;
+    durationMinutes: number;
+    distanceKm: number;
+    stopCount: number;
+}
+
+export interface ItineraryDetail {
+    id: string;
+    slug: string;
+    name: string;
+    summary: string;
+    difficulty: ItineraryDifficulty;
+    durationMinutes: number;
+    distanceKm: number;
+    stops: PlaceSummary[];
+}
+
+export interface AdminItinerary {
+    id: string;
+    slug: string;
+    name: string;
+    summary: string;
+    difficulty: ItineraryDifficulty;
+    durationMinutes: number;
+    distanceKm: number;
+    isPublished: boolean;
+    sortOrder: number;
+    placeIds: string[];
+}

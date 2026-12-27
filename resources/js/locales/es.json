@@ -14,7 +14,8 @@
         "publicSite": "Ver sitio público",
         "allTowns": "Todos los municipios",
         "language": "Idioma",
-        "systemLanguage": "Automático"
+        "systemLanguage": "Automático",
+        "routes": "Rutas"
     },
     "theme": {
         "toLight": "Activar modo claro",
@@ -35,7 +36,8 @@
         "comments": "Comentarios",
         "settings": "Ajustes",
         "members": "Miembros",
-        "sidebarLabel": "Menú de administración"
+        "sidebarLabel": "Menú de administración",
+        "routes": "Rutas"
     },
     "platform": {
         "footer": "CeliaCity · CMS municipal open-source · Laravel 12 + Vue 3",
@@ -242,5 +244,28 @@
         "audioGuide": "Audioguía disponible",
         "directions": "Cómo llegar",
         "downloadGpx": "Descargar GPX"
+    },
+    "itineraries": {
+        "title": "Rutas e itinerarios guiados",
+        "subtitle": "Descubre el municipio paso a paso con recorridos temáticos, mapa interactivo y descarga GPX para tu móvil.",
+        "empty": "Todavía no hay rutas publicadas.",
+        "stopsCount": "{count} paradas",
+        "viewRoute": "Ver ruta",
+        "backToRoutes": "Volver a rutas",
+        "downloadGpx": "Descargar GPX de la ruta",
+        "orderedStops": "Paradas ordenadas",
+        "adminSubtitle": "Crea y ordena recorridos temáticos conectados a los lugares del municipio.",
+        "newRoute": "Nueva ruta",
+        "editRoute": "Editar ruta",
+        "stopsLabel": "Paradas",
+        "distanceLabel": "Distancia",
+        "durationLabel": "Duración",
+        "difficultyLabel": "Dificultad",
+        "selectStops": "Selecciona las paradas de la ruta",
+        "difficulty": {
+            "easy": "Fácil",
+            "moderate": "Media",
+            "hard": "Exigente"
+        }
     }
 }

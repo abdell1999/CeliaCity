@@ -14,7 +14,8 @@
         "publicSite": "عرض الموقع العام",
         "allTowns": "جميع البلديات",
         "language": "اللغة",
-        "systemLanguage": "تلقائي"
+        "systemLanguage": "تلقائي",
+        "routes": "المسارات"
     },
     "theme": {
         "toLight": "تفعيل الوضع الفاتح",
@@ -35,7 +36,8 @@
         "comments": "التعليقات",
         "settings": "الإعدادات",
         "members": "الأعضاء",
-        "sidebarLabel": "قائمة الإدارة"
+        "sidebarLabel": "قائمة الإدارة",
+        "routes": "المسارات"
     },
     "platform": {
         "footer": "CeliaCity · نظام إدارة محتوى بلدي مفتوح المصدر · Laravel 12 + Vue 3",
@@ -242,5 +244,28 @@
         "audioGuide": "دليل صوتي متاح",
         "directions": "كيفية الوصول",
         "downloadGpx": "تحميل GPX"
+    },
+    "itineraries": {
+        "title": "المسارات والجولات الإرشادية",
+        "subtitle": "اكتشف البلدية خطوة بخطوة مع مسارات موضوعية وخريطة تفاعلية وتحميل ملف GPX لهاتفك.",
+        "empty": "لا توجد مسارات منشورة بعد.",
+        "stopsCount": "{count} محطات",
+        "viewRoute": "عرض المسار",
+        "backToRoutes": "العودة إلى المسارات",
+        "downloadGpx": "تحميل GPX للمسار",
+        "orderedStops": "المحطات المرتبة",
+        "adminSubtitle": "أنشئ ورتّب مسارات موضوعية مرتبطة بأماكن البلدية.",
+        "newRoute": "مسار جديد",
+        "editRoute": "تعديل المسار",
+        "stopsLabel": "المحطات",
+        "distanceLabel": "المسافة",
+        "durationLabel": "المدة",
+        "difficultyLabel": "الصعوبة",
+        "selectStops": "اختر محطات المسار",
+        "difficulty": {
+            "easy": "سهل",
+            "moderate": "متوسط",
+            "hard": "صعب"
+        }
     }
 }

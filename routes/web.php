@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminCommentController;
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminItineraryController;
 use App\Http\Controllers\Admin\AdminMediaController;
 use App\Http\Controllers\Admin\AdminMemberController;
 use App\Http\Controllers\Admin\AdminPlaceController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\Tenant\CategoryShowController;
 use App\Http\Controllers\Tenant\CommentController;
 use App\Http\Controllers\Tenant\ContactController;
 use App\Http\Controllers\Tenant\GuideController;
+use App\Http\Controllers\Tenant\ItineraryController;
 use App\Http\Controllers\Tenant\PlaceGpxController;
 use App\Http\Controllers\Tenant\PlaceQrController;
 use App\Http\Controllers\Tenant\PlaceShowController;
@@ -28,6 +30,9 @@ use Illuminate\Support\Facades\Route;
 $registerTenantRoutes = static function (): void {
     Route::get('/', TenantHomeController::class)->name('tenant.home');
     Route::get('/guia', GuideController::class)->name('tenant.guide');
+    Route::get('/rutas', [ItineraryController::class, 'index'])->name('tenant.itineraries.index');
+    Route::get('/rutas/{slug}', [ItineraryController::class, 'show'])->name('tenant.itineraries.show');
+    Route::get('/rutas/{slug}/gpx', [ItineraryController::class, 'gpx'])->name('tenant.itineraries.gpx');
     Route::get('/lugares/{slug}', PlaceShowController::class)->name('tenant.places.show');
     Route::get('/lugares/{slug}/qr', PlaceQrController::class)->name('tenant.places.qr');
     Route::get('/lugares/{slug}/gpx', PlaceGpxController::class)->name('tenant.places.gpx');
@@ -64,6 +69,11 @@ $registerTenantRoutes = static function (): void {
         Route::post('/categorias', [AdminCategoryController::class, 'store'])->name('admin.categories.store');
         Route::put('/categorias/{categoryId}', [AdminCategoryController::class, 'update'])->name('admin.categories.update');
         Route::delete('/categorias/{categoryId}', [AdminCategoryController::class, 'destroy'])->name('admin.categories.destroy');
+
+        Route::get('/rutas', [AdminItineraryController::class, 'index'])->name('admin.itineraries.index');
+        Route::post('/rutas', [AdminItineraryController::class, 'store'])->name('admin.itineraries.store');
+        Route::put('/rutas/{itineraryId}', [AdminItineraryController::class, 'update'])->name('admin.itineraries.update');
+        Route::delete('/rutas/{itineraryId}', [AdminItineraryController::class, 'destroy'])->name('admin.itineraries.destroy');
 
         Route::get('/recursos', [AdminMediaController::class, 'index'])->name('admin.media.index');
         Route::post('/recursos', [AdminMediaController::class, 'store'])

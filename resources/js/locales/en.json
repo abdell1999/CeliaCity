@@ -14,7 +14,8 @@
         "publicSite": "View public site",
         "allTowns": "All municipalities",
         "language": "Language",
-        "systemLanguage": "Automatic"
+        "systemLanguage": "Automatic",
+        "routes": "Routes"
     },
     "theme": {
         "toLight": "Switch to light mode",
@@ -35,7 +36,8 @@
         "comments": "Comments",
         "settings": "Settings",
         "members": "Members",
-        "sidebarLabel": "Administration menu"
+        "sidebarLabel": "Administration menu",
+        "routes": "Routes"
     },
     "platform": {
         "footer": "CeliaCity · Open-source municipal CMS · Laravel 12 + Vue 3",
@@ -242,5 +244,28 @@
         "audioGuide": "Audio guide available",
         "directions": "Get directions",
         "downloadGpx": "Download GPX"
+    },
+    "itineraries": {
+        "title": "Guided routes & itineraries",
+        "subtitle": "Explore the town step by step with curated routes, an interactive map, and GPX downloads for your phone.",
+        "empty": "No published routes yet.",
+        "stopsCount": "{count} stops",
+        "viewRoute": "View route",
+        "backToRoutes": "Back to routes",
+        "downloadGpx": "Download route GPX",
+        "orderedStops": "Ordered stops",
+        "adminSubtitle": "Create and order curated itineraries linked to the municipality's places.",
+        "newRoute": "New route",
+        "editRoute": "Edit route",
+        "stopsLabel": "Stops",
+        "distanceLabel": "Distance",
+        "durationLabel": "Duration",
+        "difficultyLabel": "Difficulty",
+        "selectStops": "Select route stops",
+        "difficulty": {
+            "easy": "Easy",
+            "moderate": "Moderate",
+            "hard": "Challenging"
+        }
     }
 }

@@ -75,6 +75,7 @@ const navLinks = computed(() => {
     const items = [
         { label: t('nav.home'), href: tenantUrl('/'), match: 'home' as const },
         { label: t('nav.guide'), href: tenantUrl('/guia'), match: 'guide' as const },
+        { label: t('nav.routes'), href: tenantUrl('/rutas'), match: 'prefix' as const },
         { label: t('nav.contact'), href: tenantUrl('/contacto'), match: 'prefix' as const },
     ];
 

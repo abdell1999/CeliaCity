@@ -23,6 +23,7 @@ export interface LeafletMapProps {
     center: [number, number];
     zoom?: number;
     markers?: MapMarker[];
+    polyline?: [number, number][];
     selectedId?: string | null;
     picker?: boolean;
     heightClass?: string;
@@ -35,6 +36,7 @@ const DEFAULT_TILE_ATTRIBUTION = '&copy; OpenStreetMap contributors';
 const props = withDefaults(defineProps<LeafletMapProps>(), {
     zoom: 14,
     markers: () => [],
+    polyline: () => [],
     selectedId: null,
     picker: false,
     heightClass: 'h-[420px]',
@@ -85,6 +87,7 @@ const selectedIcon = L.divIcon({
 let map: L.Map | null = null;
 let tileLayer: L.TileLayer | null = null;
 let markersLayer: L.LayerGroup | null = null;
+let polylineLayer: L.Polyline | null = null;
 let pickerMarker: L.Marker | null = null;
 let resizeObserver: ResizeObserver | null = null;
 const markerIndex = new Map<string, L.Marker>();
@@ -176,6 +179,10 @@ function syncMarkers(shouldFitBounds: boolean): void {
 
     markersLayer.clearLayers();
     markerIndex.clear();
+    if (polylineLayer && map) {
+        map.removeLayer(polylineLayer);
+        polylineLayer = null;
+    }
 
     if (props.picker) {
         updatePickerMarker(props.center[0], props.center[1]);
@@ -216,6 +223,17 @@ function syncMarkers(shouldFitBounds: boolean): void {
         latLngs.push([item.lat, item.lng]);
     }
 
+    if (!props.picker && props.polyline.length >= 2) {
+        const accentColor =
+            getComputedStyle(document.documentElement).getPropertyValue('--cc-accent').trim() || '#2563eb';
+        polylineLayer = L.polyline(props.polyline, {
+            color: accentColor,
+            weight: 4,
+            opacity: 0.85,
+            lineJoin: 'round',
+        }).addTo(map);
+    }
+
     if (!shouldFitBounds) {
         return;
     }
@@ -252,7 +270,10 @@ function syncSelection(nextId: string | null, panToSelected: boolean): void {
 }
 
 const markersSignature = computed(() =>
-    props.markers.map((m) => `${m.id}:${m.lat}:${m.lng}:${m.title}:${m.subtitle ?? ''}`).join('|'),
+    [
+        ...props.markers.map((m) => `${m.id}:${m.lat}:${m.lng}:${m.title}:${m.subtitle ?? ''}`),
+        'poly:' + props.polyline.map(([lat, lng]) => `${lat},${lng}`).join(';'),
+    ].join('|'),
 );
 
 function mountMap(): void {
@@ -300,6 +321,7 @@ function destroyMap(): void {
 
     tileLayer = null;
     markersLayer = null;
+    polylineLayer = null;
     pickerMarker = null;
     markerIndex.clear();
 }

@@ -14,6 +14,7 @@ class DatabaseSeeder extends Seeder
             DemoUsersSeeder::class,
             PurullenaTenantSeeder::class,
             MacaelTenantSeeder::class,
+            ItinerariesSeeder::class,
         ]);
     }
 }

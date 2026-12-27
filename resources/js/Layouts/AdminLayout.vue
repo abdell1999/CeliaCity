@@ -12,6 +12,7 @@ import {
     FolderTree,
     Images,
     LayoutDashboard,
+    Route,
     LogOut,
     MapPin,
     Menu,
@@ -93,6 +94,12 @@ const contentNavItems = computed(() => [
         label: t('admin.categories'),
         href: tenantUrl('/admin/categorias'),
         icon: FolderTree,
+        exact: false,
+    },
+    {
+        label: t('admin.routes'),
+        href: tenantUrl('/admin/rutas'),
+        icon: Route,
         exact: false,
     },
     {

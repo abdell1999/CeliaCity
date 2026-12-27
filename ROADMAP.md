@@ -39,7 +39,7 @@ Hoja de ruta priorizada tras el lanzamiento de **CeliaCity v2.0** (monolito modu
 
 ## Siguientes iteraciones (valor añadido)
 
-- **Rutas e itinerarios guiados:** agregado `Itinerary` con pasos ordenados, polyline en Leaflet, distancia y duración estimada (ej. *Ruta del Mármol*, *Ruta de las Casas Cueva*).
+- [x] **Rutas e itinerarios guiados:** agregado `Itinerary` con paradas ordenadas, *polyline* en Leaflet (respetando consentimiento de cookies), distancia/duración/dificultad, `/rutas` + `/admin/rutas`, descarga GPX 1.1 `<rte>` y seeder para *Ruta del Mármol* y *Ruta Patrimonial y Casas Cueva*.
 - [x] **Ficha práctica del visitante:** horarios de apertura, entrada/tarifa, accesibilidad física (silla de ruedas, aparcamiento, audioguía), enlace *«Cómo llegar»* y descarga `.gpx` (GPX 1.1 XML).
 - [x] **API pública REST de solo lectura + OpenAPI 3.1:** `/api/v1/openapi.json`, `/api/v1/tenants`, `/api/v1/tenants/{tenant}/categories`, `/api/v1/tenants/{tenant}/places` y `/api/v1/tenants/{tenant}/places/{slug}` reutilizando los casos de uso de `src/*/Application` con `?locale=es|en|ar`, filtros, paginación y *rate limit* (`60 req/min`).
 - **Panel SuperAdmin de municipios:** alta, suspensión y gestión de dominios personalizados sin CLI.
