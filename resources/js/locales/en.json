@@ -58,5 +58,39 @@
     },
     "editor": {
         "defaultAriaLabel": "Detailed description"
+    },
+    "common": {
+        "viewPlace": "View place",
+        "viewFullPlace": "View full place",
+        "explore": "Explore",
+        "edit": "Edit",
+        "delete": "Delete",
+        "cancel": "Cancel",
+        "clearFilters": "Clear filters",
+        "clearSearch": "Clear search",
+        "searchPlaces": "Search places",
+        "searchPlaceholder": "Search by name or description…",
+        "downloadQr": "Download QR (SVG)",
+        "openInOsm": "Open in OpenStreetMap"
+    },
+    "tenant": {
+        "categories": "Categories",
+        "exploreByTopic": "Explore by topic",
+        "featuredPlaces": "Featured places",
+        "exploreMap": "Explore interactive map",
+        "sendInquiry": "Send inquiry",
+        "historyTitle": "History and context",
+        "livingHistory": "Living history of {name}",
+        "interactiveMap": "Interactive map · {name}",
+        "list": "List",
+        "map": "Map",
+        "contactName": "Full name",
+        "contactEmail": "Email address",
+        "contactSubject": "Subject",
+        "contactMessage": "Message",
+        "contactSend": "Send message",
+        "contactSending": "Sending…",
+        "editComment": "Edit comment",
+        "deleteComment": "Delete comment"
     }
 }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import AppButton from '@/Components/UI/AppButton.vue';
 import AppCard from '@/Components/UI/AppCard.vue';
 import { useTenantUrl } from '@/composables/useTenantUrl';
@@ -8,6 +9,7 @@ import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { Mail, MapPin, Send } from 'lucide-vue-next';
 import { computed } from 'vue';
 
+const { t } = useI18n();
 const page = usePage<SharedPageProps>();
 const { tenantUrl } = useTenantUrl();
 
@@ -74,7 +76,7 @@ function submit(): void {
                                     for="contact-name"
                                     class="block text-sm font-medium text-[var(--cc-ink)]"
                                 >
-                                    Nombre completo
+                                    {{ t('tenant.contactName') }}
                                 </label>
                                 <input
                                     id="contact-name"
@@ -108,7 +110,7 @@ function submit(): void {
                                     for="contact-email"
                                     class="block text-sm font-medium text-[var(--cc-ink)]"
                                 >
-                                    Correo electrónico
+                                    {{ t('tenant.contactEmail') }}
                                 </label>
                                 <input
                                     id="contact-email"
@@ -143,7 +145,7 @@ function submit(): void {
                                 for="contact-subject"
                                 class="block text-sm font-medium text-[var(--cc-ink)]"
                             >
-                                Asunto
+                                {{ t('tenant.contactSubject') }}
                             </label>
                             <input
                                 id="contact-subject"
@@ -176,7 +178,7 @@ function submit(): void {
                                 for="contact-body"
                                 class="block text-sm font-medium text-[var(--cc-ink)]"
                             >
-                                Mensaje
+                                {{ t('tenant.contactMessage') }}
                             </label>
                             <textarea
                                 id="contact-body"
@@ -210,7 +212,7 @@ function submit(): void {
                             </p>
                             <AppButton type="submit" :loading="form.processing" :disabled="form.processing">
                                 <Send v-if="!form.processing" class="h-4 w-4" aria-hidden="true" />
-                                <span>{{ form.processing ? 'Enviando…' : 'Enviar mensaje' }}</span>
+                                <span>{{ form.processing ? t('tenant.contactSending') : t('tenant.contactSend') }}</span>
                             </AppButton>
                         </div>
                     </form>
@@ -231,7 +233,7 @@ function submit(): void {
                             <div v-if="contactEmail" class="space-y-1">
                                 <dt class="flex items-center gap-1.5 font-medium text-[var(--cc-ink)]">
                                     <Mail class="h-4 w-4 text-[var(--cc-accent)]" aria-hidden="true" />
-                                    <span>Correo electrónico</span>
+                                    <span>{{ t('tenant.contactEmail') }}</span>
                                 </dt>
                                 <dd>
                                     <a

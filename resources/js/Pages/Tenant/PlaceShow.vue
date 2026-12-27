@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import LeafletMap, { type MapMarker } from '@/Components/Map/LeafletMap.vue';
 import AppBadge from '@/Components/UI/AppBadge.vue';
 import AppButton from '@/Components/UI/AppButton.vue';
@@ -25,6 +26,7 @@ import {
 } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 
+const { t } = useI18n();
 export interface PlaceShowProps {
     place: PlaceDetail;
     comments: CommentView[];
@@ -591,7 +593,7 @@ function confirmDeleteComment(): void {
                                     :href="tenantUrl(`/lugares/${place.slug}/qr?download=1`)"
                                     class="inline-flex w-full items-center justify-center gap-2 rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface-muted)] px-3 py-2 text-xs font-medium text-[var(--cc-ink)] transition-colors hover:border-[var(--cc-accent)]"
                                 >
-                                    Descargar QR (SVG)
+                                    {{ t('common.downloadQr') }}
                                 </a>
                             </div>
                         </AppCard>
@@ -606,7 +608,7 @@ function confirmDeleteComment(): void {
                                     >
                                         <div class="flex flex-wrap items-center justify-between gap-2">
                                             <span class="text-sm font-semibold text-[var(--cc-ink)]">
-                                                Editar comentario
+                                                {{ t('tenant.editComment') }}
                                             </span>
                                             <StarRating
                                                 v-model="editForm.rating"
@@ -698,7 +700,7 @@ function confirmDeleteComment(): void {
                                                     @click="startEditing(comment)"
                                                 >
                                                     <Pencil class="h-3.5 w-3.5" aria-hidden="true" />
-                                                    <span>Editar</span>
+                                                    <span>{{ t('common.edit') }}</span>
                                                 </button>
                                                 <button
                                                     v-if="canDeleteComment(comment)"
@@ -708,7 +710,7 @@ function confirmDeleteComment(): void {
                                                     @click="requestDeleteComment(comment)"
                                                 >
                                                     <Trash2 class="h-3.5 w-3.5" aria-hidden="true" />
-                                                    <span>Eliminar</span>
+                                                    <span>{{ t('common.delete') }}</span>
                                                 </button>
                                             </div>
                                         </div>
@@ -752,7 +754,7 @@ function confirmDeleteComment(): void {
                                 rel="noopener noreferrer"
                                 class="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--cc-accent)] hover:text-[var(--cc-accent-hover)]"
                             >
-                                <span>Abrir en OpenStreetMap</span>
+                                <span>{{ t('common.openInOsm') }}</span>
                                 <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
                             </a>
                         </div>
@@ -808,7 +810,7 @@ function confirmDeleteComment(): void {
 
         <AppModal
             v-model:open="deleteModalOpen"
-            title="Eliminar comentario"
+            :title="t('tenant.deleteComment')"
             max-width="sm"
         >
             <p class="text-sm leading-relaxed text-[var(--cc-muted)]">
@@ -830,7 +832,7 @@ function confirmDeleteComment(): void {
                     :disabled="deleteProcessing"
                     @click="confirmDeleteComment"
                 >
-                    Eliminar
+                    {{ t('common.delete') }}
                 </AppButton>
             </template>
         </AppModal>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import AppBadge from '@/Components/UI/AppBadge.vue';
 import AppCard from '@/Components/UI/AppCard.vue';
 import { useTenantUrl } from '@/composables/useTenantUrl';
@@ -8,6 +9,7 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import { ArrowLeft, ArrowRight, ChevronRight, Layers, MapPin, Sparkles } from 'lucide-vue-next';
 import { computed } from 'vue';
 
+const { t } = useI18n();
 export interface CategoryShowProps {
     category: Category;
     places: PlaceSummary[];
@@ -144,7 +146,7 @@ const resultCountLabel = computed(() => {
                                 :href="tenantUrl(`/lugares/${place.slug}`)"
                                 class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--cc-ink)] transition-colors group-hover:text-[var(--cc-accent)]"
                             >
-                                <span>Ver ficha</span>
+                                <span>{{ t('common.viewPlace') }}</span>
                                 <ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                             </Link>
                         </div>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import AppBadge from '@/Components/UI/AppBadge.vue';
 import AppCard from '@/Components/UI/AppCard.vue';
 import { useTenantUrl } from '@/composables/useTenantUrl';
@@ -16,6 +17,7 @@ import {
 } from 'lucide-vue-next';
 import { computed } from 'vue';
 
+const { t } = useI18n();
 export interface TenantHomeProps {
     categories: Category[];
     featuredPlaces: PlaceSummary[];
@@ -150,7 +152,7 @@ const hasEditorialSection = computed(() => {
                     class="grid grid-cols-1 divide-y divide-[var(--cc-border)] border-t border-[var(--cc-border)] bg-[var(--cc-surface-muted)] font-mono text-xs sm:grid-cols-3 sm:divide-x sm:divide-y-0"
                 >
                     <div class="flex items-center justify-between gap-3 px-6 py-3.5 sm:block">
-                        <dt class="text-[var(--cc-muted)] uppercase">Categorías</dt>
+                        <dt class="text-[var(--cc-muted)] uppercase">{{ t('tenant.categories') }}</dt>
                         <dd class="text-sm font-semibold text-[var(--cc-ink)] sm:mt-1">
                             {{ String(props.categories.length).padStart(2, '0') }}
                         </dd>
@@ -238,7 +240,7 @@ const hasEditorialSection = computed(() => {
                             Crónica breve
                         </p>
                         <h2 class="font-[var(--cc-font-display)] text-xl font-semibold text-[var(--cc-ink)]">
-                            Historia viva de {{ tenantName }}
+                            {{ t('tenant.livingHistory', { name: tenantName }) }}
                         </h2>
                         <p class="line-clamp-6 text-sm leading-relaxed text-[var(--cc-muted)]">
                             {{
@@ -305,14 +307,14 @@ const hasEditorialSection = computed(() => {
                             class="inline-flex items-center justify-center gap-2 rounded-[var(--cc-radius)] border border-transparent bg-[var(--cc-accent)] px-5 py-3 text-sm font-semibold text-[var(--cc-accent-ink)] transition-colors hover:bg-[var(--cc-accent-hover)]"
                         >
                             <MapIcon class="h-4 w-4" aria-hidden="true" />
-                            <span>Explorar mapa interactivo</span>
+                            <span>{{ t('tenant.exploreMap') }}</span>
                             <ArrowRight class="h-4 w-4" aria-hidden="true" />
                         </Link>
                         <Link
                             :href="tenantUrl('/contacto')"
                             class="inline-flex items-center justify-center gap-2 rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-4 py-2 text-sm font-medium text-[var(--cc-ink)] transition-colors hover:bg-[var(--cc-surface-muted)]"
                         >
-                            <span>Enviar consulta</span>
+                            <span>{{ t('tenant.sendInquiry') }}</span>
                         </Link>
                     </div>
                 </div>
@@ -327,13 +329,13 @@ const hasEditorialSection = computed(() => {
                 <div class="flex flex-wrap items-end justify-between gap-2">
                     <div>
                         <p class="font-mono text-xs font-medium tracking-wider text-[var(--cc-muted)] uppercase">
-                            Explorar por temática
+                            {{ t('tenant.exploreByTopic') }}
                         </p>
                         <h2
                             id="categories-heading"
                             class="mt-1 font-display text-xl font-bold tracking-tight text-[var(--cc-ink)]"
                         >
-                            Categorías
+                            {{ t('tenant.categories') }}
                         </h2>
                     </div>
                     <Link
@@ -373,7 +375,7 @@ const hasEditorialSection = computed(() => {
                             id="featured-heading"
                             class="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--cc-ink)]"
                         >
-                            Lugares destacados
+                            {{ t('tenant.featuredPlaces') }}
                         </h2>
                     </div>
                     <span class="font-mono text-xs text-[var(--cc-muted)]">
@@ -459,7 +461,7 @@ const hasEditorialSection = computed(() => {
                                     :href="tenantUrl(`/lugares/${place.slug}`)"
                                     class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--cc-ink)] transition-colors group-hover:text-[var(--cc-accent)]"
                                 >
-                                    <span>Ver ficha</span>
+                                    <span>{{ t('common.viewPlace') }}</span>
                                     <ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                                 </Link>
                             </div>
@@ -540,7 +542,7 @@ const hasEditorialSection = computed(() => {
                                     {{ placeCategories(place)[0]?.name ?? 'Punto de interés' }}
                                 </span>
                                 <span class="inline-flex shrink-0 items-center gap-1 font-semibold text-[var(--cc-accent)]">
-                                    <span>Explorar</span>
+                                    <span>{{ t('common.explore') }}</span>
                                     <ArrowRight class="h-3 w-3" aria-hidden="true" />
                                 </span>
                             </div>
@@ -604,7 +606,7 @@ const hasEditorialSection = computed(() => {
                     class="space-y-3"
                 >
                     <p class="font-mono text-xs font-medium tracking-wider text-[var(--cc-accent)] uppercase">
-                        Historia y contexto
+                        {{ t('tenant.historyTitle') }}
                     </p>
                     <h2
                         :id="!tenant?.settings.longDescription ? 'about-heading' : undefined"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import LeafletMap, { type MapMarker } from '@/Components/Map/LeafletMap.vue';
 import AppBadge from '@/Components/UI/AppBadge.vue';
 import AppButton from '@/Components/UI/AppButton.vue';
@@ -11,6 +12,7 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import { ArrowRight, List, Map as MapIcon, MapPin, Search, Sparkles, X } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 
+const { t } = useI18n();
 export interface TenantGuideProps {
     categories: Category[];
     places: PlaceSummary[];
@@ -126,7 +128,7 @@ function toggleCategory(categoryId: string | null): void {
             <header class="flex flex-col gap-4 border-b border-[var(--cc-border)] pb-5 sm:flex-row sm:items-end sm:justify-between">
                 <div class="space-y-1.5">
                     <p class="font-mono text-xs font-medium tracking-wider text-[var(--cc-muted)] uppercase">
-                        Mapa interactivo · {{ tenantName }}
+                        {{ t('tenant.interactiveMap', { name: tenantName }) }}
                     </p>
                     <h1 class="font-display text-3xl font-bold tracking-tight text-[var(--cc-ink)]">
                         Guía de lugares
@@ -153,7 +155,7 @@ function toggleCategory(categoryId: string | null): void {
                         @click="mobileView = 'list'"
                     >
                         <List class="h-4 w-4" aria-hidden="true" />
-                        <span>Lista</span>
+                        <span>{{ t('tenant.list') }}</span>
                     </button>
                     <button
                         type="button"
@@ -167,14 +169,14 @@ function toggleCategory(categoryId: string | null): void {
                         @click="mobileView = 'map'"
                     >
                         <MapIcon class="h-4 w-4" aria-hidden="true" />
-                        <span>Mapa</span>
+                        <span>{{ t('tenant.map') }}</span>
                     </button>
                 </div>
             </header>
 
             <section aria-label="Filtros de la guía" class="space-y-3 lg:hidden">
                 <div class="relative">
-                    <label for="guide-search-mobile" class="sr-only">Buscar lugares</label>
+                    <label for="guide-search-mobile" class="sr-only">{{ t('common.searchPlaces') }}</label>
                     <Search
                         class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--cc-muted)]"
                         aria-hidden="true"
@@ -183,13 +185,13 @@ function toggleCategory(categoryId: string | null): void {
                         id="guide-search-mobile"
                         v-model="searchQuery"
                         type="search"
-                        placeholder="Buscar por nombre o descripción…"
+                        :placeholder="t('common.searchPlaceholder')"
                         class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] py-2 pr-9 pl-9 text-sm text-[var(--cc-ink)] placeholder:text-[var(--cc-muted)] focus:border-[var(--cc-accent)]"
                     />
                     <button
                         v-if="searchQuery"
                         type="button"
-                        aria-label="Limpiar búsqueda"
+                        :aria-label="t('common.clearSearch')"
                         class="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded p-0.5 text-[var(--cc-muted)] hover:text-[var(--cc-ink)]"
                         @click="searchQuery = ''"
                     >
@@ -242,7 +244,7 @@ function toggleCategory(categoryId: string | null): void {
                 >
                     <div class="hidden space-y-3 lg:block">
                         <div class="relative">
-                            <label for="guide-search-desktop" class="sr-only">Buscar lugares</label>
+                            <label for="guide-search-desktop" class="sr-only">{{ t('common.searchPlaces') }}</label>
                             <Search
                                 class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--cc-muted)]"
                                 aria-hidden="true"
@@ -251,13 +253,13 @@ function toggleCategory(categoryId: string | null): void {
                                 id="guide-search-desktop"
                                 v-model="searchQuery"
                                 type="search"
-                                placeholder="Buscar por nombre o descripción…"
+                                :placeholder="t('common.searchPlaceholder')"
                                 class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] py-2 pr-9 pl-9 text-sm text-[var(--cc-ink)] placeholder:text-[var(--cc-muted)] focus:border-[var(--cc-accent)]"
                             />
                             <button
                                 v-if="searchQuery"
                                 type="button"
-                                aria-label="Limpiar búsqueda"
+                                :aria-label="t('common.clearSearch')"
                                 class="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded p-0.5 text-[var(--cc-muted)] hover:text-[var(--cc-ink)]"
                                 @click="searchQuery = ''"
                             >
@@ -310,7 +312,7 @@ function toggleCategory(categoryId: string | null): void {
                             class="cursor-pointer font-medium text-[var(--cc-accent)] underline-offset-4 hover:underline"
                             @click="clearFilters"
                         >
-                            Limpiar filtros
+                            {{ t('common.clearFilters') }}
                         </button>
                     </div>
 
@@ -411,7 +413,7 @@ function toggleCategory(categoryId: string | null): void {
                                         :href="tenantUrl(`/lugares/${place.slug}`)"
                                         class="inline-flex items-center gap-1 font-semibold text-[var(--cc-accent)] transition-colors hover:text-[var(--cc-accent-hover)]"
                                     >
-                                        <span>Ver ficha</span>
+                                        <span>{{ t('common.viewPlace') }}</span>
                                         <ArrowRight class="h-3 w-3" aria-hidden="true" />
                                     </Link>
                                 </div>
@@ -436,7 +438,7 @@ function toggleCategory(categoryId: string | null): void {
                                 </p>
                             </div>
                             <AppButton v-if="hasActiveFilters" variant="secondary" size="sm" @click="clearFilters">
-                                Limpiar filtros
+                                {{ t('common.clearFilters') }}
                             </AppButton>
                         </div>
                     </AppCard>
@@ -510,7 +512,7 @@ function toggleCategory(categoryId: string | null): void {
                                             :href="tenantUrl(`/lugares/${selectedPlace.slug}`)"
                                             class="inline-flex items-center gap-1.5 rounded-[var(--cc-radius)] border border-transparent bg-[var(--cc-accent)] px-3.5 py-2 text-sm font-medium text-[var(--cc-accent-ink)] transition-colors hover:bg-[var(--cc-accent-hover)]"
                                         >
-                                            <span>Ver ficha completa</span>
+                                            <span>{{ t('common.viewFullPlace') }}</span>
                                             <ArrowRight class="h-4 w-4" aria-hidden="true" />
                                         </Link>
                                     </div>

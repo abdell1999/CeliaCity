@@ -58,5 +58,39 @@
     },
     "editor": {
         "defaultAriaLabel": "Descripción detallada"
+    },
+    "common": {
+        "viewPlace": "Ver ficha",
+        "viewFullPlace": "Ver ficha completa",
+        "explore": "Explorar",
+        "edit": "Editar",
+        "delete": "Eliminar",
+        "cancel": "Cancelar",
+        "clearFilters": "Limpiar filtros",
+        "clearSearch": "Limpiar búsqueda",
+        "searchPlaces": "Buscar lugares",
+        "searchPlaceholder": "Buscar por nombre o descripción…",
+        "downloadQr": "Descargar QR (SVG)",
+        "openInOsm": "Abrir en OpenStreetMap"
+    },
+    "tenant": {
+        "categories": "Categorías",
+        "exploreByTopic": "Explorar por temática",
+        "featuredPlaces": "Lugares destacados",
+        "exploreMap": "Explorar mapa interactivo",
+        "sendInquiry": "Enviar consulta",
+        "historyTitle": "Historia y contexto",
+        "livingHistory": "Historia viva de {name}",
+        "interactiveMap": "Mapa interactivo · {name}",
+        "list": "Lista",
+        "map": "Mapa",
+        "contactName": "Nombre completo",
+        "contactEmail": "Correo electrónico",
+        "contactSubject": "Asunto",
+        "contactMessage": "Mensaje",
+        "contactSend": "Enviar mensaje",
+        "contactSending": "Enviando…",
+        "editComment": "Editar comentario",
+        "deleteComment": "Eliminar comentario"
     }
 }
