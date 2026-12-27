@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import AppBadge from '@/Components/UI/AppBadge.vue';
 import AppButton from '@/Components/UI/AppButton.vue';
 import AppCard from '@/Components/UI/AppCard.vue';
@@ -9,7 +10,7 @@ import AdminLayout from '@/Layouts/AdminLayout.vue';
 import type { CommentView, ModerationStatus } from '@/types';
 import { Head, router } from '@inertiajs/vue3';
 import { Check, Trash2, X } from 'lucide-vue-next';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 interface AdminCommentRow extends CommentView {
     placeId: string;
@@ -21,12 +22,13 @@ const props = defineProps<{
 }>();
 
 const { tenantUrl } = useTenantUrl();
+const { t } = useI18n();
 
-const tabs: Array<{ value: ModerationStatus; label: string }> = [
-    { value: 'pending', label: 'Pendientes' },
-    { value: 'approved', label: 'Aprobados' },
-    { value: 'rejected', label: 'Rechazados' },
-];
+const tabs = computed<Array<{ value: ModerationStatus; label: string }>>(() => [
+    { value: 'pending', label: t('adminPages.pending') },
+    { value: 'approved', label: t('adminPages.approved') },
+    { value: 'rejected', label: t('adminPages.rejected') },
+]);
 
 const deletingComment = ref<AdminCommentRow | null>(null);
 const processing = ref(false);
@@ -68,7 +70,7 @@ function formatDate(iso: string): string {
     <AdminLayout>
         <div class="space-y-6">
             <div>
-                <h1 class="text-2xl font-bold tracking-tight">Comentarios</h1>
+                <h1 class="text-2xl font-bold tracking-tight">{{ t('admin.comments') }}</h1>
                 <p class="mt-1 text-sm text-[var(--cc-muted)]">
                     Aprueba, rechaza o elimina las reseñas enviadas por los visitantes.
                 </p>
@@ -122,7 +124,7 @@ function formatDate(iso: string): string {
                                 @click="moderate(comment, 'approved')"
                             >
                                 <Check class="size-3.5" aria-hidden="true" />
-                                Aprobar
+                                {{ t('adminPages.approve') }}
                             </AppButton>
                             <AppButton
                                 v-if="comment.status !== 'rejected'"
@@ -131,7 +133,7 @@ function formatDate(iso: string): string {
                                 @click="moderate(comment, 'rejected')"
                             >
                                 <X class="size-3.5" aria-hidden="true" />
-                                Rechazar
+                                {{ t('adminPages.reject') }}
                             </AppButton>
                             <AppButton size="sm" variant="danger" @click="deletingComment = comment">
                                 <Trash2 class="size-3.5" aria-hidden="true" />
@@ -145,7 +147,7 @@ function formatDate(iso: string): string {
 
         <AppModal
             :open="deletingComment !== null"
-            title="Eliminar comentario"
+            :title="t('tenant.deleteComment')"
             @close="deletingComment = null"
         >
             <p class="text-sm text-[var(--cc-muted)]">

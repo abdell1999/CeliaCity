@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import AppButton from '@/Components/UI/AppButton.vue';
 import AppCard from '@/Components/UI/AppCard.vue';
 import PlatformLayout from '@/Layouts/PlatformLayout.vue';
@@ -19,10 +20,11 @@ function submit(): void {
         },
     });
 }
+const { t } = useI18n();
 </script>
 
 <template>
-    <Head title="Crear cuenta">
+    <Head :title="t('auth.registerTitle')">
         <meta name="description" content="Crea tu cuenta mínima en CeliaCity para comentar y valorar lugares." />
     </Head>
 
@@ -33,7 +35,7 @@ function submit(): void {
                     Registro · CeliaCity
                 </p>
                 <h1 class="font-display text-3xl font-bold tracking-tight text-[var(--cc-ink)]">
-                    Crear cuenta
+                    {{ t('auth.registerTitle') }}
                 </h1>
                 <p class="text-sm text-[var(--cc-muted)]">
                     Solo solicitamos los datos imprescindibles para identificar tu cuenta.
@@ -83,7 +85,7 @@ function submit(): void {
                             for="register-email"
                             class="block text-sm font-medium text-[var(--cc-ink)]"
                         >
-                            Correo electrónico
+                            {{ t('auth.email') }}
                         </label>
                         <input
                             id="register-email"
@@ -118,7 +120,7 @@ function submit(): void {
                             for="register-password"
                             class="block text-sm font-medium text-[var(--cc-ink)]"
                         >
-                            Contraseña
+                            {{ t('auth.password') }}
                         </label>
                         <input
                             id="register-password"
@@ -152,7 +154,7 @@ function submit(): void {
                             for="register-password-confirmation"
                             class="block text-sm font-medium text-[var(--cc-ink)]"
                         >
-                            Confirmar contraseña
+                            {{ t('auth.confirmPassword') }}
                         </label>
                         <input
                             id="register-password-confirmation"

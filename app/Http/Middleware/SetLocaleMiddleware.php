@@ -13,7 +13,7 @@ final class SetLocaleMiddleware
     public const COOKIE_NAME = 'cc_locale';
 
     /** @var list<string> */
-    private const SUPPORTED = ['es', 'en'];
+    private const SUPPORTED = ['es', 'en', 'ar'];
 
     public function handle(Request $request, Closure $next): Response
     {

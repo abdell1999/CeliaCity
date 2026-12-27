@@ -1,10 +1,11 @@
+import ar from '@/locales/ar.json';
 import en from '@/locales/en.json';
 import es from '@/locales/es.json';
 import { cookieStorage } from 'locale-flow';
 import { createLocalePlugin } from 'locale-flow/vue';
 import { createI18n } from 'vue-i18n';
 
-export const SUPPORTED_LOCALES = ['es', 'en'] as const;
+export const SUPPORTED_LOCALES = ['es', 'en', 'ar'] as const;
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
 export const LOCALE_COOKIE_NAME = 'cc_locale';
 
@@ -16,6 +17,7 @@ export function createAppI18n(initialLocale: SupportedLocale = 'es') {
         messages: {
             es,
             en,
+            ar,
         },
     });
 }

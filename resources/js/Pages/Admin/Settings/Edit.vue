@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import LeafletMap from '@/Components/Map/LeafletMap.vue';
 import AppButton from '@/Components/UI/AppButton.vue';
 import AppCard from '@/Components/UI/AppCard.vue';
@@ -63,6 +64,7 @@ function onMapPick(coords: { lat: number; lng: number }): void {
 function submit(): void {
     form.put(tenantUrl('/admin/ajustes'), { preserveScroll: true });
 }
+const { t } = useI18n();
 </script>
 
 <template>
@@ -72,7 +74,7 @@ function submit(): void {
         <form class="space-y-6" @submit.prevent="submit">
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <h1 class="text-2xl font-bold tracking-tight">Ajustes del municipio</h1>
+                    <h1 class="text-2xl font-bold tracking-tight">{{ t('adminPages.settingsTitle') }}</h1>
                     <p class="mt-1 text-sm text-[var(--cc-muted)]">
                         Configura la identidad visual, el centro del mapa, la moderación y los metadatos SEO.
                     </p>
@@ -80,12 +82,12 @@ function submit(): void {
 
                 <AppButton type="submit" variant="primary" :loading="form.processing">
                     <Save class="size-4" aria-hidden="true" />
-                    Guardar ajustes
+                    {{ t('adminPages.saveSettings') }}
                 </AppButton>
             </div>
 
             <AppCard>
-                <h2 class="text-base font-semibold">Tema visual (previsualización en vivo)</h2>
+                <h2 class="text-base font-semibold">{{ t('adminPages.visualTheme') }}</h2>
                 <fieldset class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
                     <legend class="sr-only">Selecciona el tema visual</legend>
                     <label
@@ -147,7 +149,7 @@ function submit(): void {
             </AppCard>
 
             <AppCard class="space-y-4">
-                <h2 class="text-base font-semibold">Centro del mapa</h2>
+                <h2 class="text-base font-semibold">{{ t('adminPages.mapCenter') }}</h2>
                 <LeafletMap
                     :center="[form.mapCenterLat, form.mapCenterLng]"
                     :zoom="form.mapZoom"
@@ -158,11 +160,11 @@ function submit(): void {
                 />
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div>
-                        <label for="s-lat" class="block text-sm font-medium">Latitud</label>
+                        <label for="s-lat" class="block text-sm font-medium">{{ t('adminPages.latitude') }}</label>
                         <input id="s-lat" v-model.number="form.mapCenterLat" type="number" step="any" min="-90" max="90" required class="mt-1 w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-3 py-2 font-mono text-sm">
                     </div>
                     <div>
-                        <label for="s-lng" class="block text-sm font-medium">Longitud</label>
+                        <label for="s-lng" class="block text-sm font-medium">{{ t('adminPages.longitude') }}</label>
                         <input id="s-lng" v-model.number="form.mapCenterLng" type="number" step="any" min="-180" max="180" required class="mt-1 w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-3 py-2 font-mono text-sm">
                     </div>
                     <div>
@@ -173,7 +175,7 @@ function submit(): void {
             </AppCard>
 
             <AppCard class="space-y-4">
-                <h2 class="text-base font-semibold">Moderación, SEO y lugares destacados</h2>
+                <h2 class="text-base font-semibold">{{ t('adminPages.moderationAndSeo') }}</h2>
                 <label class="flex items-center gap-3 text-sm">
                     <input v-model="form.commentModeration" type="checkbox" class="size-4 accent-[var(--cc-accent)]">
                     <span>Requerir aprobación antes de publicar nuevos comentarios</span>
@@ -196,7 +198,7 @@ function submit(): void {
                 </div>
 
                 <fieldset v-if="places.length > 0">
-                    <legend class="text-sm font-medium">Lugares destacados en portada</legend>
+                    <legend class="text-sm font-medium">{{ t('adminPages.featuredPlaces') }}</legend>
                     <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                         <label v-for="place in places" :key="place.id" class="flex items-center gap-2 rounded-[var(--cc-radius)] border border-[var(--cc-border)] px-3 py-2 text-sm">
                             <input v-model="form.featuredPlaceIds" type="checkbox" :value="place.id" class="size-4 accent-[var(--cc-accent)]">

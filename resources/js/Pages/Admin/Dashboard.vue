@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import AppCard from '@/Components/UI/AppCard.vue';
 import { useTenantUrl } from '@/composables/useTenantUrl';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
@@ -81,6 +82,7 @@ const statCards = computed(() => [
         tone: props.stats.pendingComments > 0 ? 'var(--cc-warning)' : 'var(--cc-muted)',
     },
 ]);
+const { t } = useI18n();
 </script>
 
 <template>
@@ -107,7 +109,7 @@ const statCards = computed(() => [
                         class="inline-flex items-center gap-2 rounded-[var(--cc-radius)] border border-transparent bg-[var(--cc-accent)] px-4 py-2 text-sm font-medium whitespace-nowrap text-[var(--cc-accent-ink)] transition-colors hover:bg-[var(--cc-accent-hover)]"
                     >
                         <Plus class="h-4 w-4" aria-hidden="true" />
-                        <span>Nuevo lugar</span>
+                        <span>{{ t('adminPages.newPlace') }}</span>
                     </Link>
                     <Link
                         :href="tenantUrl('/guia')"
@@ -163,7 +165,7 @@ const statCards = computed(() => [
             <AppCard class="space-y-4">
                 <div class="space-y-1">
                     <h2 class="font-display text-lg font-semibold text-[var(--cc-ink)]">
-                        Acciones rápidas
+                        {{ t('adminPages.quickActions') }}
                     </h2>
                     <p class="text-sm text-[var(--cc-muted)]">
                         Atajos frecuentes para mantener la guía actualizada.
@@ -176,7 +178,7 @@ const statCards = computed(() => [
                         class="inline-flex items-center justify-center gap-2 rounded-[var(--cc-radius)] border border-transparent bg-[var(--cc-accent)] px-4 py-2.5 text-sm font-medium text-[var(--cc-accent-ink)] transition-colors hover:bg-[var(--cc-accent-hover)]"
                     >
                         <MapPin class="h-4 w-4" aria-hidden="true" />
-                        <span>Nuevo lugar</span>
+                        <span>{{ t('adminPages.newPlace') }}</span>
                     </Link>
 
                     <Link

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import AppBadge from '@/Components/UI/AppBadge.vue';
 import AppButton from '@/Components/UI/AppButton.vue';
 import AppCard from '@/Components/UI/AppCard.vue';
@@ -76,6 +77,7 @@ function confirmDelete(): void {
         },
     });
 }
+const { t } = useI18n();
 </script>
 
 <template>
@@ -93,7 +95,7 @@ function confirmDelete(): void {
 
                 <AppButton variant="primary" @click="openCreate">
                     <Plus class="size-4" aria-hidden="true" />
-                    Nueva categoría
+                    {{ t('adminPages.newCategory') }}
                 </AppButton>
             </div>
 
@@ -109,11 +111,11 @@ function confirmDelete(): void {
                     <table class="w-full text-left text-sm">
                         <thead class="border-b border-[var(--cc-border)] bg-[var(--cc-surface-muted)] text-xs font-semibold uppercase tracking-wider text-[var(--cc-muted)]">
                             <tr>
-                                <th scope="col" class="px-4 py-3">Nombre</th>
+                                <th scope="col" class="px-4 py-3">{{ t('adminPages.name') }}</th>
                                 <th scope="col" class="px-4 py-3">Slug</th>
                                 <th scope="col" class="px-4 py-3">Icono</th>
-                                <th scope="col" class="px-4 py-3">Orden</th>
-                                <th scope="col" class="px-4 py-3 text-right">Acciones</th>
+                                <th scope="col" class="px-4 py-3">{{ t('adminPages.order') }}</th>
+                                <th scope="col" class="px-4 py-3 text-right">{{ t('adminPages.actions') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-[var(--cc-border)]">
@@ -147,12 +149,12 @@ function confirmDelete(): void {
 
         <AppModal
             :open="formModalOpen"
-            :title="editingCategory ? 'Editar categoría' : 'Nueva categoría'"
+            :title="editingCategory ? t('adminPages.editCategory') : t('adminPages.newCategory')"
             @close="formModalOpen = false"
         >
             <form class="space-y-4" @submit.prevent="submitForm">
                 <div>
-                    <label for="cat-name" class="block text-sm font-medium">Nombre</label>
+                    <label for="cat-name" class="block text-sm font-medium">{{ t('adminPages.name') }}</label>
                     <input
                         id="cat-name"
                         v-model="form.name"
@@ -168,7 +170,7 @@ function confirmDelete(): void {
                 </div>
 
                 <div>
-                    <label for="cat-slug" class="block text-sm font-medium">Slug (opcional)</label>
+                    <label for="cat-slug" class="block text-sm font-medium">{{ t('adminPages.slugOptional') }}</label>
                     <input
                         id="cat-slug"
                         v-model="form.slug"
@@ -185,7 +187,7 @@ function confirmDelete(): void {
 
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                        <label for="cat-icon" class="block text-sm font-medium">Icono (opcional)</label>
+                        <label for="cat-icon" class="block text-sm font-medium">{{ t('adminPages.iconOptional') }}</label>
                         <input
                             id="cat-icon"
                             v-model="form.icon"
@@ -196,7 +198,7 @@ function confirmDelete(): void {
                         >
                     </div>
                     <div>
-                        <label for="cat-order" class="block text-sm font-medium">Orden</label>
+                        <label for="cat-order" class="block text-sm font-medium">{{ t('adminPages.order') }}</label>
                         <input
                             id="cat-order"
                             v-model.number="form.sortOrder"
@@ -216,7 +218,7 @@ function confirmDelete(): void {
                         Cancelar
                     </AppButton>
                     <AppButton type="submit" variant="primary" :loading="form.processing">
-                        {{ editingCategory ? 'Guardar cambios' : 'Crear categoría' }}
+                        {{ editingCategory ? t('adminPages.saveChanges') : t('adminPages.createCategory') }}
                     </AppButton>
                 </div>
             </form>
@@ -224,7 +226,7 @@ function confirmDelete(): void {
 
         <AppModal
             :open="deletingCategory !== null"
-            title="Eliminar categoría"
+            :title="t('adminPages.deleteCategory')"
             @close="deletingCategory = null"
         >
             <p class="text-sm text-[var(--cc-muted)]">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import AppBadge from '@/Components/UI/AppBadge.vue';
 import AppButton from '@/Components/UI/AppButton.vue';
 import AppCard from '@/Components/UI/AppCard.vue';
@@ -92,6 +93,7 @@ function confirmDelete(): void {
 }
 
 onBeforeUnmount(revokePreview);
+const { t } = useI18n();
 </script>
 
 <template>
@@ -100,14 +102,14 @@ onBeforeUnmount(revokePreview);
     <AdminLayout>
         <div class="space-y-6">
             <div>
-                <h1 class="text-2xl font-bold tracking-tight">Recursos multimedia</h1>
+                <h1 class="text-2xl font-bold tracking-tight">{{ t('adminPages.mediaTitle') }}</h1>
                 <p class="mt-1 text-sm text-[var(--cc-muted)]">
                     Las imágenes se validan por MIME real, se convierten a WebP en segundo plano y eliminan metadatos EXIF.
                 </p>
             </div>
 
             <AppCard>
-                <h2 class="text-base font-semibold">Subir nueva imagen</h2>
+                <h2 class="text-base font-semibold">{{ t('adminPages.uploadImage') }}</h2>
                 <form class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12" @submit.prevent="submitUpload">
                     <div class="lg:col-span-4">
                         <label for="media-file" class="block text-sm font-medium">Archivo (JPEG, PNG, WebP)</label>
@@ -126,7 +128,7 @@ onBeforeUnmount(revokePreview);
                     </div>
 
                     <div class="lg:col-span-4">
-                        <label for="media-alt" class="block text-sm font-medium">Texto alternativo (obligatorio)</label>
+                        <label for="media-alt" class="block text-sm font-medium">{{ t('adminPages.altText') }}</label>
                         <input
                             id="media-alt"
                             v-model="uploadForm.altText"
@@ -142,7 +144,7 @@ onBeforeUnmount(revokePreview);
                     </div>
 
                     <div class="lg:col-span-4">
-                        <label for="media-place" class="block text-sm font-medium">Asociar a lugar (opcional)</label>
+                        <label for="media-place" class="block text-sm font-medium">{{ t('adminPages.attachPlace') }}</label>
                         <select
                             id="media-place"
                             v-model="uploadForm.placeId"
@@ -169,7 +171,7 @@ onBeforeUnmount(revokePreview);
                         </p>
                         <AppButton type="submit" variant="primary" :loading="uploadForm.processing" class="ml-auto">
                             <ImagePlus class="size-4" aria-hidden="true" />
-                            Subir imagen
+                            {{ t('adminPages.uploadBtn') }}
                         </AppButton>
                     </div>
                 </form>
@@ -230,7 +232,7 @@ onBeforeUnmount(revokePreview);
 
         <AppModal
             :open="deletingAsset !== null"
-            title="Eliminar recurso"
+            :title="t('adminPages.deleteMedia')"
             @close="deletingAsset = null"
         >
             <p class="text-sm text-[var(--cc-muted)]">

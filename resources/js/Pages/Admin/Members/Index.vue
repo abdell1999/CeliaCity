@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import AppBadge from '@/Components/UI/AppBadge.vue';
 import AppButton from '@/Components/UI/AppButton.vue';
 import AppCard from '@/Components/UI/AppCard.vue';
@@ -8,7 +9,7 @@ import AdminLayout from '@/Layouts/AdminLayout.vue';
 import type { MemberSummary, TenantRole } from '@/types';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { Trash2, UserPlus } from 'lucide-vue-next';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 defineProps<{
     members: MemberSummary[];
@@ -16,12 +17,13 @@ defineProps<{
 }>();
 
 const { tenantUrl } = useTenantUrl();
+const { t } = useI18n();
 
-const roleLabels: Record<TenantRole, string> = {
-    tenant_admin: 'Administrador',
-    editor: 'Editor',
-    member: 'Miembro',
-};
+const roleLabels = computed<Record<TenantRole, string>>(() => ({
+    tenant_admin: t('adminPages.roleAdmin'),
+    editor: t('adminPages.roleEditor'),
+    member: t('adminPages.roleMember'),
+}));
 
 const deletingMember = ref<MemberSummary | null>(null);
 const processing = ref(false);
@@ -62,14 +64,14 @@ function confirmDelete(): void {
     <AdminLayout>
         <div class="space-y-6">
             <div>
-                <h1 class="text-2xl font-bold tracking-tight">Miembros y roles</h1>
+                <h1 class="text-2xl font-bold tracking-tight">{{ t('adminPages.membersTitle') }}</h1>
                 <p class="mt-1 text-sm text-[var(--cc-muted)]">
                     Asigna permisos de administración o edición a usuarios registrados en este municipio.
                 </p>
             </div>
 
             <AppCard>
-                <h2 class="text-base font-semibold">Asignar o actualizar rol</h2>
+                <h2 class="text-base font-semibold">{{ t('adminPages.assignRole') }}</h2>
                 <form class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end" @submit.prevent="submit">
                     <div class="flex-1">
                         <label for="m-email" class="block text-sm font-medium">Correo del usuario</label>
@@ -101,7 +103,7 @@ function confirmDelete(): void {
 
                     <AppButton type="submit" variant="primary" :loading="form.processing">
                         <UserPlus class="size-4" aria-hidden="true" />
-                        Asignar rol
+                        {{ t('adminPages.assignRoleBtn') }}
                     </AppButton>
                 </form>
             </AppCard>
@@ -141,7 +143,7 @@ function confirmDelete(): void {
 
         <AppModal
             :open="deletingMember !== null"
-            title="Quitar miembro"
+            :title="t('adminPages.removeMember')"
             @close="deletingMember = null"
         >
             <p class="text-sm text-[var(--cc-muted)]">

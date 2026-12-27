@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import AppButton from '@/Components/UI/AppButton.vue';
 import AppCard from '@/Components/UI/AppCard.vue';
 import AppModal from '@/Components/UI/AppModal.vue';
@@ -83,10 +84,11 @@ function submitDelete(): void {
         },
     });
 }
+const { t } = useI18n();
 </script>
 
 <template>
-    <Head title="Mi perfil" />
+    <Head :title="t('auth.profileTitle')" />
 
     <PlatformLayout>
         <div class="mx-auto max-w-3xl space-y-8">
@@ -198,7 +200,7 @@ function submitDelete(): void {
                             :disabled="profileForm.processing"
                         >
                             <Save v-if="!profileForm.processing" class="h-4 w-4" aria-hidden="true" />
-                            <span>{{ profileForm.processing ? 'Guardando…' : 'Guardar cambios' }}</span>
+                            <span>{{ profileForm.processing ? 'Guardando…' : t('auth.save') }}</span>
                         </AppButton>
                     </div>
                 </form>
@@ -214,7 +216,7 @@ function submitDelete(): void {
                     </div>
                     <div class="space-y-0.5">
                         <h2 class="font-display text-lg font-semibold text-[var(--cc-ink)]">
-                            Cambiar contraseña
+                            {{ t('auth.changePassword') }}
                         </h2>
                         <p class="text-sm text-[var(--cc-muted)]">
                             Usa una contraseña segura que no reutilices en otros servicios.
@@ -228,7 +230,7 @@ function submitDelete(): void {
                             for="password-current"
                             class="block text-sm font-medium text-[var(--cc-ink)]"
                         >
-                            Contraseña actual
+                            {{ t('auth.currentPassword') }}
                         </label>
                         <input
                             id="password-current"
@@ -266,7 +268,7 @@ function submitDelete(): void {
                                 for="password-new"
                                 class="block text-sm font-medium text-[var(--cc-ink)]"
                             >
-                                Nueva contraseña
+                                {{ t('auth.newPassword') }}
                             </label>
                             <input
                                 id="password-new"
@@ -372,7 +374,7 @@ function submitDelete(): void {
 
         <AppModal
             :open="deleteModalOpen"
-            title="Confirmar eliminación de cuenta"
+            :title="t('auth.confirmDeleteAccount')"
             max-width="sm"
             @close="closeDeleteModal"
         >
@@ -386,7 +388,7 @@ function submitDelete(): void {
                         for="delete-password"
                         class="block text-sm font-medium text-[var(--cc-ink)]"
                     >
-                        Contraseña actual
+                        {{ t('auth.currentPassword') }}
                     </label>
                     <input
                         id="delete-password"

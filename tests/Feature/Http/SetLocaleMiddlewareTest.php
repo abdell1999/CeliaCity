@@ -10,7 +10,16 @@ it('sets locale from unencrypted cc_locale cookie and renders html lang', functi
 
     $response->assertOk();
     expect(app()->getLocale())->toBe('en');
-    expect($response->getContent())->toContain('<html lang="en">');
+    expect($response->getContent())->toContain('<html lang="en" dir="ltr">');
+});
+
+it('sets RTL direction on SSR when Arabic locale is active', function (): void {
+    $response = $this->withUnencryptedCookie(SetLocaleMiddleware::COOKIE_NAME, 'ar')
+        ->get('/');
+
+    $response->assertOk();
+    expect(app()->getLocale())->toBe('ar');
+    expect($response->getContent())->toContain('<html lang="ar" dir="rtl">');
 });
 
 it('falls back to Accept-Language when cookie is missing or invalid', function (): void {
@@ -28,5 +37,5 @@ it('defaults to Spanish when no cookie or supported Accept-Language matches', fu
 
     $response->assertOk();
     expect(app()->getLocale())->toBe('es');
-    expect($response->getContent())->toContain('<html lang="es">');
+    expect($response->getContent())->toContain('<html lang="es" dir="ltr">');
 });

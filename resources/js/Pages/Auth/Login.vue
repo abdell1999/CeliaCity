@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import AppButton from '@/Components/UI/AppButton.vue';
 import AppCard from '@/Components/UI/AppCard.vue';
 import PlatformLayout from '@/Layouts/PlatformLayout.vue';
@@ -18,10 +19,11 @@ function submit(): void {
         },
     });
 }
+const { t } = useI18n();
 </script>
 
 <template>
-    <Head title="Iniciar sesión">
+    <Head :title="t('auth.loginTitle')">
         <meta name="description" content="Accede a tu cuenta de CeliaCity para gestionar guías municipales o publicar reseñas." />
     </Head>
 
@@ -32,7 +34,7 @@ function submit(): void {
                     Acceso · CeliaCity
                 </p>
                 <h1 class="font-display text-3xl font-bold tracking-tight text-[var(--cc-ink)]">
-                    Iniciar sesión
+                    {{ t('auth.loginTitle') }}
                 </h1>
                 <p class="text-sm text-[var(--cc-muted)]">
                     Introduce tus credenciales para continuar.
@@ -46,7 +48,7 @@ function submit(): void {
                             for="login-email"
                             class="block text-sm font-medium text-[var(--cc-ink)]"
                         >
-                            Correo electrónico
+                            {{ t('auth.email') }}
                         </label>
                         <input
                             id="login-email"
@@ -81,7 +83,7 @@ function submit(): void {
                             for="login-password"
                             class="block text-sm font-medium text-[var(--cc-ink)]"
                         >
-                            Contraseña
+                            {{ t('auth.password') }}
                         </label>
                         <input
                             id="login-password"

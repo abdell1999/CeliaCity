@@ -9,7 +9,7 @@ import {
     type EditorDocument,
 } from '@awesomeeditor/schema';
 import { AwesomeEditor } from '@awesomeeditor/ui-vue';
-import { shallowRef, watch } from 'vue';
+import { computed, shallowRef, watch } from 'vue';
 
 export interface RichTextEditorProps {
     modelValue: string;
@@ -36,6 +36,7 @@ const emit = defineEmits<{
 
 const { resolvedScheme } = useTheme();
 const { locale } = useLocale();
+const editorLocale = computed(() => (locale.value === 'es' ? 'es' : 'en'));
 const htmlParser = new HTMLParser();
 
 // Toolbar tailored to the tags permitted by SymfonyHtmlSanitizer on the server.
@@ -99,7 +100,7 @@ function handleHtmlUpdate(html: string): void {
             :id="props.id"
             v-model="doc"
             :theme="resolvedScheme"
-            :locale="locale"
+            :locale="editorLocale"
             :aria-label="props.ariaLabel"
             :aria-describedby="props.ariaDescribedby"
             :aria-invalid="props.ariaInvalid ? 'true' : undefined"
