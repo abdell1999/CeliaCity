@@ -1,0 +1,55 @@
+# Roadmap de CeliaCity
+
+Hoja de ruta priorizada tras el lanzamiento de **CeliaCity v2.0** (monolito modular DDD, multi-tenant, Laravel 12 + PHP 8.4 + PostgreSQL 17 + Inertia 2 + Vue 3.5 + Tailwind CSS v4 + Awesome Editor + `theme-flow` + `locale-flow`).
+
+---
+
+## Completado (`v2.0`)
+- Arquitectura DDD en `src/` (`Shared`, `Tenancy`, `Identity`, `Catalog`, `Media`, `Community`, `Contact`) con 5 reglas `Pest arch()`.
+- Multi-tenancy compartido (`tenant_id`) con resolutores `subdomain`, `path` (`/t/{tenant}`) y `single`.
+- Esquema PostgreSQL 17 con UUID v7, FKs reales, `UNIQUE (tenant_id, slug)` y `CHECK (rating BETWEEN 1 AND 5)`.
+- Seguridad endurecida: `SecurityHeadersMiddleware` (CSP `script-src 'self'`), validación real MIME/`getimagesize()` + `ProcessUploadedImageJob` (WebP/EXIF), `SymfonyHtmlSanitizer`, RBAC por tenant, *rate limiting* y cero PII en vistas públicas.
+- 3 temas propios (`editorial`, `patrimonio`, `atlas`) con `theme-flow/vue`, `color-scheme` y `light-dark()`.
+- Integración de **Awesome Editor** (`@awesomeeditor/ui-vue`) y base multidioma `ES/EN` con **`locale-flow/vue` + `vue-i18n` + `locale-flow/check`** y `SetLocaleMiddleware`.
+- Seeders idempotentes sin PII para **Purullena** (17 lugares) y **Macael** (31 lugares).
+
+---
+
+## Próximos pasos (alta prioridad)
+
+### 1. *Quick wins* y cierre de base técnica
+- [x] Eliminar cabeceras de seguridad duplicadas entre Nginx y `SecurityHeadersMiddleware`.
+- [x] SEO técnico por municipio: `sitemap.xml` dinámico, `robots.txt` y metadatos estructurados `JSON-LD` (`TouristAttraction`) + Open Graph en fichas de lugar.
+- [x] Códigos QR imprimibles (SVG) por lugar desde el panel `/admin` y la ficha pública, compatibles con `path`, `subdomain` y `single`.
+- [ ] Completar la traducción `ES/EN` al 100% de las pantallas de `Tenant/*`, `Auth/*`, `Profile/*` y `Admin/*`, verificada con `locale-flow/check` (y añadir un idioma RTL como `ar` para demostrar el soporte RTL de `locale-flow`).
+- [ ] Actualizar `theme-flow`, `locale-flow` y `@awesomeeditor/ui-vue` cuando se incorporen las mejoras recogidas en la integración real (`colorSchemeMeta`, `revertToSystem`, `clearValue` en cookies/localStorage, `parseHtml` re-exportado).
+
+### 2. Contenido multidioma real en PostgreSQL (Paso 2 de i18n)
+- [ ] `defaultLocale` y `enabledLocales` en `TenantSettings`.
+- [ ] Tablas `place_translations` y `category_translations` con fallback limpio al idioma por defecto del municipio.
+- [ ] Pestañas por idioma en `Admin/Places/Form.vue` con Awesome Editor.
+
+### 3. Presentación pública y verificación E2E
+- [ ] Fotografías reales con licencia libre (atribución incluida) para Purullena y Macael, optimizadas a WebP con `srcset` y `loading="lazy"`.
+- [ ] Suite E2E con **Playwright** (flujo público, guía/mapa, cambio de idioma/tema, login, creación de lugar con Awesome Editor y moderación).
+- [ ] Auditoría en vivo con **Vado** (WCAG 2.2 AA, seguridad, SEO) y publicación de métricas reales en `README.md` y `abdell.dev`.
+
+---
+
+## Siguientes iteraciones (valor añadido)
+
+- **Rutas e itinerarios guiados:** agregado `Itinerary` con pasos ordenados, polyline en Leaflet, distancia y duración estimada (ej. *Ruta del Mármol*, *Ruta de las Casas Cueva*).
+- **Ficha práctica del visitante:** horarios de apertura, accesibilidad física (silla de ruedas, aparcamiento, entrada), enlace *«Cómo llegar»* y descarga `.gpx`.
+- **API pública REST de solo lectura + OpenAPI (Scramble):** `/api/v1/places` y `/api/v1/categories` reutilizando directamente los casos de uso de `src/*/Application`.
+- **Panel SuperAdmin de municipios:** alta, suspensión y gestión de dominios personalizados sin CLI.
+- **Audit log en `/admin`:** registro de cambios editoriales apoyado en la interfaz `DomainEvent` de `Shared/Domain`.
+- **Modo offline (PWA):** caché ligero del shell y de la guía para visitantes en zonas rurales con poca cobertura.
+
+---
+
+## Fuera de alcance por ahora (YAGNI)
+
+- Facturación / suscripciones (Stripe).
+- Onboarding público self-service de ayuntamientos.
+- Microservicios o event sourcing completo.
+- Chatbots de IA sin un caso de uso real validado por un municipio.
