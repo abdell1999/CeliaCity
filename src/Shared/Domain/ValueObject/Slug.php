@@ -6,10 +6,11 @@ namespace CeliaCity\Shared\Domain\ValueObject;
 
 use CeliaCity\Shared\Domain\Exception\InvalidValueObjectException;
 use Stringable;
+use Transliterator;
 
 final readonly class Slug implements Stringable
 {
-    private const string PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/';
+    private const string PATTERN = '/^[a-z0-9]+(?:-[a-z0-9]+)*\z/';
 
     private function __construct(
         private string $value,
@@ -34,16 +35,31 @@ final readonly class Slug implements Stringable
             throw InvalidValueObjectException::because('Slug text cannot be empty.');
         }
 
-        $transliterated = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $trimmed);
+        $transliterator = Transliterator::create('Any-Latin; Latin-ASCII');
 
-        if ($transliterated === false) {
-            throw InvalidValueObjectException::because(
-                sprintf('Unable to transliterate slug text: "%s".', $text),
-            );
+        if ($transliterator !== null) {
+            $transliterated = $transliterator->transliterate($trimmed);
+
+            if ($transliterated === false) {
+                throw InvalidValueObjectException::because(
+                    sprintf('Unable to transliterate slug text: "%s".', $text),
+                );
+            }
+
+            $normalized = strtolower($transliterated);
+        } else {
+            $transliterated = iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $trimmed);
+
+            if ($transliterated === false) {
+                throw InvalidValueObjectException::because(
+                    sprintf('Unable to transliterate slug text: "%s".', $text),
+                );
+            }
+
+            $normalized = strtolower($transliterated);
+            $normalized = preg_replace('/[\'`^~"]+/', '', $normalized) ?? '';
         }
 
-        $normalized = strtolower($transliterated);
-        $normalized = preg_replace("/['`^~]+/", '', $normalized) ?? '';
         $normalized = preg_replace('/[^a-z0-9]+/', '-', $normalized) ?? '';
         $normalized = trim($normalized, '-');
 

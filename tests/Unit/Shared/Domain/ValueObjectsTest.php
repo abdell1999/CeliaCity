@@ -51,6 +51,9 @@ describe('Slug', function (): void {
     })->with([
         'accents and punctuation' => ['Iglesia Parroquial de San Martín!', 'iglesia-parroquial-de-san-martin'],
         'tilde n' => ['Peña de los Enamorados', 'pena-de-los-enamorados'],
+        'diaeresis u' => ['Pingüino', 'pinguino'],
+        'all Spanish diacritics' => ['áéíóúüñ ÁÉÍÓÚÜÑ', 'aeiouun-aeiouun'],
+        'literal apostrophe' => ["L'Hospitalet", 'l-hospitalet'],
         'extra whitespace and dashes' => ['  Museo --- de Antequera...  ', 'museo-de-antequera'],
         'numbers preserved' => ['Ruta 4x4 Sierra Norte', 'ruta-4x4-sierra-norte'],
     ]);
@@ -87,6 +90,7 @@ describe('Slug', function (): void {
         'double hyphen' => ['san--martin'],
         'accented' => ['san-martín'],
         'underscore' => ['san_martin'],
+        'trailing newline' => ["san-martin\n"],
     ]);
 });
 
