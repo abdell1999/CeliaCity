@@ -21,6 +21,15 @@ final class EloquentTenantRepository implements TenantRepository
         return $model instanceof TenantModel ? $this->toDomain($model) : null;
     }
 
+    public function findBySlug(Slug $slug): ?Tenant
+    {
+        $model = TenantModel::query()
+            ->where('slug', $slug->value())
+            ->first();
+
+        return $model instanceof TenantModel ? $this->toDomain($model) : null;
+    }
+
     public function findActiveBySlug(Slug $slug): ?Tenant
     {
         $model = TenantModel::query()
@@ -45,6 +54,20 @@ final class EloquentTenantRepository implements TenantRepository
             ->first();
 
         return $model instanceof TenantModel ? $this->toDomain($model) : null;
+    }
+
+    /** @return list<Tenant> */
+    public function all(): array
+    {
+        /** @var list<Tenant> $tenants */
+        $tenants = TenantModel::query()
+            ->orderBy('name')
+            ->get()
+            ->map(fn (TenantModel $model): Tenant => $this->toDomain($model))
+            ->values()
+            ->all();
+
+        return $tenants;
     }
 
     /** @return list<Tenant> */

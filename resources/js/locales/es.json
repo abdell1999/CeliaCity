@@ -280,5 +280,21 @@
         "colSubject": "Elemento",
         "colDetails": "Detalles",
         "system": "Sistema"
+    },
+    "superadmin": {
+        "nav": "Municipios",
+        "title": "Gestión de municipios",
+        "subtitle": "Alta, suspensión, cambio de tema y dominios personalizados sin necesidad de CLI.",
+        "newTenant": "Nuevo municipio",
+        "editTenant": "Editar municipio",
+        "createBtn": "Crear municipio",
+        "domain": "Dominio personalizado",
+        "theme": "Tema",
+        "status": "Estado",
+        "statuses": {
+            "active": "Activo",
+            "suspended": "Suspendido",
+            "archived": "Archivado"
+        }
     }
 }

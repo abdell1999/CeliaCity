@@ -61,6 +61,19 @@ function isActive(href: string): boolean {
                 <nav aria-label="Navegación de plataforma" class="hidden items-center gap-1 sm:flex">
                     <template v-if="user">
                         <Link
+                            v-if="user.isSuperAdmin"
+                            href="/superadmin/municipios"
+                            :aria-current="isActive('/superadmin/municipios') ? 'page' : undefined"
+                            class="rounded-[var(--cc-radius)] px-3 py-1.5 text-sm font-medium transition-colors"
+                            :class="
+                                isActive('/superadmin/municipios')
+                                    ? 'bg-[var(--cc-surface-muted)] text-[var(--cc-ink)]'
+                                    : 'text-[var(--cc-muted)] hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]'
+                            "
+                        >
+                            {{ t('superadmin.nav') }}
+                        </Link>
+                        <Link
                             href="/perfil"
                             :aria-current="isActive('/perfil') ? 'page' : undefined"
                             class="rounded-[var(--cc-radius)] px-3 py-1.5 text-sm font-medium transition-colors"

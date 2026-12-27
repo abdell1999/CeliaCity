@@ -11,9 +11,14 @@ interface TenantRepository
 {
     public function findById(TenantId $id): ?Tenant;
 
+    public function findBySlug(Slug $slug): ?Tenant;
+
     public function findActiveBySlug(Slug $slug): ?Tenant;
 
     public function findActiveByCustomDomain(string $domain): ?Tenant;
+
+    /** @return list<Tenant> */
+    public function all(): array;
 
     /** @return list<Tenant> */
     public function allActive(): array;

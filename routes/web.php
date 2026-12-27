@@ -16,6 +16,7 @@ use App\Http\Controllers\LegalController;
 use App\Http\Controllers\PlatformHomeController;
 use App\Http\Controllers\PlatformSitemapController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SuperAdmin\TenantController as SuperAdminTenantController;
 use App\Http\Controllers\Tenant\CategoryShowController;
 use App\Http\Controllers\Tenant\CommentController;
 use App\Http\Controllers\Tenant\ContactController;
@@ -150,3 +151,11 @@ Route::prefix('legal')->group(static function (): void {
     Route::get('/privacidad', [LegalController::class, 'privacy'])->name('legal.privacy');
     Route::get('/cookies', [LegalController::class, 'cookies'])->name('legal.cookies');
 });
+
+Route::prefix('superadmin')
+    ->middleware(['auth', 'superadmin'])
+    ->group(static function (): void {
+        Route::get('/municipios', [SuperAdminTenantController::class, 'index'])->name('superadmin.tenants.index');
+        Route::post('/municipios', [SuperAdminTenantController::class, 'store'])->name('superadmin.tenants.store');
+        Route::patch('/municipios/{tenantId}', [SuperAdminTenantController::class, 'update'])->name('superadmin.tenants.update');
+    });

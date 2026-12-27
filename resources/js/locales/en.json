@@ -280,5 +280,21 @@
         "colSubject": "Item",
         "colDetails": "Details",
         "system": "System"
+    },
+    "superadmin": {
+        "nav": "Municipalities",
+        "title": "Municipality management",
+        "subtitle": "Create, suspend, switch themes, and configure custom domains without CLI.",
+        "newTenant": "New municipality",
+        "editTenant": "Edit municipality",
+        "createBtn": "Create municipality",
+        "domain": "Custom domain",
+        "theme": "Theme",
+        "status": "Status",
+        "statuses": {
+            "active": "Active",
+            "suspended": "Suspended",
+            "archived": "Archived"
+        }
     }
 }
