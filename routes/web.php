@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\AdminCategoryController;
+use App\Http\Controllers\Admin\AdminCommentController;
+use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminMediaController;
+use App\Http\Controllers\Admin\AdminMemberController;
+use App\Http\Controllers\Admin\AdminPlaceController;
+use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\PlatformHomeController;
 use App\Http\Controllers\ProfileController;
@@ -13,7 +20,7 @@ use App\Http\Controllers\Tenant\PlaceShowController;
 use App\Http\Controllers\Tenant\TenantHomeController;
 use Illuminate\Support\Facades\Route;
 
-$registerTenantPublicRoutes = static function (): void {
+$registerTenantRoutes = static function (): void {
     Route::get('/', TenantHomeController::class)->name('tenant.home');
     Route::get('/guia', GuideController::class)->name('tenant.guide');
     Route::get('/lugares/{slug}', PlaceShowController::class)->name('tenant.places.show');
@@ -33,6 +40,44 @@ $registerTenantPublicRoutes = static function (): void {
         Route::delete('/comentarios/{commentId}', [CommentController::class, 'destroy'])
             ->name('tenant.comments.destroy');
     });
+
+    Route::prefix('admin')->middleware('tenant.role:content')->group(static function (): void {
+        Route::get('/', AdminDashboardController::class)->name('admin.dashboard');
+
+        Route::get('/lugares', [AdminPlaceController::class, 'index'])->name('admin.places.index');
+        Route::get('/lugares/crear', [AdminPlaceController::class, 'create'])->name('admin.places.create');
+        Route::post('/lugares', [AdminPlaceController::class, 'store'])->name('admin.places.store');
+        Route::get('/lugares/{placeId}/editar', [AdminPlaceController::class, 'edit'])->name('admin.places.edit');
+        Route::put('/lugares/{placeId}', [AdminPlaceController::class, 'update'])->name('admin.places.update');
+        Route::patch('/lugares/{placeId}/estado', [AdminPlaceController::class, 'updateStatus'])->name('admin.places.update-status');
+        Route::delete('/lugares/{placeId}', [AdminPlaceController::class, 'destroy'])->name('admin.places.destroy');
+
+        Route::get('/categorias', [AdminCategoryController::class, 'index'])->name('admin.categories.index');
+        Route::post('/categorias', [AdminCategoryController::class, 'store'])->name('admin.categories.store');
+        Route::put('/categorias/{categoryId}', [AdminCategoryController::class, 'update'])->name('admin.categories.update');
+        Route::delete('/categorias/{categoryId}', [AdminCategoryController::class, 'destroy'])->name('admin.categories.destroy');
+
+        Route::get('/recursos', [AdminMediaController::class, 'index'])->name('admin.media.index');
+        Route::post('/recursos', [AdminMediaController::class, 'store'])
+            ->middleware('throttle:uploads')
+            ->name('admin.media.store');
+        Route::put('/recursos/orden', [AdminMediaController::class, 'reorder'])->name('admin.media.reorder');
+        Route::patch('/recursos/{mediaId}/lugar', [AdminMediaController::class, 'attach'])->name('admin.media.attach');
+        Route::delete('/recursos/{mediaId}', [AdminMediaController::class, 'destroy'])->name('admin.media.destroy');
+
+        Route::get('/comentarios', [AdminCommentController::class, 'index'])->name('admin.comments.index');
+        Route::patch('/comentarios/{commentId}/moderar', [AdminCommentController::class, 'moderate'])->name('admin.comments.moderate');
+        Route::delete('/comentarios/{commentId}', [AdminCommentController::class, 'destroy'])->name('admin.comments.destroy');
+
+        Route::middleware('tenant.role:admin')->group(static function (): void {
+            Route::get('/ajustes', [AdminSettingsController::class, 'edit'])->name('admin.settings.edit');
+            Route::put('/ajustes', [AdminSettingsController::class, 'update'])->name('admin.settings.update');
+
+            Route::get('/miembros', [AdminMemberController::class, 'index'])->name('admin.members.index');
+            Route::post('/miembros', [AdminMemberController::class, 'store'])->name('admin.members.store');
+            Route::delete('/miembros/{userId}', [AdminMemberController::class, 'destroy'])->name('admin.members.destroy');
+        });
+    });
 };
 
 $tenancyMode = config('tenancy.mode', 'path');
@@ -43,11 +88,11 @@ if ($tenancyMode === 'subdomain') {
 
     Route::domain('{tenant}.'.$baseDomainString)
         ->middleware('tenant:required')
-        ->group($registerTenantPublicRoutes);
+        ->group($registerTenantRoutes);
 
     Route::get('/', PlatformHomeController::class)->name('platform.home');
 } elseif ($tenancyMode === 'single') {
-    Route::middleware('tenant:required')->group($registerTenantPublicRoutes);
+    Route::middleware('tenant:required')->group($registerTenantRoutes);
 } else {
     $pathPrefix = config('tenancy.path_prefix', 't');
     $pathPrefixString = is_string($pathPrefix) ? trim($pathPrefix, '/') : 't';
@@ -56,7 +101,7 @@ if ($tenancyMode === 'subdomain') {
 
     Route::prefix($pathPrefixString.'/{tenant}')
         ->middleware('tenant:required')
-        ->group($registerTenantPublicRoutes);
+        ->group($registerTenantRoutes);
 }
 
 Route::middleware('guest')->group(function (): void {

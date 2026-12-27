@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
@@ -45,7 +46,9 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('platform.home'));
+        $fallback = Route::has('platform.home') ? route('platform.home') : route('tenant.home');
+
+        return redirect()->intended($fallback);
     }
 
     public function showRegister(): Response
@@ -74,8 +77,10 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
+        $fallback = Route::has('platform.home') ? route('platform.home') : route('tenant.home');
+
         return redirect()
-            ->route('platform.home')
+            ->to($fallback)
             ->with('success', 'Cuenta creada correctamente.');
     }
 
