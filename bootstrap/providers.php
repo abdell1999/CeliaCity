@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Providers\AppServiceProvider;
 use App\Providers\CatalogServiceProvider;
 use App\Providers\CommunityServiceProvider;
+use App\Providers\ContactServiceProvider;
 use App\Providers\IdentityServiceProvider;
 use App\Providers\MediaServiceProvider;
 use App\Providers\SharedServiceProvider;
@@ -14,6 +15,7 @@ return [
     AppServiceProvider::class,
     CatalogServiceProvider::class,
     CommunityServiceProvider::class,
+    ContactServiceProvider::class,
     IdentityServiceProvider::class,
     MediaServiceProvider::class,
     SharedServiceProvider::class,
