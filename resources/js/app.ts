@@ -1,3 +1,4 @@
+import 'leaflet/dist/leaflet.css';
 import '../css/app.css';
 
 import { createInertiaApp } from '@inertiajs/vue3';
@@ -19,6 +20,6 @@ createInertiaApp({
             .mount(el);
     },
     progress: {
-        color: '#0f766e',
+        color: '#3730a3',
     },
 });
