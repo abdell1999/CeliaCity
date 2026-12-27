@@ -1,26 +1,41 @@
+COMPOSE := docker compose
+
+.PHONY: up down build ps logs shell migrate fresh seed test stan lint ci
+
 up:
-	docker-compose up -d
-ps:
-	docker-compose ps
-build:
-	docker-compose build --no-cache --force-rm
-stop:
-	docker-compose stop
+	$(COMPOSE) up -d
+
 down:
-	docker-compose down
-restart:
-	docker-compose restart
-logs-watch:
-	docker-compose logs --follow
-celiacity:
-	docker-compose exec app bash
+	$(COMPOSE) down
+
+build:
+	$(COMPOSE) build --pull
+
+ps:
+	$(COMPOSE) ps
+
+logs:
+	$(COMPOSE) logs -f
+
+shell:
+	$(COMPOSE) exec app bash
+
 migrate:
-	docker-compose exec app php artisan migrate
-rollback:
-	docker-compose exec app php artisan migrate:rollback
-seeders:
-	cd docker && docker-compose exec app php artisan db:seed
-autoload:
-	cd docker && docker-compose exec app composer dump-autoload
-install:
-	cd docker && docker-compose exec app composer install
+	$(COMPOSE) exec app php artisan migrate
+
+fresh:
+	$(COMPOSE) exec app php artisan migrate:fresh --seed
+
+seed:
+	$(COMPOSE) exec app php artisan db:seed
+
+test:
+	$(COMPOSE) exec app ./vendor/bin/pest
+
+stan:
+	$(COMPOSE) exec app ./vendor/bin/phpstan analyse --memory-limit=512M
+
+lint:
+	$(COMPOSE) exec app ./vendor/bin/pint --test
+
+ci: lint stan test
