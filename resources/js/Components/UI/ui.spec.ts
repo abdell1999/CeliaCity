@@ -2,6 +2,7 @@ import PlaceStatusBadge from '@/Components/UI/PlaceStatusBadge.vue';
 import StarRating from '@/Components/UI/StarRating.vue';
 import { buildTenantUrl } from '@/composables/useTenantUrl';
 import { mount } from '@vue/test-utils';
+import { createAppI18n } from '@/i18n';
 import { describe, expect, it } from 'vitest';
 
 describe('buildTenantUrl', () => {
@@ -20,9 +21,9 @@ describe('buildTenantUrl', () => {
 
 describe('PlaceStatusBadge', () => {
     it('renders Spanish labels for all place statuses', () => {
-        expect(mount(PlaceStatusBadge, { props: { status: 'draft' } }).text()).toBe('Borrador');
-        expect(mount(PlaceStatusBadge, { props: { status: 'published' } }).text()).toBe('Publicado');
-        expect(mount(PlaceStatusBadge, { props: { status: 'archived' } }).text()).toBe('Archivado');
+        expect(mount(PlaceStatusBadge, { props: { status: 'draft' }, global: { plugins: [createAppI18n('es')] } }).text()).toBe('Borrador');
+        expect(mount(PlaceStatusBadge, { props: { status: 'published' }, global: { plugins: [createAppI18n('es')] } }).text()).toBe('Publicado');
+        expect(mount(PlaceStatusBadge, { props: { status: 'archived' }, global: { plugins: [createAppI18n('es')] } }).text()).toBe('Archivado');
     });
 });
 

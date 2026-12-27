@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { PlaceStatus } from '@/types';
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import AppBadge, { type BadgeVariant } from './AppBadge.vue';
 
 export interface PlaceStatusBadgeProps {
@@ -8,12 +9,13 @@ export interface PlaceStatusBadgeProps {
 }
 
 const props = defineProps<PlaceStatusBadgeProps>();
+const { t } = useI18n();
 
 const meta = computed<{ label: string; variant: BadgeVariant }>(() => {
     const map: Record<PlaceStatus, { label: string; variant: BadgeVariant }> = {
-        draft: { label: 'Borrador', variant: 'warning' },
-        published: { label: 'Publicado', variant: 'success' },
-        archived: { label: 'Archivado', variant: 'neutral' },
+        draft: { label: t('status.draft'), variant: 'warning' },
+        published: { label: t('status.published'), variant: 'success' },
+        archived: { label: t('status.archived'), variant: 'neutral' },
     };
 
     return map[props.status];

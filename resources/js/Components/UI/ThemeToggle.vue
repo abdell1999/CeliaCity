@@ -2,12 +2,14 @@
 import { useTheme } from '@/composables/useTheme';
 import { Moon, Sun } from 'lucide-vue-next';
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 
 const { preference, resolvedScheme, toggleScheme } = useTheme();
+const { t } = useI18n();
 
 const label = computed(() => {
-    const nextAction = resolvedScheme.value === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro';
-    const currentMode = preference.value === 'system' ? ' (actualmente según sistema)' : '';
+    const nextAction = resolvedScheme.value === 'dark' ? t('theme.toLight') : t('theme.toDark');
+    const currentMode = preference.value === 'system' ? t('theme.systemSuffix') : '';
     return `${nextAction}${currentMode}`;
 });
 </script>

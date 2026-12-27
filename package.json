@@ -13,8 +13,11 @@
         "@awesomeeditor/ui-vue": "^1.0.35",
         "@inertiajs/vue3": "^2.0",
         "leaflet": "^1.9",
+        "locale-flow": "^0.1.4",
         "lucide-vue-next": "^0.511.0",
-        "vue": "^3.5"
+        "theme-flow": "^0.2.0",
+        "vue": "^3.5",
+        "vue-i18n": "^11.7.1"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0",

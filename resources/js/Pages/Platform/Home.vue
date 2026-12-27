@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import AppBadge from '@/Components/UI/AppBadge.vue';
 import PlatformLayout from '@/Layouts/PlatformLayout.vue';
+import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import type { PlatformTenantSummary, ThemeKey } from '@/types';
 import { Head, Link } from '@inertiajs/vue3';
 import {
@@ -17,6 +19,8 @@ export interface PlatformHomeProps {
     tenants: PlatformTenantSummary[];
 }
 
+const { t } = useI18n();
+
 const props = defineProps<PlatformHomeProps>();
 
 const themeLabels: Record<ThemeKey, string> = {
@@ -31,29 +35,26 @@ const demoAccounts = [
     { email: 'editor@macael.example', scope: 'Editor · Macael' },
 ];
 
-const pillars = [
+const pillars = computed(() => [
     {
         icon: Layers,
         code: '01',
-        title: 'Arquitectura DDD + Multi-tenant',
-        description:
-            'Contextos delimitados (Tenancy, Identity, Catalog, Media, Community) con aislamiento estricto por municipio en modo ruta, subdominio o instancia única.',
+        title: t('platform.pillars.dddTitle'),
+        description: t('platform.pillars.dddBody'),
     },
     {
         icon: ShieldCheck,
         code: '02',
-        title: 'Seguridad endurecida sin XSS/IDOR',
-        description:
-            'Sanitización HTML en servidor, políticas de acceso por tenant y rol, consultas parametrizadas, protección CSRF y rate limiting en formularios y subidas.',
+        title: t('platform.pillars.securityTitle'),
+        description: t('platform.pillars.securityBody'),
     },
     {
         icon: Accessibility,
         code: '03',
-        title: 'Accesibilidad WCAG 2.2 AA + 3 temas',
-        description:
-            'Navegación por teclado, skip links, contraste verificado en modo claro y oscuro, y sistema de tokens semánticos con tres identidades visuales.',
+        title: t('platform.pillars.a11yTitle'),
+        description: t('platform.pillars.a11yBody'),
     },
-];
+]);
 
 function isAbsoluteUrl(url: string): boolean {
     return /^https?:\/\//i.test(url);
@@ -71,7 +72,7 @@ function isAbsoluteUrl(url: string): boolean {
             </p>
 
             <h1 class="max-w-3xl font-display text-4xl font-bold tracking-tight text-[var(--cc-ink)] sm:text-5xl sm:leading-[1.1]">
-                Guías municipales abiertas, rápidas y sin fricción
+                {{ t('platform.heroTitle') }}
             </h1>
 
             <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--cc-muted)] sm:text-lg">
@@ -84,7 +85,7 @@ function isAbsoluteUrl(url: string): boolean {
                     href="#municipios"
                     class="inline-flex items-center gap-2 rounded-[var(--cc-radius)] border border-transparent bg-[var(--cc-accent)] px-4 py-2.5 text-sm font-medium text-[var(--cc-accent-ink)] transition-colors hover:bg-[var(--cc-accent-hover)]"
                 >
-                    <span>Explorar municipios</span>
+                    <span>{{ t('platform.exploreCta') }}</span>
                     <ArrowDown class="h-4 w-4" aria-hidden="true" />
                 </a>
                 <Link
@@ -103,7 +104,7 @@ function isAbsoluteUrl(url: string): boolean {
                         Directorio público
                     </p>
                     <h2 id="municipios-heading" class="mt-1 font-display text-2xl font-bold tracking-tight text-[var(--cc-ink)]">
-                        Municipios activos
+                        {{ t('platform.municipalitiesTitle') }}
                     </h2>
                 </div>
                 <span class="font-mono text-xs text-[var(--cc-muted)]">
@@ -181,7 +182,7 @@ function isAbsoluteUrl(url: string): boolean {
                                 :href="item.url"
                                 class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--cc-ink)] transition-colors group-hover:text-[var(--cc-accent)]"
                             >
-                                <span>Explorar guía</span>
+                                <span>{{ t('platform.exploreGuide') }}</span>
                                 <ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                             </a>
                             <Link
@@ -189,7 +190,7 @@ function isAbsoluteUrl(url: string): boolean {
                                 :href="item.url"
                                 class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--cc-ink)] transition-colors group-hover:text-[var(--cc-accent)]"
                             >
-                                <span>Explorar guía</span>
+                                <span>{{ t('platform.exploreGuide') }}</span>
                                 <ArrowRight class="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                             </Link>
                         </div>

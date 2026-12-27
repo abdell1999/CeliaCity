@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import FlashBanner from '@/Components/UI/FlashBanner.vue';
+import LocaleSwitcher from '@/Components/UI/LocaleSwitcher.vue';
 import ThemeToggle from '@/Components/UI/ThemeToggle.vue';
 import { useTenantUrl } from '@/composables/useTenantUrl';
 import { applyDocumentTheme } from '@/composables/useTheme';
@@ -9,6 +11,7 @@ import { ArrowLeft, LayoutDashboard, Mail, Menu, X } from 'lucide-vue-next';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 const page = usePage<SharedPageProps>();
+const { t } = useI18n();
 const { tenantUrl } = useTenantUrl();
 
 const tenant = computed(() => page.props.tenant);
@@ -67,13 +70,13 @@ const currentPath = computed(() => normalizePath(page.url));
 
 const navLinks = computed(() => {
     const items = [
-        { label: 'Inicio', href: tenantUrl('/'), match: 'home' as const },
-        { label: 'Guía', href: tenantUrl('/guia'), match: 'guide' as const },
-        { label: 'Contacto', href: tenantUrl('/contacto'), match: 'prefix' as const },
+        { label: t('nav.home'), href: tenantUrl('/'), match: 'home' as const },
+        { label: t('nav.guide'), href: tenantUrl('/guia'), match: 'guide' as const },
+        { label: t('nav.contact'), href: tenantUrl('/contacto'), match: 'prefix' as const },
     ];
 
     if (canAccessPanel.value) {
-        items.push({ label: 'Panel', href: tenantUrl('/admin'), match: 'prefix' as const });
+        items.push({ label: t('nav.panel'), href: tenantUrl('/admin'), match: 'prefix' as const });
     }
 
     return items;
@@ -183,12 +186,14 @@ function isSimpleActive(href: string): boolean {
                     </template>
 
                     <div class="ml-2">
-                        <ThemeToggle />
+                        <LocaleSwitcher />
+                <ThemeToggle />
                     </div>
                 </nav>
 
                 <div class="flex items-center gap-2 md:hidden">
-                    <ThemeToggle />
+                    <LocaleSwitcher />
+                <ThemeToggle />
                     <button
                         type="button"
                         class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] text-[var(--cc-ink)] hover:bg-[var(--cc-surface-muted)]"

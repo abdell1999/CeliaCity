@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useTheme } from '@/composables/useTheme';
+import { useLocale } from 'locale-flow/vue';
 import { HTMLParser } from '@awesomeeditor/import-export';
 import {
     createEditorDocument,
@@ -34,6 +35,7 @@ const emit = defineEmits<{
 }>();
 
 const { resolvedScheme } = useTheme();
+const { locale } = useLocale();
 const htmlParser = new HTMLParser();
 
 // Toolbar tailored to the tags permitted by SymfonyHtmlSanitizer on the server.
@@ -97,7 +99,7 @@ function handleHtmlUpdate(html: string): void {
             :id="props.id"
             v-model="doc"
             :theme="resolvedScheme"
-            locale="es"
+            :locale="locale"
             :aria-label="props.ariaLabel"
             :aria-describedby="props.ariaDescribedby"
             :aria-invalid="props.ariaInvalid ? 'true' : undefined"

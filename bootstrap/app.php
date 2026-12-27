@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Middleware\EnsureTenantRole;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SecurityHeadersMiddleware;
+use App\Http\Middleware\SetLocaleMiddleware;
 use CeliaCity\Catalog\Domain\Exception\CategoryNotFoundException;
 use CeliaCity\Catalog\Domain\Exception\DuplicateSlugException;
 use CeliaCity\Catalog\Domain\Exception\InvalidPlaceTransitionException;
@@ -32,7 +33,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->encryptCookies(except: [
+            SetLocaleMiddleware::COOKIE_NAME,
+        ]);
+
         $middleware->web(append: [
+            SetLocaleMiddleware::class,
             SecurityHeadersMiddleware::class,
             HandleInertiaRequests::class,
         ]);

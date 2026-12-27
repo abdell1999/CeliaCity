@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import FlashBanner from '@/Components/UI/FlashBanner.vue';
+import LocaleSwitcher from '@/Components/UI/LocaleSwitcher.vue';
 import ThemeToggle from '@/Components/UI/ThemeToggle.vue';
 import { applyDocumentTheme } from '@/composables/useTheme';
 import type { SharedPageProps } from '@/types';
@@ -8,6 +10,7 @@ import { Menu, X } from 'lucide-vue-next';
 import { computed, onMounted, ref, watch } from 'vue';
 
 const page = usePage<SharedPageProps>();
+const { t } = useI18n();
 const user = computed(() => page.props.auth.user);
 const mobileMenuOpen = ref(false);
 
@@ -64,7 +67,7 @@ function isActive(href: string): boolean {
                                     : 'text-[var(--cc-muted)] hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]'
                             "
                         >
-                            Perfil
+                            {{ t('nav.profile') }}
                         </Link>
                         <Link
                             method="post"
@@ -72,7 +75,7 @@ function isActive(href: string): boolean {
                             href="/logout"
                             class="cursor-pointer rounded-[var(--cc-radius)] px-3 py-1.5 text-sm font-medium text-[var(--cc-muted)] transition-colors hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]"
                         >
-                            Cerrar sesión
+                            {{ t('nav.logout') }}
                         </Link>
                     </template>
                     <template v-else>
@@ -86,24 +89,26 @@ function isActive(href: string): boolean {
                                     : 'text-[var(--cc-muted)] hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]'
                             "
                         >
-                            Iniciar sesión
+                            {{ t('nav.login') }}
                         </Link>
                         <Link
                             href="/register"
                             :aria-current="isActive('/register') ? 'page' : undefined"
                             class="ml-1 rounded-[var(--cc-radius)] border border-transparent bg-[var(--cc-accent)] px-3 py-1.5 text-sm font-medium text-[var(--cc-accent-ink)] transition-colors hover:bg-[var(--cc-accent-hover)]"
                         >
-                            Registrarse
+                            {{ t('nav.register') }}
                         </Link>
                     </template>
 
                     <div class="ml-2 border-l border-[var(--cc-border)] pl-3">
-                        <ThemeToggle />
+                        <LocaleSwitcher />
+                <ThemeToggle />
                     </div>
                 </nav>
 
                 <div class="flex items-center gap-2 sm:hidden">
-                    <ThemeToggle />
+                    <LocaleSwitcher />
+                <ThemeToggle />
                     <button
                         type="button"
                         class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] text-[var(--cc-ink)] hover:bg-[var(--cc-surface-muted)]"
@@ -136,7 +141,7 @@ function isActive(href: string): boolean {
                                     : 'text-[var(--cc-muted)] hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]'
                             "
                         >
-                            Perfil
+                            {{ t('nav.profile') }}
                         </Link>
                         <Link
                             method="post"
@@ -144,7 +149,7 @@ function isActive(href: string): boolean {
                             href="/logout"
                             class="w-full cursor-pointer rounded-[var(--cc-radius)] px-3 py-2 text-left text-sm font-medium text-[var(--cc-muted)] transition-colors hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]"
                         >
-                            Cerrar sesión
+                            {{ t('nav.logout') }}
                         </Link>
                     </template>
                     <template v-else>
@@ -158,14 +163,14 @@ function isActive(href: string): boolean {
                                     : 'text-[var(--cc-muted)] hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]'
                             "
                         >
-                            Iniciar sesión
+                            {{ t('nav.login') }}
                         </Link>
                         <Link
                             href="/register"
                             :aria-current="isActive('/register') ? 'page' : undefined"
                             class="rounded-[var(--cc-radius)] bg-[var(--cc-accent)] px-3 py-2 text-center text-sm font-medium text-[var(--cc-accent-ink)] transition-colors hover:bg-[var(--cc-accent-hover)]"
                         >
-                            Registrarse
+                            {{ t('nav.register') }}
                         </Link>
                     </template>
                 </div>

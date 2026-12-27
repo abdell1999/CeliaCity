@@ -1,0 +1,62 @@
+{
+    "nav": {
+        "skipToMain": "Saltar al contenido principal",
+        "home": "Inicio",
+        "guide": "Guía",
+        "contact": "Contacto",
+        "panel": "Panel",
+        "profile": "Perfil",
+        "login": "Entrar",
+        "register": "Registrarse",
+        "logout": "Cerrar sesión",
+        "openMenu": "Abrir menú de navegación",
+        "closeMenu": "Cerrar menú de navegación",
+        "publicSite": "Ver sitio público",
+        "allTowns": "Todos los municipios",
+        "language": "Idioma",
+        "systemLanguage": "Automático"
+    },
+    "theme": {
+        "toLight": "Activar modo claro",
+        "toDark": "Activar modo oscuro",
+        "systemSuffix": " (actualmente según sistema)"
+    },
+    "status": {
+        "draft": "Borrador",
+        "published": "Publicado",
+        "archived": "Archivado"
+    },
+    "admin": {
+        "badge": "Admin",
+        "overview": "Resumen",
+        "places": "Lugares",
+        "categories": "Categorías",
+        "media": "Recursos",
+        "comments": "Comentarios",
+        "settings": "Ajustes",
+        "members": "Miembros",
+        "sidebarLabel": "Menú de administración"
+    },
+    "platform": {
+        "footer": "CeliaCity · CMS municipal open-source · Laravel 12 + Vue 3",
+        "eyebrow": "CMS municipal open-source · v2",
+        "heroTitle": "Guías municipales abiertas, rápidas y sin fricción",
+        "heroSubtitle": "Plataforma multi-tenant con arquitectura DDD, seguridad endurecida, accesibilidad WCAG 2.2 AA y 3 temas propios en Laravel 12, Inertia 2, Vue 3 y Tailwind CSS v4.",
+        "exploreCta": "Explorar municipios",
+        "municipalitiesTitle": "Municipios activos",
+        "exploreGuide": "Explorar guía",
+        "pillars": {
+            "dddTitle": "Arquitectura DDD + Multi-tenant",
+            "dddBody": "Monolito modular con contextos aislados y resolución por subdominio, ruta o instancia única.",
+            "securityTitle": "Seguridad endurecida sin XSS/IDOR",
+            "securityBody": "Validación MIME real con WebP/EXIF en cola, sanitización HTML en servidor, CSP estricta y RBAC por municipio.",
+            "a11yTitle": "Accesibilidad WCAG 2.2 AA + 3 temas",
+            "a11yBody": "Tokens semánticos con claro/oscuro/sistema, diálogos nativos, cero jQuery y cero CDNs externos."
+        },
+        "demoSummary": "Cuentas de demostración para entorno local",
+        "demoNote": "Consulta DemoUsersSeeder y la variable DEMO_USER_PASSWORD en .env para probar el panel de cada municipio:"
+    },
+    "editor": {
+        "defaultAriaLabel": "Descripción detallada"
+    }
+}

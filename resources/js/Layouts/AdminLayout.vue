@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import FlashBanner from '@/Components/UI/FlashBanner.vue';
+import LocaleSwitcher from '@/Components/UI/LocaleSwitcher.vue';
 import ThemeToggle from '@/Components/UI/ThemeToggle.vue';
 import { useTenantUrl } from '@/composables/useTenantUrl';
 import { applyDocumentTheme } from '@/composables/useTheme';
@@ -22,6 +24,7 @@ import {
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 const page = usePage<SharedPageProps>();
+const { t } = useI18n();
 const { tenantUrl } = useTenantUrl();
 
 const tenant = computed(() => page.props.tenant);
@@ -75,31 +78,31 @@ const currentPath = computed(() => normalizePath(page.url));
 
 const contentNavItems = computed(() => [
     {
-        label: 'Resumen',
+        label: t('admin.overview'),
         href: tenantUrl('/admin'),
         icon: LayoutDashboard,
         exact: true,
     },
     {
-        label: 'Lugares',
+        label: t('admin.places'),
         href: tenantUrl('/admin/lugares'),
         icon: MapPin,
         exact: false,
     },
     {
-        label: 'Categorías',
+        label: t('admin.categories'),
         href: tenantUrl('/admin/categorias'),
         icon: FolderTree,
         exact: false,
     },
     {
-        label: 'Recursos',
+        label: t('admin.media'),
         href: tenantUrl('/admin/recursos'),
         icon: Images,
         exact: false,
     },
     {
-        label: 'Comentarios',
+        label: t('admin.comments'),
         href: tenantUrl('/admin/comentarios'),
         icon: MessageSquare,
         exact: false,
@@ -108,13 +111,13 @@ const contentNavItems = computed(() => [
 
 const adminNavItems = computed(() => [
     {
-        label: 'Ajustes',
+        label: t('admin.settings'),
         href: tenantUrl('/admin/ajustes'),
         icon: Settings,
         exact: false,
     },
     {
-        label: 'Miembros',
+        label: t('admin.members'),
         href: tenantUrl('/admin/miembros'),
         icon: Users,
         exact: false,
@@ -175,11 +178,12 @@ function isActive(href: string, exact: boolean): boolean {
                     :href="tenantUrl('/')"
                     class="inline-flex items-center gap-1 rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-[var(--cc-ink)] transition-colors hover:bg-[var(--cc-surface-muted)] sm:px-3 sm:text-sm"
                 >
-                    <span class="hidden sm:inline">Ver sitio público</span>
+                    <span class="hidden sm:inline">{{ t('nav.publicSite') }}</span>
                     <span class="sm:hidden">Sitio</span>
                     <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
 
+                <LocaleSwitcher />
                 <ThemeToggle />
 
                 <div

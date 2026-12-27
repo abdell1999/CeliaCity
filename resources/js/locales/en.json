@@ -1,0 +1,62 @@
+{
+    "nav": {
+        "skipToMain": "Skip to main content",
+        "home": "Home",
+        "guide": "Guide",
+        "contact": "Contact",
+        "panel": "Dashboard",
+        "profile": "Profile",
+        "login": "Sign in",
+        "register": "Register",
+        "logout": "Sign out",
+        "openMenu": "Open navigation menu",
+        "closeMenu": "Close navigation menu",
+        "publicSite": "View public site",
+        "allTowns": "All municipalities",
+        "language": "Language",
+        "systemLanguage": "Automatic"
+    },
+    "theme": {
+        "toLight": "Switch to light mode",
+        "toDark": "Switch to dark mode",
+        "systemSuffix": " (currently system default)"
+    },
+    "status": {
+        "draft": "Draft",
+        "published": "Published",
+        "archived": "Archived"
+    },
+    "admin": {
+        "badge": "Admin",
+        "overview": "Overview",
+        "places": "Places",
+        "categories": "Categories",
+        "media": "Media",
+        "comments": "Comments",
+        "settings": "Settings",
+        "members": "Members",
+        "sidebarLabel": "Administration menu"
+    },
+    "platform": {
+        "footer": "CeliaCity · Open-source municipal CMS · Laravel 12 + Vue 3",
+        "eyebrow": "Open-source municipal CMS · v2",
+        "heroTitle": "Open, fast, friction-free municipal guides",
+        "heroSubtitle": "Multi-tenant platform built with DDD architecture, hardened security, WCAG 2.2 AA accessibility and 3 bespoke themes on Laravel 12, Inertia 2, Vue 3 and Tailwind CSS v4.",
+        "exploreCta": "Explore municipalities",
+        "municipalitiesTitle": "Active municipalities",
+        "exploreGuide": "Explore guide",
+        "pillars": {
+            "dddTitle": "DDD Architecture + Multi-tenant",
+            "dddBody": "Modular monolith with isolated contexts and resolution by subdomain, path prefix or single instance.",
+            "securityTitle": "Hardened security without XSS/IDOR",
+            "securityBody": "Real MIME validation with queued WebP/EXIF stripping, server HTML sanitization, strict CSP and tenant RBAC.",
+            "a11yTitle": "WCAG 2.2 AA accessibility + 3 themes",
+            "a11yBody": "Semantic tokens with light/dark/system mode, native dialogs, zero jQuery and zero external CDNs."
+        },
+        "demoSummary": "Demo accounts for local environment",
+        "demoNote": "Check DemoUsersSeeder and the DEMO_USER_PASSWORD variable in .env to explore each municipality dashboard:"
+    },
+    "editor": {
+        "defaultAriaLabel": "Detailed description"
+    }
+}
