@@ -15,7 +15,7 @@ Usar **Inertia.js 2 + Vue 3 + TypeScript + Tailwind CSS v4** dentro del mismo re
 
 - Sesiones y CSRF nativos de Laravel (sin gestión extra de CORS, refresh tokens ni doble dominio).
 - Contratos de props tipados en `resources/js/types/index.ts` alineados con `CatalogPresenter` y `HandleInertiaRequests`.
-- Cero dependencias de jQuery, Bootstrap o CDNs externos: Leaflet (con sus PNG de marcadores) y TipTap se empaquetan en *chunks* bajo demanda desde Vite.
+- Cero dependencias de jQuery, Bootstrap o CDNs externos: Leaflet (con sus PNG de marcadores) y @awesomeeditor/ui-vue (Awesome Editor) se empaquetan en *chunks* bajo demanda desde Vite.
 - Tres temas propios (`editorial`, `patrimonio`, `atlas`) implementados con variables semánticas `--cc-*`, `color-scheme` y `light-dark()` — sin duplicar vistas Blade ni mantener 5 plantillas de terceros incompatibles.
 - Arranque de tema sin FOUC mediante `public/theme-init.js` (archivo mismo origen compatible con CSP estricta `script-src 'self'`).
 
@@ -26,5 +26,5 @@ Usar **Inertia.js 2 + Vue 3 + TypeScript + Tailwind CSS v4** dentro del mismo re
 
 ## Consecuencias
 
-- **Positivas:** un solo repositorio, un solo despliegue, bundles pequeños (`53.22 kB` CSS / `10.64 kB` gzip), carga bajo demanda de Leaflet y TipTap, y tipos verificados con `vue-tsc --noEmit`.
+- **Positivas:** un solo repositorio, un solo despliegue, bundles pequeños (`53.22 kB` CSS / `10.64 kB` gzip), carga bajo demanda de Leaflet y @awesomeeditor/ui-vue (Awesome Editor), y tipos verificados con `vue-tsc --noEmit`.
 - **Costes:** si más adelante se construye una app móvil nativa, habrá que añadir controladores API y autenticación por tokens sobre los casos de uso existentes.

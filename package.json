@@ -8,10 +8,10 @@
         "test": "vitest run"
     },
     "dependencies": {
+        "@awesomeeditor/import-export": "^1.0.35",
+        "@awesomeeditor/schema": "^1.0.35",
+        "@awesomeeditor/ui-vue": "^1.0.35",
         "@inertiajs/vue3": "^2.0",
-        "@tiptap/extension-link": "^2.27.3",
-        "@tiptap/starter-kit": "^2.27.3",
-        "@tiptap/vue-3": "^2.27.3",
         "leaflet": "^1.9",
         "lucide-vue-next": "^0.511.0",
         "vue": "^3.5"
