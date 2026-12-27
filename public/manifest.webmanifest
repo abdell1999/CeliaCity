@@ -1,0 +1,19 @@
+{
+    "name": "CeliaCity",
+    "short_name": "CeliaCity",
+    "description": "Guías municipales abiertas, mapas, rutas guiadas y patrimonio local.",
+    "lang": "es",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#f8fafc",
+    "theme_color": "#0f172a",
+    "icons": [
+        {
+            "src": "/icons/celiacity-icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}

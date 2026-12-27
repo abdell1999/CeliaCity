@@ -44,7 +44,7 @@ Hoja de ruta priorizada tras el lanzamiento de **CeliaCity v2.0** (monolito modu
 - [x] **API pública REST de solo lectura + OpenAPI 3.1:** `/api/v1/openapi.json`, `/api/v1/tenants`, `/api/v1/tenants/{tenant}/categories`, `/api/v1/tenants/{tenant}/places` y `/api/v1/tenants/{tenant}/places/{slug}` reutilizando los casos de uso de `src/*/Application` con `?locale=es|en|ar`, filtros, paginación y *rate limit* (`60 req/min`).
 - [x] **Panel SuperAdmin de municipios (`/superadmin/municipios`):** alta, suspensión/reactivación, tema visual y dominios personalizados sin CLI (protegido por `EnsureSuperAdmin`).
 - [x] **Audit log editorial en `/admin/actividad`:** tabla `audit_logs` en PostgreSQL y servicio `AuditLogger` registrando cambios en lugares, categorías, rutas y ajustes (solo `tenant_admin` / superadmin, sin PII).
-- **Modo offline (PWA):** caché ligero del shell y de la guía para visitantes en zonas rurales con poca cobertura.
+- [x] **Modo offline (PWA) ligero:** `manifest.webmanifest`, icono SVG propio, `offline.html`, `sw.js` (caché solo de assets estáticos del mismo origen, excluyendo `/admin`, `/superadmin`, `/api/` y mapas externos) y registro `pwa-register.js` compatible con CSP `script-src 'self'`.
 
 ---
 

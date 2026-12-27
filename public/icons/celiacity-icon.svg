@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="CeliaCity">
+  <rect width="512" height="512" rx="96" fill="#0f172a"/>
+  <path d="M256 92c-72.9 0-132 59.1-132 132 0 99 132 196 132 196s132-97 132-196c0-72.9-59.1-132-132-132Z" fill="#0ea5e9"/>
+  <circle cx="256" cy="224" r="52" fill="#f8fafc"/>
+</svg>

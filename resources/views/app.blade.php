@@ -4,7 +4,11 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="color-scheme" content="light dark">
+        <meta name="theme-color" content="#0f172a">
+        <link rel="manifest" href="/manifest.webmanifest">
+        <link rel="icon" type="image/svg+xml" href="/icons/celiacity-icon.svg">
         <script src="/theme-init.js"></script>
+        <script src="/pwa-register.js" defer></script>
 
         <title inertia>{{ config('app.name', 'CeliaCity') }}</title>
 
