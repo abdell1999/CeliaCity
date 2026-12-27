@@ -587,6 +587,12 @@ function confirmDeleteComment(): void {
                                 >
                                     Registrarse
                                 </Link>
+                                <a
+                                    :href="tenantUrl(`/lugares/${place.slug}/qr?download=1`)"
+                                    class="inline-flex w-full items-center justify-center gap-2 rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface-muted)] px-3 py-2 text-xs font-medium text-[var(--cc-ink)] transition-colors hover:border-[var(--cc-accent)]"
+                                >
+                                    Descargar QR (SVG)
+                                </a>
                             </div>
                         </AppCard>
 

@@ -62,10 +62,51 @@ final class PlaceShowController extends Controller
             $this->listApprovedComments->execute($tenant->id, $place->id),
         );
 
+        $canonicalUrl = route('tenant.places.show', ['slug' => $place->slug->value()]);
+        $coverUrl = $mediaAssets[0]['url'] ?? null;
+
+        $jsonLd = [
+            '@context' => 'https://schema.org',
+            '@type' => 'TouristAttraction',
+            'name' => $place->name,
+            'description' => $place->summary,
+            'url' => $canonicalUrl,
+            'geo' => [
+                '@type' => 'GeoCoordinates',
+                'latitude' => $place->coordinates->latitude(),
+                'longitude' => $place->coordinates->longitude(),
+            ],
+            'containedInPlace' => [
+                '@type' => 'City',
+                'name' => $tenant->name,
+            ],
+        ];
+
+        if ($coverUrl !== null) {
+            $jsonLd['image'] = url($coverUrl);
+        }
+        if ($place->address !== null) {
+            $jsonLd['address'] = $place->address;
+        }
+        if ($place->phone !== null) {
+            $jsonLd['telephone'] = $place->phone;
+        }
+
+        $seo = [
+            'title' => "{$place->name} · {$tenant->name}",
+            'description' => $place->summary,
+            'url' => $canonicalUrl,
+            'image' => $coverUrl !== null ? url($coverUrl) : null,
+            'jsonLd' => json_encode(
+                $jsonLd,
+                JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_THROW_ON_ERROR,
+            ),
+        ];
+
         return Inertia::render('Tenant/PlaceShow', [
             'place' => $this->presenter->placeDetail($place, $mediaAssets, $categories),
             'comments' => $comments,
-        ]);
+        ])->withViewData(['seo' => $seo]);
     }
 
     private function parseSlug(Request $request, string $name): Slug

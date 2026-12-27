@@ -8,6 +8,19 @@
 
         <title inertia>{{ config('app.name', 'CeliaCity') }}</title>
 
+        @isset($seo)
+            <meta name="description" content="{{ $seo['description'] }}">
+            <meta property="og:type" content="article">
+            <meta property="og:title" content="{{ $seo['title'] }}">
+            <meta property="og:description" content="{{ $seo['description'] }}">
+            <meta property="og:url" content="{{ $seo['url'] }}">
+            @if(!empty($seo['image']))
+                <meta property="og:image" content="{{ $seo['image'] }}">
+            @endif
+            <meta name="twitter:card" content="{{ !empty($seo['image']) ? 'summary_large_image' : 'summary' }}">
+            <script type="application/ld+json">{!! $seo['jsonLd'] !!}</script>
+        @endisset
+
         @vite(['resources/js/app.ts'])
         @inertiaHead
     </head>

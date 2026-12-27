@@ -11,12 +11,15 @@ use App\Http\Controllers\Admin\AdminPlaceController;
 use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\PlatformHomeController;
+use App\Http\Controllers\PlatformSitemapController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Tenant\CategoryShowController;
 use App\Http\Controllers\Tenant\CommentController;
 use App\Http\Controllers\Tenant\ContactController;
 use App\Http\Controllers\Tenant\GuideController;
+use App\Http\Controllers\Tenant\PlaceQrController;
 use App\Http\Controllers\Tenant\PlaceShowController;
+use App\Http\Controllers\Tenant\SitemapController;
 use App\Http\Controllers\Tenant\TenantHomeController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,6 +27,8 @@ $registerTenantRoutes = static function (): void {
     Route::get('/', TenantHomeController::class)->name('tenant.home');
     Route::get('/guia', GuideController::class)->name('tenant.guide');
     Route::get('/lugares/{slug}', PlaceShowController::class)->name('tenant.places.show');
+    Route::get('/lugares/{slug}/qr', PlaceQrController::class)->name('tenant.places.qr');
+    Route::get('/sitemap.xml', SitemapController::class)->name('tenant.sitemap');
     Route::get('/categorias/{slug}', CategoryShowController::class)->name('tenant.categories.show');
     Route::get('/contacto', [ContactController::class, 'show'])->name('tenant.contact.show');
     Route::post('/contacto', [ContactController::class, 'send'])
@@ -91,6 +96,8 @@ if ($tenancyMode === 'subdomain') {
         ->group($registerTenantRoutes);
 
     Route::get('/', PlatformHomeController::class)->name('platform.home');
+    Route::get('/sitemap.xml', [PlatformSitemapController::class, 'sitemap'])->name('platform.sitemap');
+    Route::get('/robots.txt', [PlatformSitemapController::class, 'robots'])->name('platform.robots');
 } elseif ($tenancyMode === 'single') {
     Route::middleware('tenant:required')->group($registerTenantRoutes);
 } else {
@@ -98,6 +105,8 @@ if ($tenancyMode === 'subdomain') {
     $pathPrefixString = is_string($pathPrefix) ? trim($pathPrefix, '/') : 't';
 
     Route::get('/', PlatformHomeController::class)->name('platform.home');
+    Route::get('/sitemap.xml', [PlatformSitemapController::class, 'sitemap'])->name('platform.sitemap');
+    Route::get('/robots.txt', [PlatformSitemapController::class, 'robots'])->name('platform.robots');
 
     Route::prefix($pathPrefixString.'/{tenant}')
         ->middleware('tenant:required')
