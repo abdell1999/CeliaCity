@@ -224,3 +224,28 @@ it('enforces UNIQUE (tenant_id, slug) on categories and places while allowing sa
     expect(DB::table('categories')->where('slug', 'patrimonio')->count())->toBe(2)
         ->and(DB::table('places')->where('slug', 'plaza-mayor')->count())->toBe(2);
 });
+
+it('enforces FK constraint on sessions.user_id and cascades user deletion', function (): void {
+    expect(fn () => DB::transaction(fn () => DB::table('sessions')->insert([
+        'id' => Str::random(40),
+        'user_id' => Str::uuid7()->toString(),
+        'payload' => 'payload',
+        'last_activity' => time(),
+    ])))->toThrow(QueryException::class);
+
+    $user = User::factory()->create();
+    $sessionId = Str::random(40);
+
+    DB::table('sessions')->insert([
+        'id' => $sessionId,
+        'user_id' => $user->id,
+        'payload' => 'payload',
+        'last_activity' => time(),
+    ]);
+
+    expect(DB::table('sessions')->where('id', $sessionId)->exists())->toBeTrue();
+
+    $user->delete();
+
+    expect(DB::table('sessions')->where('id', $sessionId)->exists())->toBeFalse();
+});
