@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
+import CookieConsent from '@/Components/UI/CookieConsent.vue';
 import FlashBanner from '@/Components/UI/FlashBanner.vue';
+import { useCookieConsent } from '@/composables/useCookieConsent';
 import LocaleSwitcher from '@/Components/UI/LocaleSwitcher.vue';
 import ThemeToggle from '@/Components/UI/ThemeToggle.vue';
 import { applyDocumentTheme } from '@/composables/useTheme';
@@ -11,6 +13,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 
 const page = usePage<SharedPageProps>();
 const { t } = useI18n();
+const { openSettings } = useCookieConsent();
 const user = computed(() => page.props.auth.user);
 const mobileMenuOpen = ref(false);
 
@@ -183,10 +186,29 @@ function isActive(href: string): boolean {
         </main>
 
         <footer class="border-t border-[var(--cc-border)] bg-[var(--cc-surface)]">
-            <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-[var(--cc-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-[var(--cc-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <p class="font-mono">CeliaCity · CMS municipal open-source · Laravel 12 + Vue 3</p>
-                <p>Accesibilidad WCAG 2.2 AA · Arquitectura DDD multi-tenant</p>
+                <nav :aria-label="t('legal.navLabel')" class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <Link href="/legal/aviso-legal" class="transition-colors hover:text-[var(--cc-ink)] hover:underline underline-offset-4">
+                        {{ t('legal.noticeTitle') }}
+                    </Link>
+                    <Link href="/legal/privacidad" class="transition-colors hover:text-[var(--cc-ink)] hover:underline underline-offset-4">
+                        {{ t('legal.privacyTitle') }}
+                    </Link>
+                    <Link href="/legal/cookies" class="transition-colors hover:text-[var(--cc-ink)] hover:underline underline-offset-4">
+                        {{ t('legal.cookiesTitle') }}
+                    </Link>
+                    <button
+                        type="button"
+                        class="cursor-pointer transition-colors hover:text-[var(--cc-ink)] hover:underline underline-offset-4"
+                        @click="openSettings"
+                    >
+                        {{ t('legal.manageCookies') }}
+                    </button>
+                </nav>
             </div>
         </footer>
+
+        <CookieConsent />
     </div>
 </template>

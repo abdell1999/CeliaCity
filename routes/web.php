@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\AdminMemberController;
 use App\Http\Controllers\Admin\AdminPlaceController;
 use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\PlatformHomeController;
 use App\Http\Controllers\PlatformSitemapController;
 use App\Http\Controllers\ProfileController;
@@ -127,4 +128,10 @@ Route::middleware('auth')->group(function (): void {
     Route::patch('/perfil', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/perfil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
     Route::delete('/perfil', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::prefix('legal')->group(static function (): void {
+    Route::get('/aviso-legal', [LegalController::class, 'notice'])->name('legal.notice');
+    Route::get('/privacidad', [LegalController::class, 'privacy'])->name('legal.privacy');
+    Route::get('/cookies', [LegalController::class, 'cookies'])->name('legal.cookies');
 });

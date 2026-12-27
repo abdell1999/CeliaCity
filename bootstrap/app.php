@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\LegalController;
 use App\Http\Middleware\EnsureTenantRole;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SecurityHeadersMiddleware;
@@ -35,6 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->encryptCookies(except: [
             SetLocaleMiddleware::COOKIE_NAME,
+            LegalController::CONSENT_COOKIE_NAME,
         ]);
 
         $middleware->web(append: [

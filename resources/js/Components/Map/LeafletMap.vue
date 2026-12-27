@@ -1,11 +1,15 @@
 <script setup lang="ts">
+import AppButton from '@/Components/UI/AppButton.vue';
+import { useCookieConsent } from '@/composables/useCookieConsent';
 import type { SharedPageProps } from '@/types';
 import { usePage } from '@inertiajs/vue3';
 import L from 'leaflet';
 import markerIcon2xUrl from 'leaflet/dist/images/marker-icon-2x.png';
 import markerIconUrl from 'leaflet/dist/images/marker-icon.png';
 import markerShadowUrl from 'leaflet/dist/images/marker-shadow.png';
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { MapPin } from 'lucide-vue-next';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 
 export interface MapMarker {
     id: string;
@@ -43,7 +47,10 @@ const emit = defineEmits<{
 }>();
 
 const page = usePage<SharedPageProps>();
+const { t } = useI18n();
+const { allowsExternalMaps, setExternalMaps, openSettings } = useCookieConsent();
 const containerRef = ref<HTMLElement | null>(null);
+const canRenderMap = computed(() => props.picker || allowsExternalMaps.value);
 
 const tileUrl = computed(() => {
     const configured = page.props.mapConfig?.tileUrl;
@@ -248,8 +255,8 @@ const markersSignature = computed(() =>
     props.markers.map((m) => `${m.id}:${m.lat}:${m.lng}:${m.title}:${m.subtitle ?? ''}`).join('|'),
 );
 
-onMounted(() => {
-    if (typeof window === 'undefined' || !containerRef.value) {
+function mountMap(): void {
+    if (typeof window === 'undefined' || !containerRef.value || map) {
         return;
     }
 
@@ -279,6 +286,37 @@ onMounted(() => {
     window.requestAnimationFrame(() => {
         map?.invalidateSize({ animate: false });
     });
+}
+
+function destroyMap(): void {
+    resizeObserver?.disconnect();
+    resizeObserver = null;
+
+    if (map) {
+        map.off('click', handleMapClick);
+        map.remove();
+        map = null;
+    }
+
+    tileLayer = null;
+    markersLayer = null;
+    pickerMarker = null;
+    markerIndex.clear();
+}
+
+onMounted(() => {
+    if (canRenderMap.value) {
+        mountMap();
+    }
+});
+
+watch(canRenderMap, async (allowed) => {
+    if (allowed) {
+        await nextTick();
+        mountMap();
+    } else {
+        destroyMap();
+    }
 });
 
 watch(markersSignature, () => {
@@ -349,19 +387,7 @@ watch(
 );
 
 onBeforeUnmount(() => {
-    resizeObserver?.disconnect();
-    resizeObserver = null;
-
-    if (map) {
-        map.off('click', handleMapClick);
-        map.remove();
-        map = null;
-    }
-
-    tileLayer = null;
-    markersLayer = null;
-    pickerMarker = null;
-    markerIndex.clear();
+    destroyMap();
 });
 </script>
 
@@ -372,7 +398,31 @@ onBeforeUnmount(() => {
         role="region"
         :aria-label="props.ariaLabel"
     >
-        <div ref="containerRef" class="h-full w-full" />
+        <div v-if="canRenderMap" ref="containerRef" class="h-full w-full" />
+        <div
+            v-else
+            class="flex h-full w-full flex-col items-center justify-center gap-3 border border-[var(--cc-border)] bg-[var(--cc-surface-muted)] px-6 py-8 text-center"
+        >
+            <div class="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--cc-border)] bg-[var(--cc-surface)] text-[var(--cc-accent)]">
+                <MapPin class="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div class="max-w-md space-y-1">
+                <p class="font-display text-base font-semibold text-[var(--cc-ink)]">
+                    {{ t('legal.mapBlockedTitle') }}
+                </p>
+                <p class="text-sm text-[var(--cc-muted)]">
+                    {{ t('legal.mapBlockedBody') }}
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <AppButton variant="primary" size="sm" @click="setExternalMaps(true)">
+                    {{ t('legal.loadMap') }}
+                </AppButton>
+                <AppButton variant="secondary" size="sm" @click="openSettings">
+                    {{ t('legal.manageCookies') }}
+                </AppButton>
+            </div>
+        </div>
     </div>
 </template>
 

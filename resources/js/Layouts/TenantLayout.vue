@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
+import CookieConsent from '@/Components/UI/CookieConsent.vue';
 import FlashBanner from '@/Components/UI/FlashBanner.vue';
+import { useCookieConsent } from '@/composables/useCookieConsent';
 import LocaleSwitcher from '@/Components/UI/LocaleSwitcher.vue';
 import ThemeToggle from '@/Components/UI/ThemeToggle.vue';
 import { useTenantUrl } from '@/composables/useTenantUrl';
@@ -12,6 +14,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 const page = usePage<SharedPageProps>();
 const { t } = useI18n();
+const { openSettings } = useCookieConsent();
 const { tenantUrl } = useTenantUrl();
 
 const tenant = computed(() => page.props.tenant);
@@ -304,11 +307,31 @@ function isSimpleActive(href: string): boolean {
                         <ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Volver a la plataforma CeliaCity</span>
                     </Link>
+                    <nav :aria-label="t('legal.navLabel')" class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--cc-muted)]">
+                        <Link href="/legal/aviso-legal" class="transition-colors hover:text-[var(--cc-ink)] hover:underline underline-offset-4">
+                            {{ t('legal.noticeTitle') }}
+                        </Link>
+                        <Link href="/legal/privacidad" class="transition-colors hover:text-[var(--cc-ink)] hover:underline underline-offset-4">
+                            {{ t('legal.privacyTitle') }}
+                        </Link>
+                        <Link href="/legal/cookies" class="transition-colors hover:text-[var(--cc-ink)] hover:underline underline-offset-4">
+                            {{ t('legal.cookiesTitle') }}
+                        </Link>
+                        <button
+                            type="button"
+                            class="cursor-pointer transition-colors hover:text-[var(--cc-ink)] hover:underline underline-offset-4"
+                            @click="openSettings"
+                        >
+                            {{ t('legal.manageCookies') }}
+                        </button>
+                    </nav>
                     <p class="font-mono text-xs text-[var(--cc-muted)]">
                         Guía municipal abierta · CeliaCity
                     </p>
                 </div>
             </div>
         </footer>
+
+        <CookieConsent />
     </div>
 </template>

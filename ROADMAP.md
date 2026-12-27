@@ -22,6 +22,7 @@ Hoja de ruta priorizada tras el lanzamiento de **CeliaCity v2.0** (monolito modu
 - [x] SEO técnico por municipio: `sitemap.xml` dinámico, `robots.txt` y metadatos estructurados `JSON-LD` (`TouristAttraction`) + Open Graph en fichas de lugar.
 - [x] Códigos QR imprimibles (SVG) por lugar desde el panel `/admin` y la ficha pública, compatibles con `path`, `subdomain` y `single`.
 - [x] Base completa `ES/EN/AR` (con soporte RTL en SSR y cliente vía `locale-flow`) en layouts, `Platform/*`, `Tenant/*`, `Auth/*`, `Profile/*` y `Admin/*`, verificada con `locale-flow/check`.
+- [x] Cumplimiento legal básico RGPD / LSSI-CE: páginas `/legal/aviso-legal`, `/legal/privacidad`, `/legal/cookies`, banner y modal de consentimiento sin patrones oscuros (`cc_consent`) y bloqueo de mapas externos de OpenStreetMap hasta autorización explícita.
 - [ ] Actualizar `theme-flow`, `locale-flow` y `@awesomeeditor/ui-vue` cuando se incorporen las mejoras recogidas en la integración real (`colorSchemeMeta`, `revertToSystem`, `clearValue` en cookies/localStorage, `parseHtml` re-exportado).
 
 ### 2. Contenido multidioma real en PostgreSQL (Paso 2 de i18n)
