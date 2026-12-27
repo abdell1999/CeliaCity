@@ -11,6 +11,7 @@ import {
     ArrowUpRight,
     FolderTree,
     Images,
+    History,
     LayoutDashboard,
     Route,
     LogOut,
@@ -127,6 +128,12 @@ const adminNavItems = computed(() => [
         label: t('admin.members'),
         href: tenantUrl('/admin/miembros'),
         icon: Users,
+        exact: false,
+    },
+    {
+        label: t('admin.audit'),
+        href: tenantUrl('/admin/actividad'),
+        icon: History,
         exact: false,
     },
 ]);

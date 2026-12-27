@@ -6,6 +6,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Presenters\CatalogPresenter;
+use App\Models\User;
+use App\Support\AuditLogger;
 use CeliaCity\Catalog\Application\ListPlaces;
 use CeliaCity\Catalog\Domain\Place;
 use CeliaCity\Shared\Domain\ValueObject\EmailAddress;
@@ -28,6 +30,7 @@ final class AdminSettingsController extends Controller
         private readonly TenantRepository $tenants,
         private readonly ListPlaces $listPlaces,
         private readonly CatalogPresenter $presenter,
+        private readonly AuditLogger $audit,
     ) {}
 
     public function edit(): Response
@@ -124,6 +127,20 @@ final class AdminSettingsController extends Controller
 
         $this->tenants->save($updated);
         $this->tenantContext->set($updated);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'settings.updated',
+            'settings',
+            $tenant->id->value(),
+            $updated->name,
+            [
+                'theme' => $updated->theme->value,
+                'defaultLocale' => $updated->settings->defaultLocale,
+                'enabledLocales' => $updated->settings->enabledLocales,
+            ],
+        );
 
         return redirect()
             ->back()

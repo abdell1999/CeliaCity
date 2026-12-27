@@ -6,6 +6,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Presenters\CatalogPresenter;
+use App\Models\User;
+use App\Support\AuditLogger;
 use CeliaCity\Catalog\Application\ListPlaces;
 use CeliaCity\Catalog\Domain\Itinerary;
 use CeliaCity\Catalog\Domain\ItineraryDifficulty;
@@ -32,6 +34,7 @@ final class AdminItineraryController extends Controller
         private readonly ItineraryRepository $itineraries,
         private readonly ListPlaces $listPlaces,
         private readonly CatalogPresenter $presenter,
+        private readonly AuditLogger $audit,
     ) {}
 
     public function index(): Response
@@ -76,6 +79,15 @@ final class AdminItineraryController extends Controller
         );
 
         $this->itineraries->save($itinerary);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'itinerary.created',
+            'itinerary',
+            $itinerary->id->value(),
+            $itinerary->name,
+        );
 
         return redirect()
             ->back()
@@ -93,6 +105,15 @@ final class AdminItineraryController extends Controller
 
         $itinerary = $this->buildItinerary($id, $tenant->id, $request);
         $this->itineraries->save($itinerary);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'itinerary.updated',
+            'itinerary',
+            $itinerary->id->value(),
+            $itinerary->name,
+        );
 
         return redirect()
             ->back()
@@ -104,7 +125,17 @@ final class AdminItineraryController extends Controller
         $tenant = $this->tenantContext->require();
         $id = $this->parseItineraryId($request, 'itineraryId');
 
+        $existing = $this->itineraries->findById($tenant->id, $id);
         $this->itineraries->delete($tenant->id, $id);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'itinerary.deleted',
+            'itinerary',
+            $id->value(),
+            $existing->name ?? $id->value(),
+        );
 
         return redirect()
             ->back()

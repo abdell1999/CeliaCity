@@ -37,7 +37,8 @@
         "settings": "Ajustes",
         "members": "Miembros",
         "sidebarLabel": "Menú de administración",
-        "routes": "Rutas"
+        "routes": "Rutas",
+        "audit": "Actividad"
     },
     "platform": {
         "footer": "CeliaCity · CMS municipal open-source · Laravel 12 + Vue 3",
@@ -267,5 +268,17 @@
             "moderate": "Media",
             "hard": "Exigente"
         }
+    },
+    "audit": {
+        "title": "Registro de actividad editorial",
+        "subtitle": "Trazabilidad de cambios en lugares, categorías, rutas y ajustes del municipio (sin datos personales sensibles).",
+        "filterAll": "Todo",
+        "empty": "Todavía no hay cambios registrados.",
+        "colDate": "Fecha",
+        "colActor": "Autor",
+        "colAction": "Acción",
+        "colSubject": "Elemento",
+        "colDetails": "Detalles",
+        "system": "Sistema"
     }
 }

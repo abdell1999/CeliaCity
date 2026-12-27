@@ -6,6 +6,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Presenters\CatalogPresenter;
+use App\Models\User;
+use App\Support\AuditLogger;
 use CeliaCity\Catalog\Application\ChangePlaceStatus;
 use CeliaCity\Catalog\Application\CreatePlace;
 use CeliaCity\Catalog\Application\DeletePlace;
@@ -44,6 +46,7 @@ final class AdminPlaceController extends Controller
         private readonly ChangePlaceStatus $changePlaceStatus,
         private readonly DeletePlace $deletePlace,
         private readonly CatalogPresenter $presenter,
+        private readonly AuditLogger $audit,
     ) {}
 
     public function index(): Response
@@ -91,7 +94,17 @@ final class AdminPlaceController extends Controller
         $tenant = $this->tenantContext->require();
         $input = $this->validatePlaceInput($request);
 
-        $this->createPlace->execute($tenant->id, $input);
+        $created = $this->createPlace->execute($tenant->id, $input);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'place.created',
+            'place',
+            $created->id->value(),
+            $created->name,
+            ['locales' => array_keys($input->translations)],
+        );
 
         return redirect()
             ->route('admin.places.index')
@@ -149,7 +162,17 @@ final class AdminPlaceController extends Controller
         $placeId = $this->parsePlaceId($request, 'placeId');
         $input = $this->validatePlaceInput($request);
 
-        $this->updatePlace->execute($tenant->id, $placeId, $input);
+        $updated = $this->updatePlace->execute($tenant->id, $placeId, $input);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'place.updated',
+            'place',
+            $updated->id->value(),
+            $updated->name,
+            ['locales' => array_keys($input->translations)],
+        );
 
         return redirect()
             ->back()
@@ -168,7 +191,17 @@ final class AdminPlaceController extends Controller
         $statusValue = is_string($validated['status'] ?? null) ? $validated['status'] : '';
         $status = PlaceStatus::from($statusValue);
 
-        $this->changePlaceStatus->execute($tenant->id, $placeId, $status);
+        $changed = $this->changePlaceStatus->execute($tenant->id, $placeId, $status);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'place.status_changed',
+            'place',
+            $changed->id->value(),
+            $changed->name,
+            ['status' => $changed->status->value],
+        );
 
         return redirect()
             ->back()
@@ -180,7 +213,17 @@ final class AdminPlaceController extends Controller
         $tenant = $this->tenantContext->require();
         $placeId = $this->parsePlaceId($request, 'placeId');
 
+        $existing = $this->places->findById($tenant->id, $placeId);
         $this->deletePlace->execute($tenant->id, $placeId);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'place.deleted',
+            'place',
+            $placeId->value(),
+            $existing->name ?? $placeId->value(),
+        );
 
         return redirect()
             ->route('admin.places.index')

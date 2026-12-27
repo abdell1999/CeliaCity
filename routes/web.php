@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\AdminAuditLogController;
 use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminCommentController;
 use App\Http\Controllers\Admin\AdminDashboardController;
@@ -94,6 +95,8 @@ $registerTenantRoutes = static function (): void {
             Route::get('/miembros', [AdminMemberController::class, 'index'])->name('admin.members.index');
             Route::post('/miembros', [AdminMemberController::class, 'store'])->name('admin.members.store');
             Route::delete('/miembros/{userId}', [AdminMemberController::class, 'destroy'])->name('admin.members.destroy');
+
+            Route::get('/actividad', [AdminAuditLogController::class, 'index'])->name('admin.audit.index');
         });
     });
 };

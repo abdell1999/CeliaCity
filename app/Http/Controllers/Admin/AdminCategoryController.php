@@ -6,6 +6,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Presenters\CatalogPresenter;
+use App\Models\User;
+use App\Support\AuditLogger;
 use CeliaCity\Catalog\Application\CategoryInput;
 use CeliaCity\Catalog\Application\CreateCategory;
 use CeliaCity\Catalog\Application\DeleteCategory;
@@ -30,6 +32,7 @@ final class AdminCategoryController extends Controller
         private readonly UpdateCategory $updateCategory,
         private readonly DeleteCategory $deleteCategory,
         private readonly CatalogPresenter $presenter,
+        private readonly AuditLogger $audit,
     ) {}
 
     public function index(): Response
@@ -54,7 +57,16 @@ final class AdminCategoryController extends Controller
         $tenant = $this->tenantContext->require();
         $input = $this->validateCategoryInput($request);
 
-        $this->createCategory->execute($tenant->id, $input);
+        $created = $this->createCategory->execute($tenant->id, $input);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'category.created',
+            'category',
+            $created->id->value(),
+            $created->name,
+        );
 
         return redirect()
             ->back()
@@ -67,7 +79,16 @@ final class AdminCategoryController extends Controller
         $categoryId = $this->parseCategoryId($request, 'categoryId');
         $input = $this->validateCategoryInput($request);
 
-        $this->updateCategory->execute($tenant->id, $categoryId, $input);
+        $updated = $this->updateCategory->execute($tenant->id, $categoryId, $input);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'category.updated',
+            'category',
+            $updated->id->value(),
+            $updated->name,
+        );
 
         return redirect()
             ->back()
@@ -80,6 +101,15 @@ final class AdminCategoryController extends Controller
         $categoryId = $this->parseCategoryId($request, 'categoryId');
 
         $this->deleteCategory->execute($tenant->id, $categoryId);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'category.deleted',
+            'category',
+            $categoryId->value(),
+            $categoryId->value(),
+        );
 
         return redirect()
             ->back()
