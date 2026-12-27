@@ -1,0 +1,165 @@
+<?php
+
+declare(strict_types=1);
+
+namespace CeliaCity\Catalog\Domain;
+
+use CeliaCity\Catalog\Domain\Exception\InvalidPlaceTransitionException;
+use CeliaCity\Shared\Domain\Exception\InvalidValueObjectException;
+use CeliaCity\Shared\Domain\ValueObject\Coordinates;
+use CeliaCity\Shared\Domain\ValueObject\Slug;
+use CeliaCity\Shared\Domain\ValueObject\TenantId;
+
+final readonly class Place
+{
+    public string $name;
+
+    public string $summary;
+
+    public ?string $phone;
+
+    public ?string $address;
+
+    public ?string $website;
+
+    /** @var list<CategoryId> */
+    public array $categoryIds;
+
+    /**
+     * @param  list<CategoryId>  $categoryIds
+     */
+    public function __construct(
+        public PlaceId $id,
+        public TenantId $tenantId,
+        public Slug $slug,
+        string $name,
+        string $summary,
+        public string $descriptionHtml,
+        public Coordinates $coordinates,
+        ?string $phone = null,
+        ?string $address = null,
+        ?string $website = null,
+        public bool $isFeatured = false,
+        public PlaceStatus $status = PlaceStatus::Draft,
+        public int $sortOrder = 0,
+        array $categoryIds = [],
+    ) {
+        $trimmedName = trim($name);
+
+        if ($trimmedName === '') {
+            throw InvalidValueObjectException::because('Place name cannot be empty.');
+        }
+
+        if (mb_strlen($trimmedName) > 180) {
+            throw InvalidValueObjectException::because('Place name cannot exceed 180 characters.');
+        }
+
+        $trimmedSummary = trim($summary);
+
+        if ($trimmedSummary === '') {
+            throw InvalidValueObjectException::because('Place summary cannot be empty.');
+        }
+
+        if (mb_strlen($trimmedSummary) > 320) {
+            throw InvalidValueObjectException::because('Place summary cannot exceed 320 characters.');
+        }
+
+        $normalizedPhone = $this->normalizeOptionalString($phone, 32, 'Place phone');
+        $normalizedAddress = $this->normalizeOptionalString($address, 255, 'Place address');
+        $normalizedWebsite = $this->normalizeWebsite($website);
+
+        $uniqueCategoryIds = [];
+        $seen = [];
+
+        foreach ($categoryIds as $categoryId) {
+            $key = $categoryId->value();
+
+            if (! isset($seen[$key])) {
+                $seen[$key] = true;
+                $uniqueCategoryIds[] = $categoryId;
+            }
+        }
+
+        $this->name = $trimmedName;
+        $this->summary = $trimmedSummary;
+        $this->phone = $normalizedPhone;
+        $this->address = $normalizedAddress;
+        $this->website = $normalizedWebsite;
+        $this->categoryIds = $uniqueCategoryIds;
+    }
+
+    public function changeStatus(PlaceStatus $target): self
+    {
+        if (! $this->status->canTransitionTo($target)) {
+            throw InvalidPlaceTransitionException::fromTo($this->status, $target);
+        }
+
+        if ($this->status === $target) {
+            return $this;
+        }
+
+        return new self(
+            id: $this->id,
+            tenantId: $this->tenantId,
+            slug: $this->slug,
+            name: $this->name,
+            summary: $this->summary,
+            descriptionHtml: $this->descriptionHtml,
+            coordinates: $this->coordinates,
+            phone: $this->phone,
+            address: $this->address,
+            website: $this->website,
+            isFeatured: $this->isFeatured,
+            status: $target,
+            sortOrder: $this->sortOrder,
+            categoryIds: $this->categoryIds,
+        );
+    }
+
+    private function normalizeOptionalString(?string $value, int $maxLength, string $label): ?string
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        $trimmed = trim($value);
+
+        if ($trimmed === '') {
+            return null;
+        }
+
+        if (mb_strlen($trimmed) > $maxLength) {
+            throw InvalidValueObjectException::because(
+                sprintf('%s cannot exceed %d characters.', $label, $maxLength),
+            );
+        }
+
+        return $trimmed;
+    }
+
+    private function normalizeWebsite(?string $website): ?string
+    {
+        $trimmed = $this->normalizeOptionalString($website, 512, 'Place website');
+
+        if ($trimmed === null) {
+            return null;
+        }
+
+        if (filter_var($trimmed, FILTER_VALIDATE_URL) === false) {
+            throw InvalidValueObjectException::because(
+                sprintf('Invalid website URL: "%s".', $trimmed),
+            );
+        }
+
+        $scheme = parse_url($trimmed, PHP_URL_SCHEME);
+        $host = parse_url($trimmed, PHP_URL_HOST);
+
+        if (! is_string($scheme) || ! in_array(strtolower($scheme), ['http', 'https'], true) || ! is_string($host) || $host === '') {
+            throw InvalidValueObjectException::because(
+                sprintf('Website URL must use http or https scheme: "%s".', $trimmed),
+            );
+        }
+
+        return $trimmed;
+    }
+}
