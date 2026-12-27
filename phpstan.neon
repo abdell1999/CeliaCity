@@ -1,0 +1,9 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+        - src
+    level: 8
+    tmpDir: storage/framework/cache/phpstan

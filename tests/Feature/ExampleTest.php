@@ -1,21 +1,12 @@
 <?php
 
-namespace Tests\Feature;
+declare(strict_types=1);
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use Inertia\Testing\AssertableInertia as Assert;
 
-class ExampleTest extends TestCase
-{
-    /**
-     * A basic test example.
-     *
-     * @return void
-     */
-    public function test_example()
-    {
-        $response = $this->get('/');
-
-        $response->assertStatus(200);
-    }
-}
+it('renders the Welcome Inertia page', function (): void {
+    $this->withoutVite()
+        ->get('/')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page): Assert => $page->component('Welcome'));
+});

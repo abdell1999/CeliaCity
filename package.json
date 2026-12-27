@@ -1,23 +1,28 @@
 {
     "private": true,
+    "type": "module",
     "scripts": {
-        "dev": "npm run development",
-        "development": "mix",
-        "watch": "mix watch",
-        "watch-poll": "mix watch -- --watch-options-poll=1000",
-        "hot": "mix watch --hot",
-        "prod": "npm run production",
-        "production": "mix --production"
+        "dev": "vite",
+        "build": "vite build",
+        "typecheck": "vue-tsc --noEmit",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@inertiajs/vue3": "^2.0",
+        "leaflet": "^1.9",
+        "lucide-vue-next": "^0.511.0",
+        "vue": "^3.5"
     },
     "devDependencies": {
-        "axios": "^0.21",
-        "bootstrap": "^4.6.0",
-        "jquery": "^3.6",
-        "laravel-mix": "^6.0.6",
-        "lodash": "^4.17.19",
-        "popper.js": "^1.16.1",
-        "postcss": "^8.1.14",
-        "sass": "^1.32.11",
-        "sass-loader": "^11.0.1"
+        "@tailwindcss/vite": "^4.0",
+        "@types/leaflet": "^1.9",
+        "@vitejs/plugin-vue": "^5.2",
+        "@vue/test-utils": "^2.4",
+        "laravel-vite-plugin": "^1.2",
+        "tailwindcss": "^4.0",
+        "typescript": "^5.8",
+        "vite": "^6.2",
+        "vitest": "^3.0",
+        "vue-tsc": "^2.2"
     }
 }
