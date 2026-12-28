@@ -25,4 +25,28 @@ export default defineConfig({
             '@': fileURLToPath(new URL('./resources/js', import.meta.url)),
         },
     },
+    build: {
+        rollupOptions: {
+            output: {
+                manualChunks(id) {
+                    if (id.includes('node_modules/leaflet')) {
+                        return 'vendor-leaflet';
+                    }
+                    if (id.includes('node_modules/lucide-vue-next')) {
+                        return 'vendor-icons';
+                    }
+                    if (
+                        id.includes('node_modules/vue/') ||
+                        id.includes('node_modules/@inertiajs/') ||
+                        id.includes('node_modules/vue-i18n/') ||
+                        id.includes('node_modules/locale-flow/') ||
+                        id.includes('node_modules/theme-flow/')
+                    ) {
+                        return 'vendor-vue';
+                    }
+                    return undefined;
+                },
+            },
+        },
+    },
 });

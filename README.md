@@ -13,7 +13,12 @@ Nació en 2021–2022 como proyecto de fin de ciclo DAW (`v1-legacy`, 493 commit
 - **3 temas propios con claro/oscuro/sistema:** `editorial`, `patrimonio` y `atlas`, construidos con un único juego de tokens CSS (`--cc-*`, `color-scheme`, `light-dark()`) y arranque sin FOUC compatible con CSP estricta (`script-src 'self'`).
 - **Panel `/admin` completo con RBAC por municipio:** dashboard, CRUD de lugares con editor **@awesomeeditor/ui-vue (Awesome Editor)** y selector de coordenadas en mapa, categorías, biblioteca multimedia, cola de moderación de comentarios, ajustes con previsualización de tema en vivo y gestión de miembros (`tenant_admin`, `editor`, `member`, `super_admin`).
 - **Seguridad endurecida:** validación real de MIME + `getimagesize()`, conversión asíncrona a WebP con borrado de EXIF (`ProcessUploadedImageJob`), sanitización HTML en servidor (`symfony/html-sanitizer`), cabeceras de seguridad/CSP, *rate limiting* y cero PII en vistas públicas.
-- **Datos demo reales sin datos personales:** Purullena (17 lugares, tema `patrimonio`) y Macael (31 lugares, tema `atlas`).
+- **Multidioma completo (`ES / EN / AR` con RTL real):** UI y contenido traducible en PostgreSQL (`place_translations`, `category_translations`, `defaultLocale` y `enabledLocales` por municipio) usando **`locale-flow` + `vue-i18n` + `locale-flow/check`**, CSS lógico RTL y pestañas independientes de Awesome Editor por idioma.
+- **RGPD / LSSI-CE y privacidad por defecto:** páginas `/legal/aviso-legal`, `/legal/privacidad` y `/legal/cookies` con inventario real de almacenamiento, banner/modal sin patrones oscuros (`cc_consent`) y **bloqueo efectivo de teselas de OpenStreetMap** hasta consentimiento explícito.
+- **Rutas guiadas, ficha práctica, QR y GPX 1.1:** agregado `Itinerary` (`/rutas`, *polyline* en Leaflet, `/admin/rutas`), horarios/tarifa/accesibilidad física en cada lugar y descarga de **códigos QR (SVG)** y ficheros **GPX 1.1** (waypoints y rutas `<rte>`).
+- **API pública REST v1 + OpenAPI 3.1:** `/api/v1/openapi.json` y endpoints de solo lectura localizados, paginados y con *rate limit* (`60 req/min`) para municipios, categorías, lugares e itinerarios.
+- **Observabilidad, SuperAdmin y PWA:** registro de actividad editorial (`/admin/actividad`), gestión de municipios sin CLI (`/superadmin/municipios`) y soporte **PWA offline** ligero compatible con CSP `script-src 'self'`.
+- **Datos demo reales sin datos personales:** Purullena (17 lugares + *Ruta Patrimonial y Casas Cueva*, tema `patrimonio`) y Macael (31 lugares + *Ruta del Mármol*, tema `atlas`).
 
 ---
 
@@ -100,12 +105,19 @@ npm test
 npm run build
 ```
 
-Resultados verificados en `feat/v2-modernization`:
-- **Laravel Pint:** `PASS` (208 archivos)
-- **PHPStan / Larastan nivel 8:** `0 errores`, `0 @phpstan-ignore` (147 archivos analizados)
-- **Pest:** **305 tests pasados** (1,761 assertions, 5 reglas de arquitectura, 0 saltados)
-- **Vitest:** **9 tests pasados**
-- **Bundle CSS de producción:** `53.22 kB` (`10.64 kB` gzip) — cero jQuery, cero Bootstrap, cero CDNs externos
+```bash
+# Suite E2E con Playwright (contra http://127.0.0.1:8080)
+npm run test:e2e
+```
+
+Resultados verificados en `main`:
+- **Laravel Pint:** `PASS` (251 archivos)
+- **PHPStan / Larastan nivel 8:** `0 errores`, `0 @phpstan-ignore` (175 archivos analizados)
+- **Composer audit:** `No security vulnerability advisories found.`
+- **Pest:** **327 tests pasados** (2,037 assertions, 5 reglas de arquitectura, 0 saltados)
+- **Vitest:** **13 tests pasados** (incluye `locale-flow/check` en `es`, `en`, `ar` y `useCookieConsent`)
+- **Playwright E2E:** **9 tests pasados** (consentimiento + bloqueo real de OpenStreetMap, legal, `ES/EN/AR` RTL, tema `theme-flow`, edición multidioma con Awesome Editor, `/rutas` + GPX, PWA manifest, SuperAdmin y audit log)
+- **Bundles Vite de producción:** `app.js` `50.69 kB` (`17.72 kB` gzip), `app.css` `43.67 kB` (`8.56 kB` gzip), `vendor-leaflet` y `vendor-vue` separados — cero jQuery, cero Bootstrap, cero CDNs externos
 
 ---
 
@@ -117,7 +129,7 @@ Resultados verificados en `feat/v2-modernization`:
 | Activos en `public/` | ~106 MB (`public/uploads/` versionado) | `public/uploads/` eliminado; CSS `53.22 kB` (`10.64 kB` gzip) |
 | Multi-tenancy | 1 pueblo, IDs mágicos (`Option::find(18)`) | `tenant_id` + `TenantResolver` (`subdomain` / `path` / `single`) |
 | Seguridad | Fuga de `User::all()`, IDOR, uploads sin validar, XSS por `innerHTML`, `/clear-cache` público | Proyecciones sin PII, RBAC + Ownership, `finfo`/WebP/EXIF, `HtmlSanitizer`, CSP estricta |
-| Tests / CI | 0 tests reales | 305 Pest + 9 Vitest + Pint + PHPStan lvl 8 + GitHub Actions |
+| Tests / CI | 0 tests reales | 327 Pest + 13 Vitest + 9 Playwright E2E + Pint + PHPStan lvl 8 + `composer audit` + GitHub Actions |
 
 ---
 
@@ -144,3 +156,5 @@ The same `src/*/Application` use cases that power the Inertia/Vue web app also e
 | `GET` | `/api/v1/tenants/{tenant}/categories?locale=es|en|ar` | Localized categories |
 | `GET` | `/api/v1/tenants/{tenant}/places?locale=&category=&featured=&q=&page=&per_page=` | Paginated published places |
 | `GET` | `/api/v1/tenants/{tenant}/places/{slug}?locale=es|en|ar` | Published place detail, media, categories, and SVG QR URL |
+| `GET` | `/api/v1/tenants/{tenant}/itineraries?locale=es|en|ar` | Published guided itineraries and GPX URL |
+| `GET` | `/api/v1/tenants/{tenant}/itineraries/{slug}?locale=es|en|ar` | Itinerary detail with ordered localized stops |

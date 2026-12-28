@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, feat/v2-modernization]
+    branches: [main]
   pull_request:
 
 jobs:
@@ -58,6 +58,9 @@ jobs:
 
       - name: PHPStan (level 8)
         run: ./vendor/bin/phpstan analyse --memory-limit=512M
+
+      - name: Composer security audit
+        run: composer audit --locked --no-interaction
 
       - name: Pest (unit, arch, feature)
         run: ./vendor/bin/pest --ci
