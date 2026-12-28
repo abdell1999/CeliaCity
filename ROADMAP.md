@@ -31,7 +31,7 @@ Hoja de ruta priorizada tras el lanzamiento de **CeliaCity v2.0** (monolito modu
 - [x] Pestañas por idioma en `Admin/Places/Form.vue` con Awesome Editor (incluyendo RTL para árabe) y campos de traducción en `Admin/Categories/Index.vue`.
 
 ### 3. Presentación pública y verificación E2E
-- [ ] Fotografías reales con licencia libre (atribución incluida) para Purullena y Macael, optimizadas a WebP con `srcset` y `loading="lazy"`.
+- [x] Fotografías reales con licencia abierta (`CC0 1.0` / `CC BY-SA 4.0`, Wikimedia Commons) para **Macael** y **Purullena** (portadas + 9 lugares emblemáticos), convertidas a **WebP** + miniatura 640 px sin EXIF en `storage/app/public/` y atribución completa en `docs/IMAGE_CREDITS.md`.
 - [x] Suite E2E con **Playwright** (`playwright.config.ts`, `tests/e2e/`, 6/6 en Chromium): plataforma, consentimiento de cookies y bloqueo real de OpenStreetMap, páginas legales, cambio ES/EN/AR RTL, tema `theme-flow`, login admin, creación/traducción de lugar con Awesome Editor y limpieza automática.
 - [ ] Auditoría en vivo con **Vado** (WCAG 2.2 AA, seguridad, SEO) y publicación de métricas reales en `README.md` y `abdell.dev`.
 
