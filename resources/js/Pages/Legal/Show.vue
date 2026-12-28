@@ -10,9 +10,15 @@ import { useI18n } from 'vue-i18n';
 
 export type LegalDocument = 'notice' | 'privacy' | 'cookies';
 
-const props = defineProps<{
-    document: LegalDocument;
-}>();
+const props = withDefaults(
+    defineProps<{
+        document: LegalDocument;
+        photoCredits?: Array<{ tenant: string; credit: string }>;
+    }>(),
+    {
+        photoCredits: () => [],
+    },
+);
 
 const { t } = useI18n();
 const { openSettings } = useCookieConsent();
@@ -133,6 +139,14 @@ const storageInventory = computed(() => [
                     <section class="space-y-2">
                         <h2 class="text-lg font-semibold">{{ t('legal.noticeLawTitle') }}</h2>
                         <p class="text-[var(--cc-muted)]">{{ t('legal.noticeLawBody') }}</p>
+                    </section>
+                    <section v-if="props.photoCredits.length > 0" class="space-y-2 border-t border-[var(--cc-border)] pt-4">
+                        <h2 class="text-lg font-semibold">{{ t('legal.photoCreditsTitle') }}</h2>
+                        <ul class="space-y-1.5 text-xs text-[var(--cc-muted)]">
+                            <li v-for="(item, idx) in props.photoCredits" :key="idx">
+                                <strong class="text-[var(--cc-ink)]">{{ item.tenant }}:</strong> {{ item.credit }}
+                            </li>
+                        </ul>
                     </section>
                 </div>
             </AppCard>

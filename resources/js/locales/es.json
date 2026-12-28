@@ -235,7 +235,8 @@
         "invConsent": "Guarda tu decisión sobre servicios externos (mapas).",
         "invTheme": "Recuerda el tema claro, oscuro o según sistema.",
         "cookiesThirdPartyTitle": "2. Servicios de terceros",
-        "cookiesThirdPartyBody": "Los mapas públicos emplean teselas servidas por OpenStreetMap (tile.openstreetmap.org). No se realiza ninguna petición a este proveedor hasta que das tu consentimiento explícito desde el banner, el botón «Cargar mapa» o este panel."
+        "cookiesThirdPartyBody": "Los mapas públicos emplean teselas servidas por OpenStreetMap (tile.openstreetmap.org). No se realiza ninguna petición a este proveedor hasta que das tu consentimiento explícito desde el banner, el botón «Cargar mapa» o este panel.",
+        "photoCreditsTitle": "5. Créditos fotográficos (licencias abiertas)"
     },
     "practical": {
         "title": "Información práctica y accesibilidad",

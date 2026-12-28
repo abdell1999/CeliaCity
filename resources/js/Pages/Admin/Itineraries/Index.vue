@@ -5,8 +5,8 @@ import AppCard from '@/Components/UI/AppCard.vue';
 import AppModal from '@/Components/UI/AppModal.vue';
 import { useTenantUrl } from '@/composables/useTenantUrl';
 import AdminLayout from '@/Layouts/AdminLayout.vue';
-import type { AdminItinerary, ItineraryDifficulty, PlaceSummary } from '@/types';
-import { Head, router, useForm } from '@inertiajs/vue3';
+import type { AdminItinerary, ContentLocale, ItineraryDifficulty, PlaceSummary, SharedPageProps } from '@/types';
+import { Head, router, useForm, usePage } from '@inertiajs/vue3';
 import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -17,7 +17,16 @@ const props = defineProps<{
 }>();
 
 const { t } = useI18n();
+const page = usePage<SharedPageProps>();
 const { tenantUrl } = useTenantUrl();
+const defaultLocale = computed<ContentLocale>(() => page.props.tenant?.settings.defaultLocale ?? 'es');
+const secondaryLocales = computed<ContentLocale[]>(() =>
+    (page.props.tenant?.settings.enabledLocales ?? ['es', 'en', 'ar']).filter((c) => c !== defaultLocale.value),
+);
+const localeLabels: Record<ContentLocale, string> = { es: 'Español', en: 'English', ar: 'العربية' };
+function emptyItinTranslations(): Record<ContentLocale, { name: string; summary: string }> {
+    return { es: { name: '', summary: '' }, en: { name: '', summary: '' }, ar: { name: '', summary: '' } };
+}
 
 const formOpen = ref(false);
 const editing = ref<AdminItinerary | null>(null);
@@ -34,6 +43,7 @@ const form = useForm({
     isPublished: true,
     sortOrder: 0,
     placeIds: [] as string[],
+    translations: emptyItinTranslations(),
 });
 
 const placeNameById = computed(() => {
@@ -51,6 +61,7 @@ function openCreate(): void {
     form.distanceKm = 1.5;
     form.isPublished = true;
     form.placeIds = [];
+    form.translations = emptyItinTranslations();
     formOpen.value = true;
 }
 
@@ -66,6 +77,11 @@ function openEdit(item: AdminItinerary): void {
     form.isPublished = item.isPublished;
     form.sortOrder = item.sortOrder;
     form.placeIds = [...item.placeIds];
+    form.translations = {
+        es: { name: item.translations?.es?.name ?? '', summary: item.translations?.es?.summary ?? '' },
+        en: { name: item.translations?.en?.name ?? '', summary: item.translations?.en?.summary ?? '' },
+        ar: { name: item.translations?.ar?.name ?? '', summary: item.translations?.ar?.summary ?? '' },
+    };
     formOpen.value = true;
 }
 
@@ -260,6 +276,33 @@ function confirmDelete(): void {
                         </label>
                     </div>
                 </fieldset>
+
+                <div v-if="secondaryLocales.length > 0" class="space-y-3 border-t border-[var(--cc-border)] pt-3">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-[var(--cc-muted)]">
+                        {{ t('adminPages.translationsOptional') }}
+                    </p>
+                    <div
+                        v-for="loc in secondaryLocales"
+                        :key="loc"
+                        :dir="loc === 'ar' ? 'rtl' : 'ltr'"
+                        class="grid grid-cols-1 gap-2 rounded-[var(--cc-radius)] border border-[var(--cc-border)] p-3"
+                    >
+                        <input
+                            v-model="form.translations[loc].name"
+                            type="text"
+                            maxlength="180"
+                            :placeholder="`${t('adminPages.name')} (${localeLabels[loc]})`"
+                            class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-3 py-1.5 text-sm"
+                        >
+                        <textarea
+                            v-model="form.translations[loc].summary"
+                            rows="2"
+                            maxlength="320"
+                            :placeholder="`${t('adminPages.summary')} (${localeLabels[loc]})`"
+                            class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-3 py-1.5 text-sm"
+                        />
+                    </div>
+                </div>
 
                 <div class="flex justify-end gap-2 pt-2">
                     <AppButton type="button" variant="secondary" @click="formOpen = false">

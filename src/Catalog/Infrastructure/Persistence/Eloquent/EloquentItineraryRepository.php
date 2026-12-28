@@ -9,6 +9,7 @@ use CeliaCity\Catalog\Domain\Itinerary;
 use CeliaCity\Catalog\Domain\ItineraryDifficulty;
 use CeliaCity\Catalog\Domain\ItineraryId;
 use CeliaCity\Catalog\Domain\ItineraryRepository;
+use CeliaCity\Catalog\Domain\ItineraryTranslation;
 use CeliaCity\Catalog\Domain\PlaceId;
 use CeliaCity\Shared\Domain\ValueObject\Slug;
 use CeliaCity\Shared\Domain\ValueObject\TenantId;
@@ -121,6 +122,30 @@ final class EloquentItineraryRepository implements ItineraryRepository
             if ($rows !== []) {
                 DB::table('itinerary_place')->insert($rows);
             }
+
+            $now = now();
+            $keepLocales = array_keys($itinerary->translations);
+            $deleteTrans = DB::table('itinerary_translations')
+                ->where('itinerary_id', $itinerary->id->value());
+            if ($keepLocales !== []) {
+                $deleteTrans->whereNotIn('locale', $keepLocales);
+            }
+            $deleteTrans->delete();
+
+            foreach ($itinerary->translations as $translation) {
+                DB::table('itinerary_translations')->updateOrInsert(
+                    [
+                        'itinerary_id' => $itinerary->id->value(),
+                        'locale' => $translation->locale,
+                    ],
+                    [
+                        'name' => $translation->name,
+                        'summary' => $translation->summary,
+                        'updated_at' => $now,
+                        'created_at' => $now,
+                    ],
+                );
+            }
         });
     }
 
@@ -140,6 +165,7 @@ final class EloquentItineraryRepository implements ItineraryRepository
         return ItineraryModel::query()
             ->where('tenant_id', $tenantId->value())
             ->with([
+                'translations',
                 'places' => static function (Relation $relation) use ($tenantId): void {
                     $relation->getQuery()
                         ->where('places.tenant_id', $tenantId->value())
@@ -156,6 +182,16 @@ final class EloquentItineraryRepository implements ItineraryRepository
             ->values()
             ->all();
 
+        /** @var array<string, ItineraryTranslation> $translations */
+        $translations = [];
+        foreach ($model->translations as $row) {
+            $translations[$row->locale] = new ItineraryTranslation(
+                locale: $row->locale,
+                name: $row->name,
+                summary: $row->summary,
+            );
+        }
+
         return new Itinerary(
             id: ItineraryId::fromString($model->id),
             tenantId: TenantId::fromString($model->tenant_id),
@@ -168,6 +204,7 @@ final class EloquentItineraryRepository implements ItineraryRepository
             isPublished: $model->is_published,
             sortOrder: $model->sort_order,
             placeIds: $placeIds,
+            translations: $translations,
         );
     }
 }

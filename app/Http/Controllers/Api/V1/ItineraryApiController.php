@@ -32,19 +32,24 @@ final class ItineraryApiController extends Controller
     {
         $tenant = $this->apiContext->requireTenant($request);
         $locale = $this->apiContext->resolveLocale($request, $tenant);
+        $defaultLocale = $tenant->settings->defaultLocale;
 
         $data = array_map(
-            fn (Itinerary $itinerary): array => [
-                'id' => $itinerary->id->value(),
-                'slug' => $itinerary->slug->value(),
-                'name' => $itinerary->name,
-                'summary' => $itinerary->summary,
-                'difficulty' => $itinerary->difficulty->value,
-                'durationMinutes' => $itinerary->durationMinutes,
-                'distanceKm' => $itinerary->distanceKm,
-                'stopCount' => count($itinerary->placeIds),
-                'gpxUrl' => $this->apiContext->itineraryGpxUrl($tenant, $itinerary),
-            ],
+            function (Itinerary $raw) use ($tenant, $locale, $defaultLocale): array {
+                $itinerary = $raw->localized($locale, $defaultLocale);
+
+                return [
+                    'id' => $itinerary->id->value(),
+                    'slug' => $itinerary->slug->value(),
+                    'name' => $itinerary->name,
+                    'summary' => $itinerary->summary,
+                    'difficulty' => $itinerary->difficulty->value,
+                    'durationMinutes' => $itinerary->durationMinutes,
+                    'distanceKm' => $itinerary->distanceKm,
+                    'stopCount' => count($itinerary->placeIds),
+                    'gpxUrl' => $this->apiContext->itineraryGpxUrl($tenant, $itinerary),
+                ];
+            },
             $this->itineraries->listForTenant($tenant->id, publishedOnly: true),
         );
 
@@ -82,6 +87,7 @@ final class ItineraryApiController extends Controller
         if ($itinerary === null) {
             abort(404);
         }
+        $itinerary = $itinerary->localized($locale, $defaultLocale);
 
         $publishedPlaces = $this->listPlaces->execute($tenant->id, status: PlaceStatus::Published);
         $placesById = [];

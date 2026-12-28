@@ -8,6 +8,7 @@ use CeliaCity\Tenancy\Infrastructure\Persistence\Eloquent\BelongsToTenant;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property string $id
@@ -21,6 +22,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property bool $is_published
  * @property int $sort_order
  * @property-read Collection<int, PlaceModel> $places
+ * @property-read Collection<int, ItineraryTranslationModel> $translations
  */
 final class ItineraryModel extends Model
 {
@@ -65,5 +67,13 @@ final class ItineraryModel extends Model
         return $this->belongsToMany(PlaceModel::class, 'itinerary_place', 'itinerary_id', 'place_id')
             ->withPivot('position')
             ->orderByPivot('position');
+    }
+
+    /**
+     * @return HasMany<ItineraryTranslationModel, $this>
+     */
+    public function translations(): HasMany
+    {
+        return $this->hasMany(ItineraryTranslationModel::class, 'itinerary_id', 'id');
     }
 }

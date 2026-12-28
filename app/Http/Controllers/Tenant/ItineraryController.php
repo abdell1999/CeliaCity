@@ -34,7 +34,12 @@ final class ItineraryController extends Controller
     public function index(): Response
     {
         $tenant = $this->tenantContext->require();
-        $items = $this->itineraries->listForTenant($tenant->id, publishedOnly: true);
+        $locale = app()->getLocale();
+        $defaultLocale = $tenant->settings->defaultLocale;
+        $items = array_map(
+            static fn (Itinerary $itinerary): Itinerary => $itinerary->localized($locale, $defaultLocale),
+            $this->itineraries->listForTenant($tenant->id, publishedOnly: true),
+        );
 
         return Inertia::render('Tenant/Itineraries', [
             'itineraries' => array_map(
@@ -64,6 +69,7 @@ final class ItineraryController extends Controller
         if ($itinerary === null) {
             abort(404);
         }
+        $itinerary = $itinerary->localized($locale, $defaultLocale);
 
         $publishedPlaces = $this->listPlaces->execute($tenant->id, status: PlaceStatus::Published);
         $placesById = [];
@@ -110,6 +116,7 @@ final class ItineraryController extends Controller
         if ($itinerary === null) {
             abort(404);
         }
+        $itinerary = $itinerary->localized($locale, $defaultLocale);
 
         $publishedPlaces = $this->listPlaces->execute($tenant->id, status: PlaceStatus::Published);
         $placesById = [];

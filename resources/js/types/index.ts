@@ -210,4 +210,5 @@ export interface AdminItinerary {
     isPublished: boolean;
     sortOrder: number;
     placeIds: string[];
+    translations?: Partial<Record<ContentLocale, { name: string; summary: string }>>;
 }

@@ -17,8 +17,12 @@ final readonly class Itinerary
     /** @var list<PlaceId> */
     public array $placeIds;
 
+    /** @var array<string, ItineraryTranslation> */
+    public array $translations;
+
     /**
      * @param  list<PlaceId>  $placeIds
+     * @param  array<string, ItineraryTranslation>  $translations
      */
     public function __construct(
         public ItineraryId $id,
@@ -32,6 +36,7 @@ final readonly class Itinerary
         public bool $isPublished = true,
         public int $sortOrder = 0,
         array $placeIds = [],
+        array $translations = [],
     ) {
         $trimmedName = trim($name);
         if ($trimmedName === '' || mb_strlen($trimmedName) > 180) {
@@ -63,6 +68,40 @@ final readonly class Itinerary
 
         $this->name = $trimmedName;
         $this->summary = $trimmedSummary;
+        $normalizedTranslations = [];
+        foreach ($translations as $translation) {
+            $normalizedTranslations[$translation->locale] = $translation;
+        }
+
         $this->placeIds = $uniquePlaceIds;
+        $this->translations = $normalizedTranslations;
+    }
+
+    public function localized(string $locale, string $defaultLocale = 'es'): self
+    {
+        $normalized = strtolower(trim($locale));
+        $fallback = strtolower(trim($defaultLocale));
+
+        $translation = $this->translations[$normalized]
+            ?? ($normalized !== $fallback ? ($this->translations[$fallback] ?? null) : null);
+
+        if ($translation === null) {
+            return $this;
+        }
+
+        return new self(
+            id: $this->id,
+            tenantId: $this->tenantId,
+            slug: $this->slug,
+            name: $translation->name,
+            summary: $translation->summary,
+            difficulty: $this->difficulty,
+            durationMinutes: $this->durationMinutes,
+            distanceKm: $this->distanceKm,
+            isPublished: $this->isPublished,
+            sortOrder: $this->sortOrder,
+            placeIds: $this->placeIds,
+            translations: $this->translations,
+        );
     }
 }

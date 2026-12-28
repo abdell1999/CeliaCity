@@ -235,7 +235,8 @@
         "invConsent": "Stores your choice regarding external services (maps).",
         "invTheme": "Remembers light, dark, or system color scheme.",
         "cookiesThirdPartyTitle": "2. Third-party services",
-        "cookiesThirdPartyBody": "Public maps use tiles served by OpenStreetMap (tile.openstreetmap.org). No request is sent to this provider until you give explicit consent via the banner, the «Load map» button, or this settings panel."
+        "cookiesThirdPartyBody": "Public maps use tiles served by OpenStreetMap (tile.openstreetmap.org). No request is sent to this provider until you give explicit consent via the banner, the «Load map» button, or this settings panel.",
+        "photoCreditsTitle": "5. Photo credits (open licenses)"
     },
     "practical": {
         "title": "Practical info & accessibility",

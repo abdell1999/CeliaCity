@@ -13,12 +13,14 @@ use CeliaCity\Catalog\Domain\Itinerary;
 use CeliaCity\Catalog\Domain\ItineraryDifficulty;
 use CeliaCity\Catalog\Domain\ItineraryId;
 use CeliaCity\Catalog\Domain\ItineraryRepository;
+use CeliaCity\Catalog\Domain\ItineraryTranslation;
 use CeliaCity\Catalog\Domain\Place;
 use CeliaCity\Catalog\Domain\PlaceId;
 use CeliaCity\Shared\Application\IdGenerator;
 use CeliaCity\Shared\Domain\Exception\InvalidValueObjectException;
 use CeliaCity\Shared\Domain\ValueObject\Slug;
 use CeliaCity\Shared\Domain\ValueObject\TenantId;
+use CeliaCity\Tenancy\Domain\TenantSettings;
 use CeliaCity\Tenancy\Infrastructure\Context\TenantContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -58,6 +60,13 @@ final class AdminItineraryController extends Controller
                     'placeIds' => array_map(
                         static fn (PlaceId $placeId): string => $placeId->value(),
                         $itinerary->placeIds,
+                    ),
+                    'translations' => array_map(
+                        static fn (ItineraryTranslation $tr): array => [
+                            'name' => $tr->name,
+                            'summary' => $tr->summary,
+                        ],
+                        $itinerary->translations,
                     ),
                 ],
                 $items,
@@ -158,6 +167,9 @@ final class AdminItineraryController extends Controller
             'sortOrder' => ['nullable', 'integer', 'min:0'],
             'placeIds' => ['nullable', 'array'],
             'placeIds.*' => ['required', 'uuid'],
+            'translations' => ['nullable', 'array'],
+            'translations.*.name' => ['nullable', 'string', 'max:180', 'required_with:translations.*.summary'],
+            'translations.*.summary' => ['nullable', 'string', 'max:320', 'required_with:translations.*.name'],
         ]);
 
         $name = is_string($validated['name'] ?? null) ? $validated['name'] : '';
@@ -188,6 +200,7 @@ final class AdminItineraryController extends Controller
             isPublished: $request->boolean('isPublished', true),
             sortOrder: is_numeric($validated['sortOrder'] ?? null) ? (int) $validated['sortOrder'] : 0,
             placeIds: $placeIds,
+            translations: $this->extractTranslations($validated['translations'] ?? null),
         );
     }
 
@@ -204,5 +217,30 @@ final class AdminItineraryController extends Controller
         } catch (InvalidValueObjectException) {
             abort(404);
         }
+    }
+
+    /**
+     * @return array<string, ItineraryTranslation>
+     */
+    private function extractTranslations(mixed $raw): array
+    {
+        if (! is_array($raw)) {
+            return [];
+        }
+
+        $result = [];
+        foreach ($raw as $locale => $entry) {
+            if (! is_string($locale) || ! in_array($locale, TenantSettings::SUPPORTED_LOCALES, true) || ! is_array($entry)) {
+                continue;
+            }
+            $name = is_string($entry['name'] ?? null) ? trim($entry['name']) : '';
+            $summary = is_string($entry['summary'] ?? null) ? trim($entry['summary']) : '';
+            if ($name === '' && $summary === '') {
+                continue;
+            }
+            $result[$locale] = new ItineraryTranslation($locale, $name, $summary);
+        }
+
+        return $result;
     }
 }
