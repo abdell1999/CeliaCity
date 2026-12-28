@@ -10,6 +10,7 @@ use CeliaCity\Identity\Domain\UserId;
 use CeliaCity\Tenancy\Domain\Tenant;
 use CeliaCity\Tenancy\Infrastructure\Context\TenantContext;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -51,6 +52,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'tenancyMode' => $this->stringConfig('tenancy.mode', 'path'),
             'tenant' => fn (): ?array => $this->sharedTenant(),
+            'pinnedAnnouncement' => fn (): ?array => $this->sharedPinnedAnnouncement(),
             'auth' => fn (): array => $this->sharedAuth($request),
             'flash' => [
                 'success' => fn (): mixed => $request->hasSession() ? $request->session()->get('success') : null,
@@ -132,5 +134,34 @@ class HandleInertiaRequests extends Middleware
         $value = config($key, $default);
 
         return is_string($value) ? $value : $default;
+    }
+
+    /** @return array{id: string, title: string, severity: string}|null */
+    private function sharedPinnedAnnouncement(): ?array
+    {
+        $tenant = $this->tenantContext->current();
+        if (! $tenant instanceof Tenant) {
+            return null;
+        }
+
+        $row = DB::table('announcements')
+            ->where('tenant_id', $tenant->id->value())
+            ->where('is_published', true)
+            ->where('is_pinned', true)
+            ->where(static function ($q): void {
+                $q->whereNull('expires_at')->orWhere('expires_at', '>', now());
+            })
+            ->orderByDesc('created_at')
+            ->first(['id', 'title', 'severity']);
+
+        if ($row === null) {
+            return null;
+        }
+
+        return [
+            'id' => is_string($row->id ?? null) ? $row->id : '',
+            'title' => is_string($row->title ?? null) ? $row->title : '',
+            'severity' => is_string($row->severity ?? null) ? $row->severity : 'info',
+        ];
     }
 }

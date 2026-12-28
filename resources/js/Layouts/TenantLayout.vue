@@ -76,6 +76,8 @@ const navLinks = computed(() => {
         { label: t('nav.home'), href: tenantUrl('/'), match: 'home' as const },
         { label: t('nav.guide'), href: tenantUrl('/guia'), match: 'guide' as const },
         { label: t('nav.routes'), href: tenantUrl('/rutas'), match: 'prefix' as const },
+        { label: t('civic.eventsNav'), href: tenantUrl('/agenda'), match: 'prefix' as const },
+        { label: t('civic.announcementsNav'), href: tenantUrl('/avisos'), match: 'prefix' as const },
         { label: t('nav.contact'), href: tenantUrl('/contacto'), match: 'prefix' as const },
     ];
 
@@ -274,6 +276,23 @@ function isSimpleActive(href: string): boolean {
                 </div>
             </nav>
         </header>
+
+        <div
+            v-if="page.props.pinnedAnnouncement"
+            class="border-b border-[var(--cc-border)] bg-[var(--cc-surface-muted)]"
+        >
+            <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 text-xs sm:px-6">
+                <span class="truncate font-medium text-[var(--cc-ink)]">
+                    {{ page.props.pinnedAnnouncement.title }}
+                </span>
+                <Link
+                    :href="tenantUrl('/avisos')"
+                    class="shrink-0 font-semibold text-[var(--cc-accent)] hover:underline underline-offset-4"
+                >
+                    {{ t('civic.readMore') }}
+                </Link>
+            </div>
+        </div>
 
         <main id="main-content" tabindex="-1" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
             <FlashBanner class="mb-6" />

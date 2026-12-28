@@ -11,7 +11,9 @@ import {
     ArrowUpRight,
     FolderTree,
     Images,
+    Calendar,
     History,
+    Megaphone,
     LayoutDashboard,
     Route,
     LogOut,
@@ -101,6 +103,18 @@ const contentNavItems = computed(() => [
         label: t('admin.routes'),
         href: tenantUrl('/admin/rutas'),
         icon: Route,
+        exact: false,
+    },
+    {
+        label: t('civic.eventsNav'),
+        href: tenantUrl('/admin/agenda'),
+        icon: Calendar,
+        exact: false,
+    },
+    {
+        label: t('civic.announcementsNav'),
+        href: tenantUrl('/admin/avisos'),
+        icon: Megaphone,
         exact: false,
     },
     {

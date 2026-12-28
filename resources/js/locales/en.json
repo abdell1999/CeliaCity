@@ -302,5 +302,25 @@
             "suspended": "Suspended",
             "archived": "Archived"
         }
+    },
+    "civic": {
+        "announcementsNav": "Notices",
+        "announcementsTitle": "Municipal notices & bulletins",
+        "announcementsSubtitle": "Official announcements, seasonal hours, and helpful town alerts.",
+        "announcementsEmpty": "No active notices at the moment.",
+        "newAnnouncement": "New notice",
+        "pinned": "Pinned",
+        "readMore": "View notice",
+        "eventsNav": "Events",
+        "eventsTitle": "Agenda & festivals",
+        "eventsSubtitle": "Upcoming cultural events, weekly markets, guided visits, and local festivals.",
+        "eventsEmpty": "No upcoming events scheduled yet.",
+        "newEvent": "New event",
+        "addToCalendar": "Add to calendar (.ics)",
+        "severity": {
+            "info": "Info",
+            "warning": "Notice",
+            "urgent": "Urgent"
+        }
     }
 }

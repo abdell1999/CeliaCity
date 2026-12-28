@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\AdminAnnouncementController;
 use App\Http\Controllers\Admin\AdminAuditLogController;
 use App\Http\Controllers\Admin\AdminCategoryController;
 use App\Http\Controllers\Admin\AdminCommentController;
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminEventController;
 use App\Http\Controllers\Admin\AdminItineraryController;
 use App\Http\Controllers\Admin\AdminMediaController;
 use App\Http\Controllers\Admin\AdminMemberController;
@@ -17,9 +19,11 @@ use App\Http\Controllers\PlatformHomeController;
 use App\Http\Controllers\PlatformSitemapController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SuperAdmin\TenantController as SuperAdminTenantController;
+use App\Http\Controllers\Tenant\AnnouncementController;
 use App\Http\Controllers\Tenant\CategoryShowController;
 use App\Http\Controllers\Tenant\CommentController;
 use App\Http\Controllers\Tenant\ContactController;
+use App\Http\Controllers\Tenant\EventController;
 use App\Http\Controllers\Tenant\GuideController;
 use App\Http\Controllers\Tenant\ItineraryController;
 use App\Http\Controllers\Tenant\PlaceGpxController;
@@ -35,6 +39,9 @@ $registerTenantRoutes = static function (): void {
     Route::get('/rutas', [ItineraryController::class, 'index'])->name('tenant.itineraries.index');
     Route::get('/rutas/{slug}', [ItineraryController::class, 'show'])->name('tenant.itineraries.show');
     Route::get('/rutas/{slug}/gpx', [ItineraryController::class, 'gpx'])->name('tenant.itineraries.gpx');
+    Route::get('/avisos', [AnnouncementController::class, 'index'])->name('tenant.announcements.index');
+    Route::get('/agenda', [EventController::class, 'index'])->name('tenant.events.index');
+    Route::get('/agenda/{slug}/ics', [EventController::class, 'ics'])->name('tenant.events.ics');
     Route::get('/lugares/{slug}', PlaceShowController::class)->name('tenant.places.show');
     Route::get('/lugares/{slug}/qr', PlaceQrController::class)->name('tenant.places.qr');
     Route::get('/lugares/{slug}/gpx', PlaceGpxController::class)->name('tenant.places.gpx');
@@ -76,6 +83,16 @@ $registerTenantRoutes = static function (): void {
         Route::post('/rutas', [AdminItineraryController::class, 'store'])->name('admin.itineraries.store');
         Route::put('/rutas/{itineraryId}', [AdminItineraryController::class, 'update'])->name('admin.itineraries.update');
         Route::delete('/rutas/{itineraryId}', [AdminItineraryController::class, 'destroy'])->name('admin.itineraries.destroy');
+
+        Route::get('/avisos', [AdminAnnouncementController::class, 'index'])->name('admin.announcements.index');
+        Route::post('/avisos', [AdminAnnouncementController::class, 'store'])->name('admin.announcements.store');
+        Route::put('/avisos/{id}', [AdminAnnouncementController::class, 'update'])->name('admin.announcements.update');
+        Route::delete('/avisos/{id}', [AdminAnnouncementController::class, 'destroy'])->name('admin.announcements.destroy');
+
+        Route::get('/agenda', [AdminEventController::class, 'index'])->name('admin.events.index');
+        Route::post('/agenda', [AdminEventController::class, 'store'])->name('admin.events.store');
+        Route::put('/agenda/{id}', [AdminEventController::class, 'update'])->name('admin.events.update');
+        Route::delete('/agenda/{id}', [AdminEventController::class, 'destroy'])->name('admin.events.destroy');
 
         Route::get('/recursos', [AdminMediaController::class, 'index'])->name('admin.media.index');
         Route::post('/recursos', [AdminMediaController::class, 'store'])

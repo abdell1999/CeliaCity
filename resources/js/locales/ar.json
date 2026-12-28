@@ -302,5 +302,25 @@
             "suspended": "معلّق",
             "archived": "مؤرشف"
         }
+    },
+    "civic": {
+        "announcementsNav": "الإعلانات",
+        "announcementsTitle": "الإعلانات والبيانات البلدية",
+        "announcementsSubtitle": "بلاغات رسمية ومواعيد خاصة وتنبيهات مفيدة لسكان وزوار البلدية.",
+        "announcementsEmpty": "لا توجد إعلانات نشطة حالياً.",
+        "newAnnouncement": "إعلان جديد",
+        "pinned": "مثبّت",
+        "readMore": "عرض الإعلان",
+        "eventsNav": "الفعاليات",
+        "eventsTitle": "جدول الفعاليات والمهرجانات",
+        "eventsSubtitle": "الأنشطة الثقافية القادمة والأسواق الأسبوعية والجولات الإرشادية والمهرجانات المحلية.",
+        "eventsEmpty": "لا توجد فعاليات مجدولة حالياً.",
+        "newEvent": "فعالية جديدة",
+        "addToCalendar": "إضافة إلى التقويم (.ics)",
+        "severity": {
+            "info": "معلومات",
+            "warning": "تنبيه",
+            "urgent": "عاجل"
+        }
     }
 }

@@ -302,5 +302,25 @@
             "suspended": "Suspendido",
             "archived": "Archivado"
         }
+    },
+    "civic": {
+        "announcementsNav": "Avisos",
+        "announcementsTitle": "Avisos y bandos municipales",
+        "announcementsSubtitle": "Comunicados oficiales, horarios especiales y avisos útiles del ayuntamiento.",
+        "announcementsEmpty": "No hay avisos activos en este momento.",
+        "newAnnouncement": "Nuevo aviso",
+        "pinned": "Fijado",
+        "readMore": "Ver aviso",
+        "eventsNav": "Agenda",
+        "eventsTitle": "Agenda y fiestas",
+        "eventsSubtitle": "Próximas actividades culturales, mercados, visitas guiadas y fiestas del municipio.",
+        "eventsEmpty": "No hay eventos programados por ahora.",
+        "newEvent": "Nuevo evento",
+        "addToCalendar": "Añadir al calendario (.ics)",
+        "severity": {
+            "info": "Información",
+            "warning": "Aviso",
+            "urgent": "Urgente"
+        }
     }
 }

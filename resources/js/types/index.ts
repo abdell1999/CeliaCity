@@ -173,6 +173,7 @@ export interface SharedPageProps {
     };
     flash: FlashMessages;
     mapConfig: MapConfig;
+    pinnedAnnouncement?: { id: string; title: string; severity: 'info' | 'warning' | 'urgent' } | null;
 }
 
 export type ItineraryDifficulty = 'easy' | 'moderate' | 'hard';
