@@ -191,7 +191,7 @@ function confirmDelete(): void {
                             v-model="searchQuery"
                             type="search"
                             placeholder="Buscar por nombre, slug o categoría…"
-                            class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] py-2 pr-3 pl-9 text-sm text-[var(--cc-ink)] placeholder:text-[var(--cc-muted)] focus:border-[var(--cc-accent)]"
+                            class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] py-2 pe-3 ps-9 text-sm text-[var(--cc-ink)] placeholder:text-[var(--cc-muted)] focus:border-[var(--cc-accent)]"
                         />
                     </div>
 
@@ -228,7 +228,7 @@ function confirmDelete(): void {
                 </div>
 
                 <div v-else class="overflow-x-auto">
-                    <table class="w-full min-w-[760px] border-collapse text-left text-sm">
+                    <table class="w-full min-w-[760px] border-collapse text-start text-sm">
                         <caption class="sr-only">
                             Listado de lugares de {{ tenantName }}
                         </caption>
@@ -260,7 +260,7 @@ function confirmDelete(): void {
                                 </th>
                                 <th
                                     scope="col"
-                                    class="px-4 py-3 text-right font-mono text-[11px] font-medium tracking-wider text-[var(--cc-muted)] uppercase"
+                                    class="px-4 py-3 text-end font-mono text-[11px] font-medium tracking-wider text-[var(--cc-muted)] uppercase"
                                 >
                                     Acciones
                                 </th>

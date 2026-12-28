@@ -22,7 +22,7 @@ const props = defineProps<{
 }>();
 
 const { tenantUrl } = useTenantUrl();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const tabs = computed<Array<{ value: ModerationStatus; label: string }>>(() => [
     { value: 'pending', label: t('adminPages.pending') },
@@ -60,7 +60,8 @@ function confirmDelete(): void {
 }
 
 function formatDate(iso: string): string {
-    return new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
+    const lang = locale.value === 'ar' ? 'ar-SA' : locale.value === 'en' ? 'en-GB' : 'es-ES';
+    return new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
 }
 </script>
 

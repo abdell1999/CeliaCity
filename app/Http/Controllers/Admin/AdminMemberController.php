@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\AuditLogger;
 use CeliaCity\Identity\Application\AssignTenantMemberRole;
 use CeliaCity\Identity\Application\ListTenantMembers;
 use CeliaCity\Identity\Application\RemoveTenantMember;
@@ -28,6 +29,7 @@ final class AdminMemberController extends Controller
         private readonly ListTenantMembers $listMembers,
         private readonly AssignTenantMemberRole $assignRole,
         private readonly RemoveTenantMember $removeMember,
+        private readonly AuditLogger $audit,
     ) {}
 
     public function index(): Response
@@ -76,6 +78,16 @@ final class AdminMemberController extends Controller
         }
 
         $this->assignRole->execute($tenant->id, UserId::fromString($user->id), $role);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'member.role_assigned',
+            'member',
+            $user->id,
+            $user->name,
+            ['role' => $role->value],
+        );
 
         return redirect()
             ->back()
@@ -108,6 +120,15 @@ final class AdminMemberController extends Controller
         }
 
         $this->removeMember->execute($tenant->id, $targetUserId);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'member.removed',
+            'member',
+            $targetUserId->value(),
+            $targetMember !== null ? $targetMember->name : $targetUserId->value(),
+        );
 
         return redirect()
             ->back()

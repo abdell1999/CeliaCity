@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Api\V1\CategoryApiController;
+use App\Http\Controllers\Api\V1\ItineraryApiController;
 use App\Http\Controllers\Api\V1\OpenApiController;
 use App\Http\Controllers\Api\V1\PlaceApiController;
 use App\Http\Controllers\Api\V1\TenantApiController;
@@ -16,4 +17,6 @@ Route::prefix('v1')
         Route::get('/tenants/{tenant}/categories', [CategoryApiController::class, 'index'])->name('api.v1.categories.index');
         Route::get('/tenants/{tenant}/places', [PlaceApiController::class, 'index'])->name('api.v1.places.index');
         Route::get('/tenants/{tenant}/places/{slug}', [PlaceApiController::class, 'show'])->name('api.v1.places.show');
+        Route::get('/tenants/{tenant}/itineraries', [ItineraryApiController::class, 'index'])->name('api.v1.itineraries.index');
+        Route::get('/tenants/{tenant}/itineraries/{slug}', [ItineraryApiController::class, 'show'])->name('api.v1.itineraries.show');
     });

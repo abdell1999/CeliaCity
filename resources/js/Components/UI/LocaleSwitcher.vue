@@ -18,7 +18,7 @@ function onChange(event: Event): void {
         <select
             :value="preference"
             :aria-label="t('nav.language')"
-            class="h-9 cursor-pointer appearance-none rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] pl-8 pr-3 text-xs font-medium text-[var(--cc-ink)] transition-colors hover:bg-[var(--cc-surface-muted)]"
+            class="h-9 cursor-pointer appearance-none rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] ps-8 pe-3 text-xs font-medium text-[var(--cc-ink)] transition-colors hover:bg-[var(--cc-surface-muted)]"
             @change="onChange"
         >
             <option :value="systemValue">{{ t('nav.systemLanguage') }}</option>

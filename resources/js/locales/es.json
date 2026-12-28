@@ -15,7 +15,9 @@
         "allTowns": "Todos los municipios",
         "language": "Idioma",
         "systemLanguage": "Automático",
-        "routes": "Rutas"
+        "routes": "Rutas",
+        "platformNav": "Navegación de plataforma",
+        "mainNav": "Navegación principal"
     },
     "theme": {
         "toLight": "Activar modo claro",
@@ -94,7 +96,9 @@
         "contactSend": "Enviar mensaje",
         "contactSending": "Enviando…",
         "editComment": "Editar comentario",
-        "deleteComment": "Eliminar comentario"
+        "deleteComment": "Eliminar comentario",
+        "footerTagline": "Guía municipal abierta · CeliaCity",
+        "defaultTagline": "Guía municipal abierta de {name}."
     },
     "auth": {
         "loginTitle": "Iniciar sesión",
@@ -267,7 +271,8 @@
             "easy": "Fácil",
             "moderate": "Media",
             "hard": "Exigente"
-        }
+        },
+        "viewRoutesCta": "Ver rutas guiadas"
     },
     "audit": {
         "title": "Registro de actividad editorial",

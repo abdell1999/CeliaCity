@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Tenant;
 use App\Http\Controllers\Controller;
 use CeliaCity\Catalog\Application\ListCategories;
 use CeliaCity\Catalog\Application\ListPlaces;
+use CeliaCity\Catalog\Domain\ItineraryRepository;
 use CeliaCity\Catalog\Domain\PlaceStatus;
 use CeliaCity\Tenancy\Infrastructure\Context\TenantContext;
 use Illuminate\Http\Response;
@@ -17,6 +18,7 @@ final class SitemapController extends Controller
         private readonly TenantContext $tenantContext,
         private readonly ListPlaces $listPlaces,
         private readonly ListCategories $listCategories,
+        private readonly ItineraryRepository $itineraries,
     ) {}
 
     public function __invoke(): Response
@@ -26,6 +28,7 @@ final class SitemapController extends Controller
         $urls = [
             route('tenant.home'),
             route('tenant.guide'),
+            route('tenant.itineraries.index'),
             route('tenant.contact.show'),
         ];
 
@@ -35,6 +38,10 @@ final class SitemapController extends Controller
 
         foreach ($this->listPlaces->execute($tenant->id, status: PlaceStatus::Published) as $place) {
             $urls[] = route('tenant.places.show', ['slug' => $place->slug->value()]);
+        }
+
+        foreach ($this->itineraries->listForTenant($tenant->id, publishedOnly: true) as $itinerary) {
+            $urls[] = route('tenant.itineraries.show', ['slug' => $itinerary->slug->value()]);
         }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n"

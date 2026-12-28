@@ -150,7 +150,7 @@ function isActive(href: string, exact: boolean): boolean {
 
 <template>
     <div class="flex min-h-screen flex-col bg-[var(--cc-bg)] text-[var(--cc-ink)]">
-        <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+        <a href="#main-content" class="skip-link">{{ t('nav.skipToMain') }}</a>
 
         <header
             class="sticky top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-[var(--cc-border)] bg-[var(--cc-surface)] px-4 sm:px-6"
@@ -202,7 +202,7 @@ function isActive(href: string, exact: boolean): boolean {
 
                 <div
                     v-if="user"
-                    class="flex items-center gap-2 border-l border-[var(--cc-border)] pl-2 sm:gap-3 sm:pl-3"
+                    class="flex items-center gap-2 border-s border-[var(--cc-border)] ps-2 sm:gap-3 sm:ps-3"
                 >
                     <span class="hidden max-w-[10rem] truncate text-sm text-[var(--cc-muted)] md:inline">
                         {{ user.name }}
@@ -212,7 +212,7 @@ function isActive(href: string, exact: boolean): boolean {
                         as="button"
                         href="/logout"
                         class="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--cc-radius)] px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-[var(--cc-muted)] transition-colors hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]"
-                        aria-label="Cerrar sesión"
+                        :aria-label="t('nav.logout')"
                     >
                         <LogOut class="h-4 w-4" aria-hidden="true" />
                         <span class="hidden sm:inline">Salir</span>
@@ -233,10 +233,10 @@ function isActive(href: string, exact: boolean): boolean {
                 id="admin-sidebar"
                 :class="[
                     drawerOpen ? 'flex translate-x-0' : 'hidden lg:flex',
-                    'fixed inset-y-14 left-0 z-30 w-60 shrink-0 flex-col border-r border-[var(--cc-border)] bg-[var(--cc-surface)] lg:static lg:inset-auto',
+                    'fixed inset-y-14 left-0 z-30 w-60 shrink-0 flex-col border-e border-[var(--cc-border)] bg-[var(--cc-surface)] lg:static lg:inset-auto',
                 ]"
             >
-                <nav aria-label="Navegación del panel" class="flex flex-1 flex-col gap-5 p-3">
+                <nav :aria-label="t('admin.sidebarLabel')" class="flex flex-1 flex-col gap-5 p-3">
                     <div>
                         <p class="mb-2 px-3 font-mono text-[11px] font-medium tracking-wider text-[var(--cc-muted)] uppercase">
                             Contenido

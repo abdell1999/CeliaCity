@@ -14,7 +14,7 @@ use Inertia\Response;
 final class AdminAuditLogController extends Controller
 {
     /** @var list<string> */
-    private const array SUBJECT_TYPES = ['place', 'category', 'itinerary', 'settings'];
+    private const array SUBJECT_TYPES = ['place', 'category', 'itinerary', 'media', 'comment', 'member', 'settings', 'tenant'];
 
     public function __construct(
         private readonly TenantContext $tenantContext,

@@ -41,7 +41,7 @@ function isActive(href: string): boolean {
 
 <template>
     <div class="flex min-h-screen flex-col bg-[var(--cc-bg)] text-[var(--cc-ink)]">
-        <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+        <a href="#main-content" class="skip-link">{{ t('nav.skipToMain') }}</a>
 
         <header
             class="sticky top-0 z-40 border-b border-[var(--cc-border)] bg-[var(--cc-surface)]/95 backdrop-blur-sm"
@@ -58,7 +58,7 @@ function isActive(href: string): boolean {
                     <span>CeliaCity</span>
                 </Link>
 
-                <nav aria-label="Navegación de plataforma" class="hidden items-center gap-1 sm:flex">
+                <nav :aria-label="t('nav.platformNav')" class="hidden items-center gap-1 sm:flex">
                     <template v-if="user">
                         <Link
                             v-if="user.isSuperAdmin"
@@ -110,13 +110,13 @@ function isActive(href: string): boolean {
                         <Link
                             href="/register"
                             :aria-current="isActive('/register') ? 'page' : undefined"
-                            class="ml-1 rounded-[var(--cc-radius)] border border-transparent bg-[var(--cc-accent)] px-3 py-1.5 text-sm font-medium text-[var(--cc-accent-ink)] transition-colors hover:bg-[var(--cc-accent-hover)]"
+                            class="ms-1 rounded-[var(--cc-radius)] border border-transparent bg-[var(--cc-accent)] px-3 py-1.5 text-sm font-medium text-[var(--cc-accent-ink)] transition-colors hover:bg-[var(--cc-accent-hover)]"
                         >
                             {{ t('nav.register') }}
                         </Link>
                     </template>
 
-                    <div class="ml-2 border-l border-[var(--cc-border)] pl-3">
+                    <div class="ms-2 border-s border-[var(--cc-border)] ps-3">
                         <LocaleSwitcher />
                 <ThemeToggle />
                     </div>
@@ -142,7 +142,7 @@ function isActive(href: string): boolean {
             <nav
                 v-if="mobileMenuOpen"
                 id="platform-mobile-nav"
-                aria-label="Navegación móvil de plataforma"
+                :aria-label="t('nav.platformNav')"
                 class="border-t border-[var(--cc-border)] bg-[var(--cc-surface)] px-4 py-3 sm:hidden"
             >
                 <div class="flex flex-col gap-1">
@@ -163,7 +163,7 @@ function isActive(href: string): boolean {
                             method="post"
                             as="button"
                             href="/logout"
-                            class="w-full cursor-pointer rounded-[var(--cc-radius)] px-3 py-2 text-left text-sm font-medium text-[var(--cc-muted)] transition-colors hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]"
+                            class="w-full cursor-pointer rounded-[var(--cc-radius)] px-3 py-2 text-start text-sm font-medium text-[var(--cc-muted)] transition-colors hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]"
                         >
                             {{ t('nav.logout') }}
                         </Link>

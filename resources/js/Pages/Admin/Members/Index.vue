@@ -110,13 +110,13 @@ function confirmDelete(): void {
 
             <AppCard :padded="false">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm">
+                    <table class="w-full text-start text-sm">
                         <thead class="border-b border-[var(--cc-border)] bg-[var(--cc-surface-muted)] text-xs font-semibold uppercase tracking-wider text-[var(--cc-muted)]">
                             <tr>
                                 <th scope="col" class="px-4 py-3">Nombre</th>
                                 <th scope="col" class="px-4 py-3">Correo</th>
                                 <th scope="col" class="px-4 py-3">Rol</th>
-                                <th scope="col" class="px-4 py-3 text-right">Acciones</th>
+                                <th scope="col" class="px-4 py-3 text-end">{{ t('adminPages.actions') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-[var(--cc-border)]">
@@ -128,7 +128,7 @@ function confirmDelete(): void {
                                         {{ roleLabels[member.role] }}
                                     </AppBadge>
                                 </td>
-                                <td class="px-4 py-3 text-right">
+                                <td class="px-4 py-3 text-end">
                                     <AppButton size="sm" variant="danger" @click="deletingMember = member">
                                         <Trash2 class="size-3.5" aria-hidden="true" />
                                         Quitar

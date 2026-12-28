@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\V1;
 
+use CeliaCity\Catalog\Domain\Itinerary;
 use CeliaCity\Catalog\Domain\Place;
 use CeliaCity\Shared\Domain\Exception\InvalidValueObjectException;
 use CeliaCity\Shared\Domain\ValueObject\Slug;
@@ -105,5 +106,28 @@ final readonly class ApiContext
         $prefixString = is_string($prefix) ? trim($prefix, '/') : 't';
 
         return url(sprintf('/%s/%s/lugares/%s/gpx', $prefixString, $tenant->slug->value(), $place->slug->value()));
+    }
+
+    public function itineraryGpxUrl(Tenant $tenant, Itinerary $itinerary): string
+    {
+        $mode = config('tenancy.mode', 'path');
+
+        if ($mode === 'subdomain') {
+            return route('tenant.itineraries.gpx', [
+                'tenant' => $tenant->slug->value(),
+                'slug' => $itinerary->slug->value(),
+            ]);
+        }
+
+        if ($mode === 'single') {
+            return route('tenant.itineraries.gpx', [
+                'slug' => $itinerary->slug->value(),
+            ]);
+        }
+
+        $prefix = config('tenancy.path_prefix', 't');
+        $prefixString = is_string($prefix) ? trim($prefix, '/') : 't';
+
+        return url(sprintf('/%s/%s/rutas/%s/gpx', $prefixString, $tenant->slug->value(), $itinerary->slug->value()));
     }
 }

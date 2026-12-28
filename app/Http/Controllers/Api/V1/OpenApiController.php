@@ -85,6 +85,35 @@ final class OpenApiController extends Controller
                         ],
                     ],
                 ],
+                '/tenants/{tenant}/itineraries' => [
+                    'get' => [
+                        'summary' => 'List published guided itineraries for a municipality',
+                        'operationId' => 'listItineraries',
+                        'parameters' => [
+                            ['name' => 'tenant', 'in' => 'path', 'required' => true, 'schema' => ['type' => 'string']],
+                            ['name' => 'locale', 'in' => 'query', 'required' => false, 'schema' => ['type' => 'string', 'enum' => ['es', 'en', 'ar']]],
+                        ],
+                        'responses' => [
+                            '200' => ['description' => 'List of published itineraries with GPX URL.'],
+                            '404' => ['description' => 'Municipality not found or inactive.'],
+                        ],
+                    ],
+                ],
+                '/tenants/{tenant}/itineraries/{slug}' => [
+                    'get' => [
+                        'summary' => 'Get published itinerary detail with ordered stops',
+                        'operationId' => 'getItinerary',
+                        'parameters' => [
+                            ['name' => 'tenant', 'in' => 'path', 'required' => true, 'schema' => ['type' => 'string']],
+                            ['name' => 'slug', 'in' => 'path', 'required' => true, 'schema' => ['type' => 'string']],
+                            ['name' => 'locale', 'in' => 'query', 'required' => false, 'schema' => ['type' => 'string', 'enum' => ['es', 'en', 'ar']]],
+                        ],
+                        'responses' => [
+                            '200' => ['description' => 'Itinerary detail with ordered localized stops and GPX URL.'],
+                            '404' => ['description' => 'Municipality or itinerary not found.'],
+                        ],
+                    ],
+                ],
             ],
         ];
 

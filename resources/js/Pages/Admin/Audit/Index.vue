@@ -32,6 +32,9 @@ const filters = computed(() => [
     { key: 'place', label: t('admin.places'), href: tenantUrl('/admin/actividad?type=place') },
     { key: 'category', label: t('admin.categories'), href: tenantUrl('/admin/actividad?type=category') },
     { key: 'itinerary', label: t('admin.routes'), href: tenantUrl('/admin/actividad?type=itinerary') },
+    { key: 'media', label: t('admin.media'), href: tenantUrl('/admin/actividad?type=media') },
+    { key: 'comment', label: t('admin.comments'), href: tenantUrl('/admin/actividad?type=comment') },
+    { key: 'member', label: t('admin.members'), href: tenantUrl('/admin/actividad?type=member') },
     { key: 'settings', label: t('admin.settings'), href: tenantUrl('/admin/actividad?type=settings') },
 ]);
 

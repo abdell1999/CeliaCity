@@ -186,7 +186,7 @@ function toggleCategory(categoryId: string | null): void {
                         v-model="searchQuery"
                         type="search"
                         :placeholder="t('common.searchPlaceholder')"
-                        class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] py-2 pr-9 pl-9 text-sm text-[var(--cc-ink)] placeholder:text-[var(--cc-muted)] focus:border-[var(--cc-accent)]"
+                        class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] py-2 pe-9 ps-9 text-sm text-[var(--cc-ink)] placeholder:text-[var(--cc-muted)] focus:border-[var(--cc-accent)]"
                     />
                     <button
                         v-if="searchQuery"
@@ -254,7 +254,7 @@ function toggleCategory(categoryId: string | null): void {
                                 v-model="searchQuery"
                                 type="search"
                                 :placeholder="t('common.searchPlaceholder')"
-                                class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] py-2 pr-9 pl-9 text-sm text-[var(--cc-ink)] placeholder:text-[var(--cc-muted)] focus:border-[var(--cc-accent)]"
+                                class="w-full rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] py-2 pe-9 ps-9 text-sm text-[var(--cc-ink)] placeholder:text-[var(--cc-muted)] focus:border-[var(--cc-accent)]"
                             />
                             <button
                                 v-if="searchQuery"
@@ -318,7 +318,7 @@ function toggleCategory(categoryId: string | null): void {
 
                     <ul
                         v-if="filteredPlaces.length > 0"
-                        class="flex flex-col gap-2.5 lg:max-h-[540px] lg:overflow-y-auto lg:pr-1"
+                        class="flex flex-col gap-2.5 lg:max-h-[540px] lg:overflow-y-auto lg:pe-1"
                     >
                         <li v-for="place in filteredPlaces" :key="place.id">
                             <article
@@ -340,7 +340,7 @@ function toggleCategory(categoryId: string | null): void {
                                 <button
                                     type="button"
                                     :aria-pressed="selectedPlaceId === place.id"
-                                    class="flex w-full cursor-pointer items-start gap-3 p-3.5 text-left"
+                                    class="flex w-full cursor-pointer items-start gap-3 p-3.5 text-start"
                                     @click="handleSelectPlaceFromList(place.id)"
                                 >
                                     <div

@@ -136,14 +136,14 @@ const { t } = useI18n();
                 </div>
 
                 <div v-else class="overflow-x-auto">
-                    <table class="w-full text-left text-sm">
+                    <table class="w-full text-start text-sm">
                         <thead class="border-b border-[var(--cc-border)] bg-[var(--cc-surface-muted)] text-xs font-semibold uppercase tracking-wider text-[var(--cc-muted)]">
                             <tr>
                                 <th scope="col" class="px-4 py-3">{{ t('adminPages.name') }}</th>
                                 <th scope="col" class="px-4 py-3">Slug</th>
                                 <th scope="col" class="px-4 py-3">Icono</th>
                                 <th scope="col" class="px-4 py-3">{{ t('adminPages.order') }}</th>
-                                <th scope="col" class="px-4 py-3 text-right">{{ t('adminPages.actions') }}</th>
+                                <th scope="col" class="px-4 py-3 text-end">{{ t('adminPages.actions') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-[var(--cc-border)]">

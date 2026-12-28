@@ -15,7 +15,9 @@
         "allTowns": "جميع البلديات",
         "language": "اللغة",
         "systemLanguage": "تلقائي",
-        "routes": "المسارات"
+        "routes": "المسارات",
+        "platformNav": "تنقّل المنصة",
+        "mainNav": "التنقّل الرئيسي"
     },
     "theme": {
         "toLight": "تفعيل الوضع الفاتح",
@@ -94,7 +96,9 @@
         "contactSend": "إرسال الرسالة",
         "contactSending": "جارٍ الإرسال…",
         "editComment": "تعديل التعليق",
-        "deleteComment": "حذف التعليق"
+        "deleteComment": "حذف التعليق",
+        "footerTagline": "دليل بلدي مفتوح · CeliaCity",
+        "defaultTagline": "دليل بلدي مفتوح لـ {name}."
     },
     "auth": {
         "loginTitle": "تسجيل الدخول",
@@ -267,7 +271,8 @@
             "easy": "سهل",
             "moderate": "متوسط",
             "hard": "صعب"
-        }
+        },
+        "viewRoutesCta": "استعراض المسارات"
     },
     "audit": {
         "title": "سجل النشاط التحريري",

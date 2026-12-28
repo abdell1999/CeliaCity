@@ -15,7 +15,9 @@
         "allTowns": "All municipalities",
         "language": "Language",
         "systemLanguage": "Automatic",
-        "routes": "Routes"
+        "routes": "Routes",
+        "platformNav": "Platform navigation",
+        "mainNav": "Main navigation"
     },
     "theme": {
         "toLight": "Switch to light mode",
@@ -94,7 +96,9 @@
         "contactSend": "Send message",
         "contactSending": "Sending…",
         "editComment": "Edit comment",
-        "deleteComment": "Delete comment"
+        "deleteComment": "Delete comment",
+        "footerTagline": "Open municipal guide · CeliaCity",
+        "defaultTagline": "Open municipal guide for {name}."
     },
     "auth": {
         "loginTitle": "Sign in",
@@ -267,7 +271,8 @@
             "easy": "Easy",
             "moderate": "Moderate",
             "hard": "Challenging"
-        }
+        },
+        "viewRoutesCta": "Browse guided routes"
     },
     "audit": {
         "title": "Editorial activity log",

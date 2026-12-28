@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Presenters\CatalogPresenter;
 use App\Models\User;
+use App\Support\AuditLogger;
 use CeliaCity\Community\Application\DeleteComment;
 use CeliaCity\Community\Application\ListModerationQueue;
 use CeliaCity\Community\Application\ModerateComment;
@@ -30,6 +31,7 @@ final class AdminCommentController extends Controller
         private readonly ModerateComment $moderateComment,
         private readonly DeleteComment $deleteComment,
         private readonly CatalogPresenter $presenter,
+        private readonly AuditLogger $audit,
     ) {}
 
     public function index(Request $request): Response
@@ -85,6 +87,15 @@ final class AdminCommentController extends Controller
             moderatorId: UserId::fromString($user->id),
             decision: $decision,
         );
+        $this->audit->record(
+            $tenant->id,
+            $user,
+            'comment.moderated',
+            'comment',
+            $commentId->value(),
+            $commentId->value(),
+            ['decision' => $decision->value],
+        );
 
         return redirect()
             ->back()
@@ -102,6 +113,14 @@ final class AdminCommentController extends Controller
             commentId: $commentId,
             actorId: UserId::fromString($user->id),
             canModerate: true,
+        );
+        $this->audit->record(
+            $tenant->id,
+            $user,
+            'comment.deleted',
+            'comment',
+            $commentId->value(),
+            $commentId->value(),
         );
 
         return redirect()

@@ -115,7 +115,7 @@ function isSimpleActive(href: string): boolean {
 
 <template>
     <div class="flex min-h-screen flex-col bg-[var(--cc-bg)] text-[var(--cc-ink)]">
-        <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+        <a href="#main-content" class="skip-link">{{ t('nav.skipToMain') }}</a>
 
         <header
             class="sticky top-0 z-40 border-b border-[var(--cc-border)] bg-[var(--cc-surface)]/95 backdrop-blur-sm"
@@ -134,7 +134,7 @@ function isSimpleActive(href: string): boolean {
                     </span>
                 </Link>
 
-                <nav aria-label="Navegación principal" class="hidden items-center gap-1 md:flex">
+                <nav :aria-label="t('nav.mainNav')" class="hidden items-center gap-1 md:flex">
                     <Link
                         v-for="item in navLinks"
                         :key="item.href"
@@ -176,7 +176,7 @@ function isSimpleActive(href: string): boolean {
                             href="/logout"
                             class="cursor-pointer rounded-[var(--cc-radius)] px-3 py-1.5 text-sm font-medium whitespace-nowrap text-[var(--cc-muted)] transition-colors hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]"
                         >
-                            Cerrar sesión
+                            {{ t('nav.logout') }}
                         </Link>
                     </template>
                     <template v-else>
@@ -189,7 +189,7 @@ function isSimpleActive(href: string): boolean {
                         </Link>
                     </template>
 
-                    <div class="ml-2">
+                    <div class="ms-2">
                         <LocaleSwitcher />
                 <ThemeToggle />
                     </div>
@@ -215,7 +215,7 @@ function isSimpleActive(href: string): boolean {
             <nav
                 v-if="mobileMenuOpen"
                 id="tenant-mobile-nav"
-                aria-label="Navegación móvil del municipio"
+                :aria-label="t('nav.mainNav')"
                 class="border-t border-[var(--cc-border)] bg-[var(--cc-surface)] px-4 py-3 md:hidden"
             >
                 <div class="flex flex-col gap-1">
@@ -258,9 +258,9 @@ function isSimpleActive(href: string): boolean {
                             method="post"
                             as="button"
                             href="/logout"
-                            class="w-full cursor-pointer rounded-[var(--cc-radius)] px-3 py-2 text-left text-sm font-medium text-[var(--cc-muted)] transition-colors hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]"
+                            class="w-full cursor-pointer rounded-[var(--cc-radius)] px-3 py-2 text-start text-sm font-medium text-[var(--cc-muted)] transition-colors hover:bg-[var(--cc-surface-muted)] hover:text-[var(--cc-ink)]"
                         >
-                            Cerrar sesión
+                            {{ t('nav.logout') }}
                         </Link>
                     </template>
                     <template v-else>
@@ -306,7 +306,7 @@ function isSimpleActive(href: string): boolean {
                         class="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--cc-muted)] transition-colors hover:text-[var(--cc-ink)]"
                     >
                         <ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Volver a la plataforma CeliaCity</span>
+                        <span>{{ t('nav.allTowns') }}</span>
                     </Link>
                     <nav :aria-label="t('legal.navLabel')" class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--cc-muted)]">
                         <Link href="/legal/aviso-legal" class="transition-colors hover:text-[var(--cc-ink)] hover:underline underline-offset-4">
@@ -327,7 +327,7 @@ function isSimpleActive(href: string): boolean {
                         </button>
                     </nav>
                     <p class="font-mono text-xs text-[var(--cc-muted)]">
-                        Guía municipal abierta · CeliaCity
+                        {{ t('tenant.footerTagline') }}
                     </p>
                 </div>
             </div>

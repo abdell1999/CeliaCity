@@ -93,6 +93,22 @@ final class PlaceShowController extends Controller
         if ($place->phone !== null) {
             $jsonLd['telephone'] = $place->phone;
         }
+        if ($place->openingHours !== null) {
+            $jsonLd['openingHours'] = $place->openingHours;
+        }
+        $amenities = [];
+        if ($place->wheelchairAccessible) {
+            $amenities[] = ['@type' => 'LocationFeatureSpecification', 'name' => 'Wheelchair accessible', 'value' => true];
+        }
+        if ($place->hasParking) {
+            $amenities[] = ['@type' => 'LocationFeatureSpecification', 'name' => 'Parking available', 'value' => true];
+        }
+        if ($place->hasAudioGuide) {
+            $amenities[] = ['@type' => 'LocationFeatureSpecification', 'name' => 'Audio guide', 'value' => true];
+        }
+        if ($amenities !== []) {
+            $jsonLd['amenityFeature'] = $amenities;
+        }
 
         $seo = [
             'title' => "{$place->name} · {$tenant->name}",

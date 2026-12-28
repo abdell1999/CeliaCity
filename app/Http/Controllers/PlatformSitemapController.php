@@ -15,7 +15,12 @@ final class PlatformSitemapController extends Controller
 
     public function sitemap(): Response
     {
-        $urls = [url('/')];
+        $urls = [
+            url('/'),
+            url('/legal/aviso-legal'),
+            url('/legal/privacidad'),
+            url('/legal/cookies'),
+        ];
         $mode = (string) config('tenancy.mode', 'path');
         $prefix = trim((string) config('tenancy.path_prefix', 't'), '/');
         $baseDomain = (string) config('tenancy.base_domain', 'celiacity.localhost');
@@ -30,6 +35,7 @@ final class PlatformSitemapController extends Controller
             } else {
                 $urls[] = url("/{$prefix}/{$slug}");
                 $urls[] = url("/{$prefix}/{$slug}/guia");
+                $urls[] = url("/{$prefix}/{$slug}/rutas");
             }
         }
 
@@ -57,6 +63,7 @@ final class PlatformSitemapController extends Controller
             'Allow: /',
             'Disallow: /admin',
             'Disallow: /t/*/admin',
+            'Disallow: /superadmin',
             'Disallow: /login',
             'Disallow: /register',
             'Disallow: /perfil',

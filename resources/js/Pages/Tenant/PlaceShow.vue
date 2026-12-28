@@ -33,7 +33,7 @@ import {
 } from 'lucide-vue-next';
 import { computed, ref, watch } from 'vue';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 export interface PlaceShowProps {
     place: PlaceDetail;
     comments: CommentView[];
@@ -199,8 +199,9 @@ const averageRating = computed(() => {
     return total / props.comments.length;
 });
 
-const dateFormatter = new Intl.DateTimeFormat('es-ES', {
-    dateStyle: 'medium',
+const dateFormatter = computed(() => {
+    const lang = locale.value === 'ar' ? 'ar-SA' : locale.value === 'en' ? 'en-GB' : 'es-ES';
+    return new Intl.DateTimeFormat(lang, { dateStyle: 'medium' });
 });
 
 function formatDate(isoDate: string): string {
@@ -209,7 +210,7 @@ function formatDate(isoDate: string): string {
         return isoDate;
     }
 
-    return dateFormatter.format(parsed);
+    return dateFormatter.value.format(parsed);
 }
 
 function isCommentOwner(comment: CommentView): boolean {

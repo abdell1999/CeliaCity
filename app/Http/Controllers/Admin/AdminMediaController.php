@@ -6,6 +6,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Presenters\CatalogPresenter;
+use App\Models\User;
+use App\Support\AuditLogger;
 use CeliaCity\Catalog\Application\ListPlaces;
 use CeliaCity\Catalog\Domain\Place;
 use CeliaCity\Catalog\Domain\PlaceId;
@@ -36,6 +38,7 @@ final class AdminMediaController extends Controller
         private readonly ReorderPlaceMedia $reorderMedia,
         private readonly DeleteMediaAsset $deleteMedia,
         private readonly CatalogPresenter $presenter,
+        private readonly AuditLogger $audit,
     ) {}
 
     public function index(): Response
@@ -83,6 +86,15 @@ final class AdminMediaController extends Controller
         $asset = $this->uploader->upload($file, $tenant->id, $altText, $placeId);
 
         ProcessUploadedImageJob::dispatch($tenant->id->value(), $asset->id->value());
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'media.uploaded',
+            'media',
+            $asset->id->value(),
+            $asset->altText,
+        );
 
         return redirect()
             ->back()
@@ -148,6 +160,15 @@ final class AdminMediaController extends Controller
         $mediaId = $this->parseMediaId($request, 'mediaId');
 
         $this->deleteMedia->execute($tenant->id, $mediaId);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'media.deleted',
+            'media',
+            $mediaId->value(),
+            $mediaId->value(),
+        );
 
         return redirect()
             ->back()

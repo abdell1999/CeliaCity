@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Controllers\SuperAdmin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
+use App\Support\AuditLogger;
 use CeliaCity\Shared\Application\IdGenerator;
 use CeliaCity\Shared\Domain\Exception\InvalidValueObjectException;
 use CeliaCity\Shared\Domain\ValueObject\EmailAddress;
@@ -27,6 +29,7 @@ final class TenantController extends Controller
     public function __construct(
         private readonly TenantRepository $tenants,
         private readonly IdGenerator $ids,
+        private readonly AuditLogger $audit,
     ) {}
 
     public function index(): Response
@@ -100,6 +103,16 @@ final class TenantController extends Controller
         );
 
         $this->tenants->save($tenant);
+        $actor = $request->user();
+        $this->audit->record(
+            $tenant->id,
+            $actor instanceof User ? $actor : null,
+            'tenant.created',
+            'tenant',
+            $tenant->id->value(),
+            $tenant->name,
+            ['theme' => $tenant->theme->value, 'status' => $tenant->status->value],
+        );
 
         return redirect()
             ->back()
@@ -144,6 +157,16 @@ final class TenantController extends Controller
         );
 
         $this->tenants->save($updated);
+        $actor = $request->user();
+        $this->audit->record(
+            $updated->id,
+            $actor instanceof User ? $actor : null,
+            'tenant.updated',
+            'tenant',
+            $updated->id->value(),
+            $updated->name,
+            ['theme' => $updated->theme->value, 'status' => $updated->status->value],
+        );
 
         return redirect()
             ->back()

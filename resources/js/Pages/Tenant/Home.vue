@@ -39,7 +39,7 @@ const metaDescription = computed(
         tenant.value?.settings.seoDescription ||
         tenant.value?.settings.shortDescription ||
         tenant.value?.tagline ||
-        `Guía municipal abierta de ${tenantName.value}.`,
+        t('tenant.defaultTagline', { name: tenantName.value }),
 );
 
 const coordsLabel = computed(() => {
@@ -309,6 +309,12 @@ const hasEditorialSection = computed(() => {
                             <MapIcon class="h-4 w-4" aria-hidden="true" />
                             <span>{{ t('tenant.exploreMap') }}</span>
                             <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                        <Link
+                            :href="tenantUrl('/rutas')"
+                            class="inline-flex items-center justify-center gap-2 rounded-[var(--cc-radius)] border border-[var(--cc-border)] bg-[var(--cc-surface)] px-4 py-2 text-sm font-medium text-[var(--cc-ink)] transition-colors hover:bg-[var(--cc-surface-muted)]"
+                        >
+                            <span>{{ t('itineraries.viewRoutesCta') }}</span>
                         </Link>
                         <Link
                             :href="tenantUrl('/contacto')"
