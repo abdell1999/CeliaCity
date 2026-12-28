@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\AdminItineraryController;
 use App\Http\Controllers\Admin\AdminMediaController;
 use App\Http\Controllers\Admin\AdminMemberController;
 use App\Http\Controllers\Admin\AdminPlaceController;
+use App\Http\Controllers\Admin\AdminServiceController;
 use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\LegalController;
@@ -29,6 +30,8 @@ use App\Http\Controllers\Tenant\ItineraryController;
 use App\Http\Controllers\Tenant\PlaceGpxController;
 use App\Http\Controllers\Tenant\PlaceQrController;
 use App\Http\Controllers\Tenant\PlaceShowController;
+use App\Http\Controllers\Tenant\SearchController;
+use App\Http\Controllers\Tenant\ServiceDirectoryController;
 use App\Http\Controllers\Tenant\SitemapController;
 use App\Http\Controllers\Tenant\TenantHomeController;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +45,8 @@ $registerTenantRoutes = static function (): void {
     Route::get('/avisos', [AnnouncementController::class, 'index'])->name('tenant.announcements.index');
     Route::get('/agenda', [EventController::class, 'index'])->name('tenant.events.index');
     Route::get('/agenda/{slug}/ics', [EventController::class, 'ics'])->name('tenant.events.ics');
+    Route::get('/servicios', ServiceDirectoryController::class)->name('tenant.services.index');
+    Route::get('/buscar', SearchController::class)->name('tenant.search');
     Route::get('/lugares/{slug}', PlaceShowController::class)->name('tenant.places.show');
     Route::get('/lugares/{slug}/qr', PlaceQrController::class)->name('tenant.places.qr');
     Route::get('/lugares/{slug}/gpx', PlaceGpxController::class)->name('tenant.places.gpx');
@@ -93,6 +98,11 @@ $registerTenantRoutes = static function (): void {
         Route::post('/agenda', [AdminEventController::class, 'store'])->name('admin.events.store');
         Route::put('/agenda/{id}', [AdminEventController::class, 'update'])->name('admin.events.update');
         Route::delete('/agenda/{id}', [AdminEventController::class, 'destroy'])->name('admin.events.destroy');
+
+        Route::get('/servicios', [AdminServiceController::class, 'index'])->name('admin.services.index');
+        Route::post('/servicios', [AdminServiceController::class, 'store'])->name('admin.services.store');
+        Route::put('/servicios/{id}', [AdminServiceController::class, 'update'])->name('admin.services.update');
+        Route::delete('/servicios/{id}', [AdminServiceController::class, 'destroy'])->name('admin.services.destroy');
 
         Route::get('/recursos', [AdminMediaController::class, 'index'])->name('admin.media.index');
         Route::post('/recursos', [AdminMediaController::class, 'store'])

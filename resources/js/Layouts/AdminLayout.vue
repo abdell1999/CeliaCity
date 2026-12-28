@@ -14,6 +14,7 @@ import {
     Calendar,
     History,
     Megaphone,
+    Phone,
     LayoutDashboard,
     Route,
     LogOut,
@@ -115,6 +116,12 @@ const contentNavItems = computed(() => [
         label: t('civic.announcementsNav'),
         href: tenantUrl('/admin/avisos'),
         icon: Megaphone,
+        exact: false,
+    },
+    {
+        label: t('services.nav'),
+        href: tenantUrl('/admin/servicios'),
+        icon: Phone,
         exact: false,
     },
     {

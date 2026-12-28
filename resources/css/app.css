@@ -201,3 +201,27 @@
     border-top: 1px solid var(--cc-border);
     margin: 1.75em 0;
 }
+
+@media print {
+    header,
+    footer,
+    nav,
+    .skip-link,
+    [role="region"][aria-label*="privacidad" i],
+    [role="region"][aria-label*="privacy" i] {
+        display: none !important;
+    }
+
+    body,
+    main {
+        background: #ffffff !important;
+        color: #111111 !important;
+        padding: 0 !important;
+        max-width: none !important;
+    }
+
+    a {
+        text-decoration: none !important;
+        color: inherit !important;
+    }
+}

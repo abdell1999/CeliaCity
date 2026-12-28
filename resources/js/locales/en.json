@@ -322,5 +322,25 @@
             "warning": "Notice",
             "urgent": "Urgent"
         }
+    },
+    "services": {
+        "nav": "Services",
+        "title": "Useful contacts & services",
+        "subtitle": "Official directory for emergencies, town hall services, culture, and public utilities.",
+        "newService": "New service",
+        "categories": {
+            "emergency": "Emergency",
+            "health": "Health",
+            "municipal": "Town hall",
+            "culture": "Culture",
+            "transport": "Transport"
+        }
+    },
+    "search": {
+        "nav": "Search",
+        "title": "Municipality search",
+        "placeholder": "Search places, routes, events, or notices…",
+        "submit": "Search",
+        "empty": "No results found for “{q}”."
     }
 }

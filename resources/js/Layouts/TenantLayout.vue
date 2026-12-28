@@ -78,6 +78,8 @@ const navLinks = computed(() => {
         { label: t('nav.routes'), href: tenantUrl('/rutas'), match: 'prefix' as const },
         { label: t('civic.eventsNav'), href: tenantUrl('/agenda'), match: 'prefix' as const },
         { label: t('civic.announcementsNav'), href: tenantUrl('/avisos'), match: 'prefix' as const },
+        { label: t('services.nav'), href: tenantUrl('/servicios'), match: 'prefix' as const },
+        { label: t('search.nav'), href: tenantUrl('/buscar'), match: 'prefix' as const },
         { label: t('nav.contact'), href: tenantUrl('/contacto'), match: 'prefix' as const },
     ];
 

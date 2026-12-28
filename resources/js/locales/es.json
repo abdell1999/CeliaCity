@@ -322,5 +322,25 @@
             "warning": "Aviso",
             "urgent": "Urgente"
         }
+    },
+    "services": {
+        "nav": "Servicios",
+        "title": "Teléfonos y servicios útiles",
+        "subtitle": "Directorio oficial de emergencias, atención municipal, cultura y servicios públicos.",
+        "newService": "Nuevo servicio",
+        "categories": {
+            "emergency": "Emergencias",
+            "health": "Salud",
+            "municipal": "Ayuntamiento",
+            "culture": "Cultura",
+            "transport": "Transporte"
+        }
+    },
+    "search": {
+        "nav": "Buscar",
+        "title": "Buscador del municipio",
+        "placeholder": "Buscar lugares, rutas, eventos o avisos…",
+        "submit": "Buscar",
+        "empty": "No se encontraron resultados para «{q}»."
     }
 }

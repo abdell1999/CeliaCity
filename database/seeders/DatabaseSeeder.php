@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             MacaelTenantSeeder::class,
             ItinerariesSeeder::class,
             CivicSeeder::class,
+            PublicServiceSeeder::class,
         ]);
     }
 }

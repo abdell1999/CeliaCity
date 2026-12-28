@@ -31,6 +31,7 @@ final class SitemapController extends Controller
             route('tenant.itineraries.index'),
             route('tenant.announcements.index'),
             route('tenant.events.index'),
+            route('tenant.services.index'),
             route('tenant.contact.show'),
         ];
 
